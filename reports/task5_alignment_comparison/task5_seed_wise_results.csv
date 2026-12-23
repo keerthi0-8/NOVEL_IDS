@@ -1,0 +1,8 @@
+﻿Method,Seed,Macro-F1,Source Identification,Evidence File
+Alignment-off,42,0.73723568,NOT AVAILABLE,docs/DECISION_RECORD.md; PROGRESS.md
+Alignment-off,43,NOT AVAILABLE,NOT AVAILABLE,PROGRESS.md (three-seed aggregate only)
+Alignment-off,44,NOT AVAILABLE,NOT AVAILABLE,PROGRESS.md (three-seed aggregate only)
+Compatibility-weighted CORAL,42,0.72995713,NOT AVAILABLE,docs/DECISION_RECORD.md; PROGRESS.md
+Compatibility-weighted CORAL,43,0.7381580062,NOT AVAILABLE,docs/DECISION_RECORD.md
+Compatibility-weighted CORAL,44,0.7327922916,NOT AVAILABLE,docs/DECISION_RECORD.md
+Ordinary CORAL (unweighted),NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,No experiment artifact found; code path only
