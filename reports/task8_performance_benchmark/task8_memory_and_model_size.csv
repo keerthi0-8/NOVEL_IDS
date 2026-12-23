@@ -1,0 +1,13 @@
+﻿Measurement,Value,Unit,Status,Notes
+Total physical RAM,16849256448,bytes,Measured,psutil virtual_memory total
+Currently available RAM,2683977728,bytes,Measured,Point-in-time at environment inspection; not inference peak
+Current inspection process RSS,18571264,bytes,Measured,Not model/inference memory; Python process during environment inspection
+Peak inference process RAM,NOT AVAILABLE,bytes,Not measured,No model inference process ran
+GPU model,NOT AVAILABLE,,Unavailable,PyTorch CPU-only build; CUDA unavailable
+GPU VRAM,NOT AVAILABLE,bytes,Unavailable,No CUDA device reported
+Model parameter count,NOT AVAILABLE,parameters,Unavailable,Checkpoint/model artifacts absent
+Checkpoint file size,NOT AVAILABLE,bytes,Unavailable,Primary checkpoint absent at documented path
+Preprocessing artifact size,NOT AVAILABLE,bytes,Unavailable,Repository data/processed artifacts absent
+Model memory footprint,NOT AVAILABLE,bytes,Unavailable,No model loaded
+Existing Stage7-11 training run elapsed,886.85,seconds,Existing repository record,Seed42 lambda_coral=1.0 run; 9000 steps; historical run-specific record, not an inference benchmark
+Existing Stage7-11 peak GPU allocation,471.3,MiB,Existing repository record,Same historical run; not current hardware availability

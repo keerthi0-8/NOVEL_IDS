@@ -1,0 +1,5 @@
+﻿Method,Seed,Probe Representation,Evaluation Split,Accuracy,Balanced Accuracy,ROC-AUC,Evidence,Interpretation
+Common frozen Stage5 probe,NOT METHOD-SPECIFIC,Shared representation Z_s,Source validation,0.997055,0.996782,0.999985,PROGRESS.md; docs/DECISION_RECORD.md,One existing dataset-identity diagnostic on the primary checkpoint. Z_s comes from frozen Stage5 and is upstream of Stage8; these values are not three independent per-method measurements and must not be copied into method rows as if re-evaluated for each arm.
+Alignment-off,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,No per-method probe artifact,Not evaluated for five target seeds
+Ordinary unweighted CORAL,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,No experiment artifact,Not evaluated
+Compatibility-weighted CORAL,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,No per-method probe artifact,Not evaluated as a per-method comparison

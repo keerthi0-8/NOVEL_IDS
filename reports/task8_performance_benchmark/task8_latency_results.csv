@@ -1,0 +1,9 @@
+﻿Metric,Value,Unit,Condition,Status
+Preprocessing time,NOT AVAILABLE,ms,Public API requires missing fitted preprocessing artifacts/model,Not measured
+Model inference time,NOT AVAILABLE,ms,No frozen model checkpoint available,Not measured
+Total inference time,NOT AVAILABLE,ms,No end-to-end inference possible,Not measured
+Average latency,NOT AVAILABLE,ms/row,No end-to-end inference possible,Not measured
+Median latency,NOT AVAILABLE,ms/row,No end-to-end inference possible,Not measured
+P95 latency,NOT AVAILABLE,ms/row,No end-to-end inference possible,Not measured
+Model loading time,NOT AVAILABLE,seconds,Checkpoint absent; no load attempted against another model,Not measured
+Warm-up runs,0,runs,No model loaded,Not performed

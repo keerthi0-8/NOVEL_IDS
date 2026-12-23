@@ -1,0 +1,6 @@
+﻿Batch Size,Rows Processed,Total Processing Time (s),Rows per Second,Average Time per Batch (s),Status,Notes
+1,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT RUN,Requires loaded frozen model
+16,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT RUN,Requires loaded frozen model
+32,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT RUN,Requires loaded frozen model
+64,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT RUN,Requires loaded frozen model
+128,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT AVAILABLE,NOT RUN,Requires loaded frozen model
