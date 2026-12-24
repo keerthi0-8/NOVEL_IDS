@@ -1,0 +1,63 @@
+{
+  "stage": 6,
+  "global_step": 10000,
+  "stage5_checkpoint_sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b",
+  "provenance": {
+    "stage5_input_snapshot_path": "C:\\NOVEL_IDS_runs\\stage6\\stage5_input_snapshot\\best.pt",
+    "stage5_protected_file_sha256": {
+      "src/novel_ids/representation/stage5_training.py": "ee3d8fe2da5c76f9fbac1d75e48eaa029e6a13af68f96cf3bc81f13d22f98267",
+      "src/novel_ids/representation/stage5_training_candidate.py": "0a1c75a046c9ce86bf122d4e4cecb65df14365e2114760040b30d52787015130",
+      "src/novel_ids/representation/dual_encoder.py": "1ff74d97e651c541b9ab6f84ec762f054d6cf03e24f054a8bdf9c8d723ac0ffc",
+      "src/novel_ids/representation/classification_head.py": "d4d0c337ac8c9a234239461282dfd5a4753b7a660c9ada91d9c404b77900eed8",
+      "src/novel_ids/representation/reconstruction_decoder.py": "e043aec1f54367a18a89da762fe2bfd24a1898aa5fea07aa2b81ab85f865243a",
+      "src/novel_ids/representation/feature_identity.py": "d82c46aacca3c4c53777a8ab7c2f1d0930fe8e44e2d554a912578482091942ac",
+      "config/datasets.yaml": "ade3cb9e5e12015542eceb6bb2acfa5f440551f72278ade7c5bf4a955fe836be",
+      "config/preprocessing_policy.yaml": "123bdd2104d01c0839e93aaf7b2322072786af7987aa7213a2247878cbccd6ef"
+    },
+    "source_input_artifact_paths": {
+      "nsl_kdd": "C:\\Users\\VaishnaviP\\OneDrive\\Desktop\\Documents\\NOVEL_IDS_Project\\data\\interim\\stage6_trainval_only\\nsl_kdd_inputs.joblib",
+      "unsw_nb15": "C:\\Users\\VaishnaviP\\OneDrive\\Desktop\\Documents\\NOVEL_IDS_Project\\data\\interim\\stage6_trainval_only\\unsw_nb15_inputs.joblib"
+    },
+    "source_input_artifact_sha256": {
+      "nsl_kdd": "cc47d465802d0cce931c7720f8a4dbc104e018b6ee16a404b4ea1a9dbdecec39",
+      "unsw_nb15": "1a8531e8d678c23eba2af2f6ee34e0bf940b7f1617d5b5ded66defb466b4a022"
+    },
+    "source_label_artifact_paths": {
+      "nsl_kdd": "C:\\Users\\VaishnaviP\\OneDrive\\Desktop\\Documents\\NOVEL_IDS_Project\\data\\interim\\stage6_trainval_only\\nsl_kdd_labels.joblib",
+      "unsw_nb15": "C:\\Users\\VaishnaviP\\OneDrive\\Desktop\\Documents\\NOVEL_IDS_Project\\data\\interim\\stage6_trainval_only\\unsw_nb15_labels.joblib"
+    },
+    "python_version": "3.13.2",
+    "torch_version": "2.11.0+cu128",
+    "numpy_version": "2.5.5"
+  },
+  "device": "cuda",
+  "config": {
+    "residual_dim": 128,
+    "lambda_red": 1.0,
+    "variance_floor": 0.0001,
+    "projection_mode": "identity",
+    "predictor_hidden_dim": 128,
+    "residual_hidden_dim": 128,
+    "decoder_hidden_dim": 128,
+    "sub_batch_size": 256,
+    "validation_batch_size": 512,
+    "max_steps": 10000,
+    "validation_interval": 500,
+    "early_stop_patience": 5,
+    "min_relative_improvement": 0.005,
+    "warmup_fraction": 0.1,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "lambda_pred": 1.0,
+    "lambda_info": 1.0,
+    "lambda_mag": 1.0,
+    "lambda_proj": 1.0,
+    "decorr_enabled": true,
+    "lambda_decorr": 1.0,
+    "seed": 42,
+    "device": "cuda"
+  },
+  "best_validation_objective": 0.0015934577278641018,
+  "best_step": 10000
+}

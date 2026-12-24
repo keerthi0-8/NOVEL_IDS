@@ -1,0 +1,41 @@
+{
+  "legacy_checkpoint": "C:\\NOVEL_IDS_runs\\stage6\\phase2_decorr_20261125\\candidate09_lambda0.1_seed42\\best.pt",
+  "legacy_checkpoint_sha256": "bc7dff8a5bb24d577d84fa20d2ac2886fb197dc7c5d787708955785964ae2b08",
+  "legacy_global_step": 10000,
+  "legacy_P3_gain_vs_P0": {
+    "mean_gain": 0.029306329025437422,
+    "ci95_lower": 0.01051102059206152,
+    "ci95_upper": 0.04732721492657995,
+    "bootstrap_replicates": 2000,
+    "seed": 42,
+    "per_dataset_observed_gain": {
+      "nsl_kdd": 0.043237567579408775,
+      "unsw_nb15": 0.015375090471466069
+    }
+  },
+  "rerun_P3_gain_vs_P0": {
+    "mean_gain": 0.02457571227153424,
+    "ci95_lower": 0.0029297570374397113,
+    "ci95_upper": 0.04377228437929588,
+    "bootstrap_replicates": 2000,
+    "seed": 42,
+    "per_dataset_observed_gain": {
+      "nsl_kdd": 0.030007956984320017,
+      "unsw_nb15": 0.01914346755874846
+    }
+  },
+  "paired_rerun_minus_legacy_gain": {
+    "mean_gain": -0.004730616753903183,
+    "ci95_lower": -0.025237401453093083,
+    "ci95_upper": 0.012849759723043168,
+    "bootstrap_replicates": 2000,
+    "seed": 42,
+    "per_dataset_observed_gain": {
+      "nsl_kdd": -0.013229610595088759,
+      "unsw_nb15": 0.003768377087282393
+    }
+  },
+  "marginal_CIs_overlap": true,
+  "paired_difference_CI_excludes_zero": false,
+  "interpretation": "paired CI determines whether the rerun's P3 gain differs from legacy arm 1; marginal CI overlap is descriptive only"
+}
