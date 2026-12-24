@@ -1,0 +1,18 @@
+{
+  "global_step": 9000,
+  "best_val_macro_f1": 0.5440229923519289,
+  "best_dataset_f1": {
+    "nsl_kdd": 0.6042716377335617,
+    "unsw_nb15": 0.493489170325915
+  },
+  "best_checkpoint_metrics": {
+    "val_macro_f1_avg": 0.5440229923519289,
+    "nsl_kdd": 0.5945568143779427,
+    "unsw_nb15": 0.493489170325915
+  },
+  "best_checkpoint_step": 9000,
+  "validation_evaluations": 18,
+  "consecutive_degrading_evaluations": 0,
+  "tag": "step_9000",
+  "is_best": true
+}
