@@ -1,0 +1,64 @@
+{
+  "seed": 43,
+  "lambda_coral": 0.05,
+  "lambda_gate": 0.0,
+  "max_steps": 20000,
+  "validation_interval": 500,
+  "early_stop_patience": 6,
+  "min_relative_improvement": 0.005,
+  "warmup_steps": 2000,
+  "batch_per_dataset": 256,
+  "dataset_weighting": "0.5/0.5",
+  "optimizer": "AdamW",
+  "learning_rate": 0.0005,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "mixed_precision": "CUDA float16 autocast + GradScaler",
+  "stage5_eval_no_grad": true,
+  "stage6_eval_no_grad": true,
+  "stage5_6_feature_mask_augmentation": "training only, applied to input masks",
+  "feature_confidence_encoding": {
+    "high": 1.0,
+    "medium": 0.8,
+    "low": 0.5,
+    "unassessed": 0.0
+  },
+  "taxonomy": "C:\\Users\\VaishnaviP\\OneDrive\\Desktop\\Documents\\NOVEL_IDS_Project\\config\\taxonomy_unified.yaml",
+  "stage5_sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b",
+  "stage6_sha256": "1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd",
+  "taxonomy_sha256": "374b5ca004933e794a798ff83bc2219538b3b2623d01fdd3e3c30dc413d2227e",
+  "class_weight_counts": {
+    "Normal": 98675,
+    "DoS": 46553,
+    "Probe_Recon": 17718,
+    "UNSW_Exploits": 26714,
+    "UNSW_Fuzzers": 14548,
+    "UNSW_Generic": 32000,
+    "UNSW_Analysis": 1600,
+    "UNSW_Backdoor": 1397,
+    "UNSW_Shellcode": 906,
+    "UNSW_Worms": 104,
+    "NSL_R2L": 794,
+    "NSL_U2R": 42
+  },
+  "class_weights": [
+    0.28407078981399536,
+    0.28407078981399536,
+    0.28407078981399536,
+    0.28407078981399536,
+    0.28407078981399536,
+    0.28407078981399536,
+    0.6903709173202515,
+    0.7388296127319336,
+    0.9174414873123169,
+    2.707857608795166,
+    0.980013906955719,
+    4.261061668395996
+  ],
+  "validation_support_under20": {
+    "nsl_kdd": {
+      "NSL_U2R": 10
+    },
+    "unsw_nb15": {}
+  }
+}

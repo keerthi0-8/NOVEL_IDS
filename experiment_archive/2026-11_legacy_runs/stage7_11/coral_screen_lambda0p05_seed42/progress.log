@@ -1,0 +1,61 @@
+2026-11-25 21:47:21 REFERENCE_FIT nsl_kdd rows=512/100778 elapsed_s=0.4 free_ram_gb=2.95 gpu_peak_mib=133.9
+2026-11-25 21:47:21 REFERENCE_FIT nsl_kdd rows=10752/100778 elapsed_s=0.7 free_ram_gb=2.92 gpu_peak_mib=155.1
+2026-11-25 21:47:22 REFERENCE_FIT nsl_kdd rows=20992/100778 elapsed_s=1.0 free_ram_gb=2.94 gpu_peak_mib=155.1
+2026-11-25 21:47:22 REFERENCE_FIT nsl_kdd rows=31232/100778 elapsed_s=1.4 free_ram_gb=2.92 gpu_peak_mib=155.1
+2026-11-25 21:47:22 REFERENCE_FIT nsl_kdd rows=41472/100778 elapsed_s=1.7 free_ram_gb=2.89 gpu_peak_mib=155.1
+2026-11-25 21:47:23 REFERENCE_FIT nsl_kdd rows=51712/100778 elapsed_s=2.1 free_ram_gb=2.88 gpu_peak_mib=155.1
+2026-11-25 21:47:23 REFERENCE_FIT nsl_kdd rows=61952/100778 elapsed_s=2.4 free_ram_gb=2.88 gpu_peak_mib=155.1
+2026-11-25 21:47:23 REFERENCE_FIT nsl_kdd rows=72192/100778 elapsed_s=2.7 free_ram_gb=2.86 gpu_peak_mib=155.1
+2026-11-25 21:47:24 REFERENCE_FIT nsl_kdd rows=82432/100778 elapsed_s=3.0 free_ram_gb=2.82 gpu_peak_mib=155.1
+2026-11-25 21:47:24 REFERENCE_FIT nsl_kdd rows=92672/100778 elapsed_s=3.4 free_ram_gb=2.97 gpu_peak_mib=155.1
+2026-11-25 21:47:24 REFERENCE_FIT unsw_nb15 rows=512/140273 elapsed_s=3.6 free_ram_gb=2.90 gpu_peak_mib=155.1
+2026-11-25 21:47:25 REFERENCE_FIT unsw_nb15 rows=10752/140273 elapsed_s=4.0 free_ram_gb=2.90 gpu_peak_mib=155.1
+2026-11-25 21:47:25 REFERENCE_FIT unsw_nb15 rows=20992/140273 elapsed_s=4.3 free_ram_gb=2.89 gpu_peak_mib=155.1
+2026-11-25 21:47:25 REFERENCE_FIT unsw_nb15 rows=31232/140273 elapsed_s=4.6 free_ram_gb=2.90 gpu_peak_mib=155.1
+2026-11-25 21:47:26 REFERENCE_FIT unsw_nb15 rows=41472/140273 elapsed_s=5.0 free_ram_gb=2.90 gpu_peak_mib=155.1
+2026-11-25 21:47:26 REFERENCE_FIT unsw_nb15 rows=51712/140273 elapsed_s=5.3 free_ram_gb=2.89 gpu_peak_mib=155.1
+2026-11-25 21:47:26 REFERENCE_FIT unsw_nb15 rows=61952/140273 elapsed_s=5.6 free_ram_gb=2.89 gpu_peak_mib=155.1
+2026-11-25 21:47:27 REFERENCE_FIT unsw_nb15 rows=72192/140273 elapsed_s=5.9 free_ram_gb=2.88 gpu_peak_mib=155.1
+2026-11-25 21:47:27 REFERENCE_FIT unsw_nb15 rows=82432/140273 elapsed_s=6.3 free_ram_gb=2.89 gpu_peak_mib=155.1
+2026-11-25 21:47:27 REFERENCE_FIT unsw_nb15 rows=92672/140273 elapsed_s=6.6 free_ram_gb=2.88 gpu_peak_mib=155.1
+2026-11-25 21:47:28 REFERENCE_FIT unsw_nb15 rows=102912/140273 elapsed_s=7.0 free_ram_gb=2.88 gpu_peak_mib=155.1
+2026-11-25 21:47:28 REFERENCE_FIT unsw_nb15 rows=113152/140273 elapsed_s=7.3 free_ram_gb=2.88 gpu_peak_mib=155.1
+2026-11-25 21:47:28 REFERENCE_FIT unsw_nb15 rows=123392/140273 elapsed_s=7.6 free_ram_gb=2.87 gpu_peak_mib=155.1
+2026-11-25 21:47:29 REFERENCE_FIT unsw_nb15 rows=133632/140273 elapsed_s=8.0 free_ram_gb=2.87 gpu_peak_mib=155.1
+2026-11-25 21:47:29 REFERENCE_FIT_COMPLETE seconds=8.7 tau=2.0196114 source_train_only=True
+2026-11-25 21:47:29 RUN_START seed=42 lambda_coral=0.05 steps=20000 val_interval=500 free_ram_gb=2.79 gpu_free_mib=5161
+2026-11-25 21:47:30 TRAIN_PROGRESS step=1/20000 L=3.2392335 L_cls=3.2392151 L_coral=0.7332183 L_align=0.0000183 gate_mean=0.13550 elapsed_s=0.4 eta_s=7391.3 free_ram_gb=2.35 gpu_alloc_mib=67.2 gpu_peak_mib=467.7
+2026-11-25 21:48:18 VALIDATION step=500 mean_macro_f1=0.694981 best=0.694981 best_step=500 stale=0/6 nsl=0.892062 unsw=0.497900 coral=0.1333602 gates={'nsl_kdd': 0.2656017243862152, 'unsw_nb15': 0.2410135120153427}
+2026-11-25 21:48:30 TRAIN_PROGRESS step=638/20000 L=0.3169901 L_cls=0.3166474 L_coral=0.0214884 L_align=0.0003427 gate_mean=0.25678 elapsed_s=60.4 eta_s=1833.0 free_ram_gb=2.18 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:49:06 VALIDATION step=1000 mean_macro_f1=0.644403 best=0.694981 best_step=500 stale=1/6 nsl=0.786624 unsw=0.502183 coral=0.0966091 gates={'nsl_kdd': 0.2955330014228821, 'unsw_nb15': 0.2660079002380371}
+2026-11-25 21:49:30 TRAIN_PROGRESS step=1266/20000 L=0.3088930 L_cls=0.3086066 L_coral=0.0090469 L_align=0.0002863 gate_mean=0.28689 elapsed_s=120.5 eta_s=1782.8 free_ram_gb=2.08 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:49:55 VALIDATION step=1500 mean_macro_f1=0.695964 best=0.694981 best_step=500 stale=2/6 nsl=0.885718 unsw=0.506211 coral=0.0861090 gates={'nsl_kdd': 0.32034939527511597, 'unsw_nb15': 0.28134381771087646}
+2026-11-25 21:50:30 TRAIN_PROGRESS step=1889/20000 L=0.3558070 L_cls=0.3555239 L_coral=0.0059951 L_align=0.0002831 gate_mean=0.29972 elapsed_s=180.5 eta_s=1730.4 free_ram_gb=2.06 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:50:44 VALIDATION step=2000 mean_macro_f1=0.679042 best=0.694981 best_step=500 stale=3/6 nsl=0.858970 unsw=0.499114 coral=0.0801619 gates={'nsl_kdd': 0.3328079581260681, 'unsw_nb15': 0.2774311304092407}
+2026-11-25 21:51:30 TRAIN_PROGRESS step=2493/20000 L=0.4492381 L_cls=0.4488301 L_coral=0.0081594 L_align=0.0004080 gate_mean=0.30836 elapsed_s=240.5 eta_s=1688.9 free_ram_gb=2.17 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:51:35 VALIDATION step=2500 mean_macro_f1=0.668894 best=0.694981 best_step=500 stale=4/6 nsl=0.867497 unsw=0.470291 coral=0.0761933 gates={'nsl_kdd': 0.33516886830329895, 'unsw_nb15': 0.28447139263153076}
+2026-11-25 21:52:24 VALIDATION step=3000 mean_macro_f1=0.704585 best=0.704585 best_step=3000 stale=0/6 nsl=0.875738 unsw=0.533432 coral=0.0747676 gates={'nsl_kdd': 0.35215580463409424, 'unsw_nb15': 0.28665101528167725}
+2026-11-25 21:52:30 TRAIN_PROGRESS step=3066/20000 L=0.2536074 L_cls=0.2533655 L_coral=0.0048381 L_align=0.0002419 gate_mean=0.31935 elapsed_s=300.5 eta_s=1659.9 free_ram_gb=1.92 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:53:13 VALIDATION step=3500 mean_macro_f1=0.709327 best=0.709327 best_step=3500 stale=0/6 nsl=0.923688 unsw=0.494966 coral=0.0725968 gates={'nsl_kdd': 0.36060863733291626, 'unsw_nb15': 0.2915648818016052}
+2026-11-25 21:53:30 TRAIN_PROGRESS step=3680/20000 L=0.2533823 L_cls=0.2531433 L_coral=0.0047795 L_align=0.0002390 gate_mean=0.32213 elapsed_s=360.6 eta_s=1599.0 free_ram_gb=2.04 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:54:03 VALIDATION step=4000 mean_macro_f1=0.713792 best=0.713792 best_step=4000 stale=0/6 nsl=0.910040 unsw=0.517544 coral=0.0792691 gates={'nsl_kdd': 0.36282703280448914, 'unsw_nb15': 0.2935038208961487}
+2026-11-25 21:54:30 TRAIN_PROGRESS step=4304/20000 L=0.3068076 L_cls=0.3063990 L_coral=0.0081709 L_align=0.0004085 gate_mean=0.32958 elapsed_s=420.6 eta_s=1533.9 free_ram_gb=2.06 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:54:53 VALIDATION step=4500 mean_macro_f1=0.705697 best=0.713792 best_step=4000 stale=1/6 nsl=0.877021 unsw=0.534373 coral=0.0830693 gates={'nsl_kdd': 0.3689381778240204, 'unsw_nb15': 0.29557958245277405}
+2026-11-25 21:55:30 TRAIN_PROGRESS step=4907/20000 L=0.3296047 L_cls=0.3291360 L_coral=0.0093729 L_align=0.0004686 gate_mean=0.33300 elapsed_s=480.7 eta_s=1478.4 free_ram_gb=2.20 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:55:42 VALIDATION step=5000 mean_macro_f1=0.716146 best=0.713792 best_step=4000 stale=2/6 nsl=0.889759 unsw=0.542533 coral=0.0840677 gates={'nsl_kdd': 0.3689171075820923, 'unsw_nb15': 0.3036259412765503}
+2026-11-25 21:56:29 VALIDATION step=5500 mean_macro_f1=0.720846 best=0.720846 best_step=5500 stale=0/6 nsl=0.900418 unsw=0.541275 coral=0.0844682 gates={'nsl_kdd': 0.3802727460861206, 'unsw_nb15': 0.2979857325553894}
+2026-11-25 21:56:30 TRAIN_PROGRESS step=5508/20000 L=0.3549994 L_cls=0.3548586 L_coral=0.0028146 L_align=0.0001407 gate_mean=0.33853 elapsed_s=540.7 eta_s=1422.7 free_ram_gb=2.08 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:57:19 VALIDATION step=6000 mean_macro_f1=0.729957 best=0.729957 best_step=6000 stale=0/6 nsl=0.914416 unsw=0.545498 coral=0.0941437 gates={'nsl_kdd': 0.3810007572174072, 'unsw_nb15': 0.3024976849555969}
+2026-11-25 21:57:30 TRAIN_PROGRESS step=6128/20000 L=0.2388347 L_cls=0.2386743 L_coral=0.0032085 L_align=0.0001604 gate_mean=0.34186 elapsed_s=600.8 eta_s=1360.0 free_ram_gb=2.04 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:58:07 VALIDATION step=6500 mean_macro_f1=0.693311 best=0.729957 best_step=6000 stale=1/6 nsl=0.871312 unsw=0.515311 coral=0.1036113 gates={'nsl_kdd': 0.3865887224674225, 'unsw_nb15': 0.3072526752948761}
+2026-11-25 21:58:30 TRAIN_PROGRESS step=6758/20000 L=0.2634350 L_cls=0.2632934 L_coral=0.0028316 L_align=0.0001416 gate_mean=0.33955 elapsed_s=660.8 eta_s=1294.8 free_ram_gb=2.12 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:58:55 VALIDATION step=7000 mean_macro_f1=0.728766 best=0.729957 best_step=6000 stale=2/6 nsl=0.936035 unsw=0.521497 coral=0.1069869 gates={'nsl_kdd': 0.3838135004043579, 'unsw_nb15': 0.3039032220840454}
+2026-11-25 21:59:30 TRAIN_PROGRESS step=7410/20000 L=0.3052259 L_cls=0.3050216 L_coral=0.0040850 L_align=0.0002043 gate_mean=0.34238 elapsed_s=720.8 eta_s=1224.7 free_ram_gb=1.83 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 21:59:42 VALIDATION step=7500 mean_macro_f1=0.727049 best=0.729957 best_step=6000 stale=3/6 nsl=0.911374 unsw=0.542724 coral=0.1085121 gates={'nsl_kdd': 0.38719868659973145, 'unsw_nb15': 0.3089725971221924}
+2026-11-25 22:00:27 VALIDATION step=8000 mean_macro_f1=0.685600 best=0.729957 best_step=6000 stale=4/6 nsl=0.829069 unsw=0.542132 coral=0.1143954 gates={'nsl_kdd': 0.38398194313049316, 'unsw_nb15': 0.31016016006469727}
+2026-11-25 22:00:30 TRAIN_PROGRESS step=8035/20000 L=0.3250480 L_cls=0.3248994 L_coral=0.0029712 L_align=0.0001486 gate_mean=0.34321 elapsed_s=780.9 eta_s=1162.8 free_ram_gb=2.07 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 22:01:13 VALIDATION step=8500 mean_macro_f1=0.724515 best=0.729957 best_step=6000 stale=5/6 nsl=0.900540 unsw=0.548490 coral=0.1149801 gates={'nsl_kdd': 0.38383322954177856, 'unsw_nb15': 0.318731427192688}
+2026-11-25 22:01:30 TRAIN_PROGRESS step=8706/20000 L=0.2668938 L_cls=0.2666948 L_coral=0.0039792 L_align=0.0001990 gate_mean=0.33934 elapsed_s=841.0 eta_s=1091.0 free_ram_gb=2.00 gpu_alloc_mib=67.2 gpu_peak_mib=471.3
+2026-11-25 22:01:59 VALIDATION step=9000 mean_macro_f1=0.722005 best=0.729957 best_step=6000 stale=6/6 nsl=0.901536 unsw=0.542473 coral=0.1139764 gates={'nsl_kdd': 0.3815767168998718, 'unsw_nb15': 0.3176370859146118}
+2026-11-25 22:01:59 EARLY_STOP step=9000 after_six_nonimproving_validations
+2026-11-25 22:01:59 RUN_COMPLETE {"best_checkpoint_sha256": "975dd6ffd8bb0c2215657a8bb205a4bf300a6dd74708e9b2c1619422eff6ee4a", "best_step": 6000, "best_validation_macro_f1": 0.7299571296937313, "elapsed_seconds": 869.226450599992, "gpu_peak_allocated_bytes": 494196736, "lambda_coral": 0.05, "last_checkpoint_sha256": "6f9e207adca6bfc64fb16c13cc37cc9cb323cb5acbc828aa320aa15c872c4fc2", "seconds_per_step": 0.09658071673333243, "seed": 42, "stage5_sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b", "stage6_sha256": "1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd", "steps_completed": 9000}

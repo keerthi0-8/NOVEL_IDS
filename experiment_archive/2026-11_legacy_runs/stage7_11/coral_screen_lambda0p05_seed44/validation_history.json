@@ -1,0 +1,1752 @@
+[
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9920634920634921,
+        "macro_f1": 0.8437971664079903,
+        "weighted_f1": 0.9924412206356303,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9962580452028139,
+            "recall": 0.990034210917745,
+            "f1": 0.9931363772008356,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9970427163198248,
+            "recall": 0.9994510320597277,
+            "f1": 0.9982454216471104,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.987783595113438,
+            "recall": 0.9805110437418796,
+            "f1": 0.9841338839382743,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.7052238805970149,
+            "recall": 0.9402985074626866,
+            "f1": 0.8059701492537313,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.3181818181818182,
+            "recall": 0.7,
+            "f1": 0.4375,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7707203248583291,
+        "macro_f1": 0.4486320235886977,
+        "weighted_f1": 0.7354579648387614,
+        "per_class": {
+          "Normal": {
+            "precision": 0.8161851531134378,
+            "recall": 0.9537301076257934,
+            "f1": 0.8796131331127514,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.31893004115226337,
+            "recall": 0.06576156130674586,
+            "f1": 0.10903974674639465,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.8062176165803109,
+            "recall": 0.4880803011292346,
+            "f1": 0.6080500195388824,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6034106270146615,
+            "recall": 0.8923573735199138,
+            "f1": 0.7199751861042184,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.6605329949238579,
+            "recall": 0.2979393245563824,
+            "f1": 0.4106508875739645,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9991562368162002,
+            "recall": 0.9758274962230463,
+            "f1": 0.9873540856031129,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.4897959183673469,
+            "recall": 0.1329639889196676,
+            "f1": 0.20915032679738563,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.35054347826086957,
+            "recall": 0.5863636363636363,
+            "f1": 0.4387755102040816,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.08333333333333333,
+            "recall": 0.24,
+            "f1": 0.12371134020618557,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.646214594998344,
+    "validation_L_coral": 0.13699489831924438,
+    "gate_mean": {
+      "nsl_kdd": 0.25816524028778076,
+      "unsw_nb15": 0.23586875200271606
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 500
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9922230198612109,
+        "macro_f1": 0.8227830093644848,
+        "weighted_f1": 0.9927972951100406,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9975247524752475,
+            "recall": 0.9890673806336457,
+            "f1": 0.9932780640824558,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9975890410958904,
+            "recall": 0.9994510320597277,
+            "f1": 0.9985191685405583,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.98068669527897,
+            "recall": 0.9896058899956691,
+            "f1": 0.9851261047639578,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.7479674796747967,
+            "recall": 0.9154228855721394,
+            "f1": 0.8232662192393736,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.1951219512195122,
+            "recall": 0.8,
+            "f1": 0.3137254901960784,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7877511439740599,
+        "macro_f1": 0.5178919213785248,
+        "weighted_f1": 0.7760879205859532,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9386919620569146,
+            "recall": 0.8647778493238892,
+            "f1": 0.9002202432251268,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.36473755047106327,
+            "recall": 0.11497666525243955,
+            "f1": 0.17483870967741935,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.6482213438735178,
+            "recall": 0.7202007528230866,
+            "f1": 0.6823179791976226,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6309805779251539,
+            "recall": 0.8193141626941411,
+            "f1": 0.7129189803974042,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.5986622073578596,
+            "recall": 0.7172295363480252,
+            "f1": 0.6526041666666667,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9997185873082876,
+            "recall": 0.9758274962230463,
+            "f1": 0.9876285793716987,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.2845744680851064,
+            "recall": 0.296398891966759,
+            "f1": 0.2903663500678426,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.16,
+            "recall": 0.013651877133105802,
+            "f1": 0.025157232704402517,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.36923076923076925,
+            "recall": 0.5454545454545454,
+            "f1": 0.44036697247706424,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.7142857142857143,
+            "recall": 0.2,
+            "f1": 0.3125,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.6703374653715048,
+    "validation_L_coral": 0.1078295186161995,
+    "gate_mean": {
+      "nsl_kdd": 0.29613134264945984,
+      "unsw_nb15": 0.2710183560848236
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 1000
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9966499162479062,
+        "macro_f1": 0.9065954811467734,
+        "weighted_f1": 0.9966047765601167,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9956250926887142,
+            "recall": 0.9985869403540086,
+            "f1": 0.9971038170206445,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9991221332162844,
+            "recall": 0.9996706192358367,
+            "f1": 0.9993963009714066,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9965004374453194,
+            "recall": 0.9865742745777393,
+            "f1": 0.991512513601741,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.9666666666666667,
+            "recall": 0.8656716417910447,
+            "f1": 0.9133858267716536,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6,
+            "f1": 0.631578947368421,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7882057032031273,
+        "macro_f1": 0.4997238472269788,
+        "weighted_f1": 0.7636905615179524,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9682937459141425,
+            "recall": 0.8174960905160519,
+            "f1": 0.8865280063843584,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 0.0016970725498515061,
+            "f1": 0.0033883947479881405,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.8038461538461539,
+            "recall": 0.5244667503136763,
+            "f1": 0.6347760060744115,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.602536160095106,
+            "recall": 0.9352606489312625,
+            "f1": 0.7329035367837561,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.5710070810385524,
+            "recall": 0.8308528906697196,
+            "f1": 0.6768477500582887,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9991564740615774,
+            "recall": 0.9761021837659662,
+            "f1": 0.9874947894956232,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.3284132841328413,
+            "recall": 0.24653739612188366,
+            "f1": 0.28164556962025317,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.27586206896551724,
+            "recall": 0.027303754266211604,
+            "f1": 0.049689440993788817,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.5176470588235295,
+            "recall": 0.4,
+            "f1": 0.4512820512820513,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.375,
+            "recall": 0.24,
+            "f1": 0.2926829268292683,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.703159664186876,
+    "validation_L_coral": 0.08745217323303223,
+    "gate_mean": {
+      "nsl_kdd": 0.3246924877166748,
+      "unsw_nb15": 0.2870045006275177
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 1500
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9954135758155859,
+        "macro_f1": 0.859735800138336,
+        "weighted_f1": 0.9956577434792103,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9980586873740014,
+            "recall": 0.9941246467350885,
+            "f1": 0.9960877827042737,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9982454216471104,
+            "recall": 0.9994510320597277,
+            "f1": 0.9988478630602952,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9909287257019438,
+            "recall": 0.9935036812472932,
+            "f1": 0.9922145328719724,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.8538812785388128,
+            "recall": 0.9303482587064676,
+            "f1": 0.8904761904761904,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.2857142857142857,
+            "recall": 0.8,
+            "f1": 0.42105263157894735,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7929331191854299,
+        "macro_f1": 0.49174505674851793,
+        "weighted_f1": 0.7690627176001309,
+        "per_class": {
+          "Normal": {
+            "precision": 0.95374539500614,
+            "recall": 0.8573268328580628,
+            "f1": 0.9029695296226323,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.2222222222222222,
+            "recall": 0.0008485362749257531,
+            "f1": 0.0016906170752324597,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7177650429799427,
+            "recall": 0.6286072772898369,
+            "f1": 0.6702341137123746,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6078693240189028,
+            "recall": 0.9098877441180994,
+            "f1": 0.7288292172199298,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.60742830277386,
+            "recall": 0.7395535203205496,
+            "f1": 0.6670108415074858,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9998592738530819,
+            "recall": 0.9758274962230463,
+            "f1": 0.9876972266629597,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.31493506493506496,
+            "recall": 0.26869806094182824,
+            "f1": 0.28998505231689087,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.5263157894736842,
+            "recall": 0.034129692832764506,
+            "f1": 0.0641025641025641,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.3973509933774834,
+            "recall": 0.5454545454545454,
+            "f1": 0.45977011494252873,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.09090909090909091,
+            "recall": 0.36,
+            "f1": 0.14516129032258066,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.675740428443427,
+    "validation_L_coral": 0.07919573783874512,
+    "gate_mean": {
+      "nsl_kdd": 0.33196330070495605,
+      "unsw_nb15": 0.29059892892837524
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 2000
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9945760548775624,
+        "macro_f1": 0.8466518012313701,
+        "weighted_f1": 0.9948958865667953,
+        "per_class": {
+          "Normal": {
+            "precision": 0.996494630071599,
+            "recall": 0.9936784173731965,
+            "f1": 0.995084531168541,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.99901239986832,
+            "recall": 0.9995608256477821,
+            "f1": 0.9992865375116624,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9964896884598509,
+            "recall": 0.9835426591598094,
+            "f1": 0.9899738448125545,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.7894736842105263,
+            "recall": 0.9701492537313433,
+            "f1": 0.8705357142857143,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.25925925925925924,
+            "recall": 0.7,
+            "f1": 0.3783783783783784,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.795054395587745,
+        "macro_f1": 0.5031477177658251,
+        "weighted_f1": 0.7678556227698858,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9054656999442275,
+            "recall": 0.8960537209088401,
+            "f1": 0.9007351241388876,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.47058823529411764,
+            "recall": 0.0033941450997030122,
+            "f1": 0.006739679865206402,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7744299674267101,
+            "recall": 0.596612296110414,
+            "f1": 0.6739900779588944,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.605384769941732,
+            "recall": 0.9266492388128557,
+            "f1": 0.7323327459439752,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.662257766840972,
+            "recall": 0.6161991986262164,
+            "f1": 0.6383988139362491,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9998592738530819,
+            "recall": 0.9758274962230463,
+            "f1": 0.9876972266629597,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.32525951557093424,
+            "recall": 0.26038781163434904,
+            "f1": 0.28923076923076924,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.532258064516129,
+            "recall": 0.11262798634812286,
+            "f1": 0.18591549295774648,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.4666666666666667,
+            "recall": 0.5409090909090909,
+            "f1": 0.5010526315789474,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.0759493670886076,
+            "recall": 0.24,
+            "f1": 0.11538461538461539,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.6748997594985976,
+    "validation_L_coral": 0.07737749069929123,
+    "gate_mean": {
+      "nsl_kdd": 0.3453269898891449,
+      "unsw_nb15": 0.30057990550994873
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 2500
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9929408949509452,
+        "macro_f1": 0.8088030415452023,
+        "weighted_f1": 0.9939315363700874,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9971535580524344,
+            "recall": 0.990034210917745,
+            "f1": 0.993581131512166,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9997802439292386,
+            "recall": 0.9990118577075099,
+            "f1": 0.9993959031248284,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9956369982547993,
+            "recall": 0.9883066262451278,
+            "f1": 0.9919582699413171,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.7232472324723247,
+            "recall": 0.9751243781094527,
+            "f1": 0.8305084745762712,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.13333333333333333,
+            "recall": 0.8,
+            "f1": 0.22857142857142856,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7891148216612625,
+        "macro_f1": 0.4770241177140034,
+        "weighted_f1": 0.7587387576440705,
+        "per_class": {
+          "Normal": {
+            "precision": 0.8671281445213574,
+            "recall": 0.9448992732959249,
+            "f1": 0.9043447638332527,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.6415094339622641,
+            "recall": 0.014425116673737802,
+            "f1": 0.028215767634854772,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.6526258205689278,
+            "recall": 0.7484316185696361,
+            "f1": 0.6972530683810637,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6071351116894383,
+            "recall": 0.8609872366600031,
+            "f1": 0.7121144674085851,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.7534948741845293,
+            "recall": 0.4627933600457928,
+            "f1": 0.573404255319149,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 1.0,
+            "recall": 0.9758274962230463,
+            "f1": 0.9877658834978451,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.5396825396825397,
+            "recall": 0.09418282548476455,
+            "f1": 0.16037735849056603,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.37681159420289856,
+            "recall": 0.08873720136518772,
+            "f1": 0.143646408839779,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.34441805225653205,
+            "recall": 0.6590909090909091,
+            "f1": 0.45241809672386896,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.06097560975609756,
+            "recall": 0.6,
+            "f1": 0.11070110701107011,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.6429135796296028,
+    "validation_L_coral": 0.07475519925355911,
+    "gate_mean": {
+      "nsl_kdd": 0.36129486560821533,
+      "unsw_nb15": 0.3080451488494873
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 3000
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9962510967536093,
+        "macro_f1": 0.9093632065668574,
+        "weighted_f1": 0.9963266840022907,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9976901870203413,
+            "recall": 0.9958351926223412,
+            "f1": 0.9967618267763427,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.999780268072951,
+            "recall": 0.9991216512955643,
+            "f1": 0.99945085118067,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9926279271465741,
+            "recall": 0.9913382416630576,
+            "f1": 0.9919826652221019,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.8290598290598291,
+            "recall": 0.9651741293532339,
+            "f1": 0.8919540229885058,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.6363636363636364,
+            "recall": 0.7,
+            "f1": 0.6666666666666666,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.8014788326918998,
+        "macro_f1": 0.5042265780032458,
+        "weighted_f1": 0.7724415973533842,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9141984450203628,
+            "recall": 0.9085640695428203,
+            "f1": 0.9113725490196078,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.7692307692307693,
+            "recall": 0.004242681374628765,
+            "f1": 0.008438818565400843,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7367636092468307,
+            "recall": 0.6198243412797992,
+            "f1": 0.6732538330494038,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6048881852364931,
+            "recall": 0.9400276795325234,
+            "f1": 0.7361069299777229,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.7042581503659348,
+            "recall": 0.6058958214081283,
+            "f1": 0.6513846153846153,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9995779997186665,
+            "recall": 0.9759648399945062,
+            "f1": 0.9876302988186241,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.39520958083832336,
+            "recall": 0.18282548476454294,
+            "f1": 0.25,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.6785714285714286,
+            "recall": 0.06484641638225255,
+            "f1": 0.11838006230529595,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.37275064267352187,
+            "recall": 0.6590909090909091,
+            "f1": 0.47619047619047616,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.19444444444444445,
+            "recall": 0.28,
+            "f1": 0.22950819672131148,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.7067948922850515,
+    "validation_L_coral": 0.08207178860902786,
+    "gate_mean": {
+      "nsl_kdd": 0.36273619532585144,
+      "unsw_nb15": 0.31162428855895996
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 3500
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9962510967536093,
+        "macro_f1": 0.9360561153402236,
+        "weighted_f1": 0.9963190235821039,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9979129397734049,
+            "recall": 0.9956864495017106,
+            "f1": 0.9967984513439059,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9987930656133421,
+            "recall": 0.9994510320597277,
+            "f1": 0.9991219405114696,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9943478260869565,
+            "recall": 0.9904720658293633,
+            "f1": 0.9924061618572358,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.8290598290598291,
+            "recall": 0.9651741293532339,
+            "f1": 0.8919540229885058,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7962665535319252,
+        "macro_f1": 0.5295284679287157,
+        "weighted_f1": 0.7734793833954782,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9550062060405461,
+            "recall": 0.8493238892466195,
+            "f1": 0.8990700618335848,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.5813953488372093,
+            "recall": 0.010606703436571913,
+            "f1": 0.020833333333333332,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7747163695299838,
+            "recall": 0.5997490589711418,
+            "f1": 0.6760961810466761,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6082266357495715,
+            "recall": 0.9277256650776564,
+            "f1": 0.7347460723419803,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.6209088768542501,
+            "recall": 0.754722381224957,
+            "f1": 0.68130732463506,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9998592738530819,
+            "recall": 0.9758274962230463,
+            "f1": 0.9876972266629597,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.2935153583617747,
+            "recall": 0.23822714681440443,
+            "f1": 0.26299694189602446,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.5074626865671642,
+            "recall": 0.11604095563139932,
+            "f1": 0.18888888888888888,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.4166666666666667,
+            "recall": 0.7045454545454546,
+            "f1": 0.5236486486486487,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.24,
+            "recall": 0.48,
+            "f1": 0.32,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.7327922916344696,
+    "validation_L_coral": 0.08013421297073364,
+    "gate_mean": {
+      "nsl_kdd": 0.3761187791824341,
+      "unsw_nb15": 0.32118743658065796
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 4000
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9958921592087421,
+        "macro_f1": 0.8858260265955913,
+        "weighted_f1": 0.9959609487471178,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9980599910461125,
+            "recall": 0.9947939907779265,
+            "f1": 0.9964243146603099,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9990121830754034,
+            "recall": 0.9993412384716732,
+            "f1": 0.9991766836818706,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9935036812472932,
+            "recall": 0.9935036812472932,
+            "f1": 0.9935036812472932,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.7862903225806451,
+            "recall": 0.9701492537313433,
+            "f1": 0.8685968819599109,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7949937876905361,
+        "macro_f1": 0.5022719822636506,
+        "weighted_f1": 0.7720292140417744,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9221967963386728,
+            "recall": 0.8897065587342471,
+            "f1": 0.9056603773584906,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.6219512195121951,
+            "recall": 0.021637675010606705,
+            "f1": 0.041820418204182044,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7459954233409611,
+            "recall": 0.6135508155583438,
+            "f1": 0.6733218588640275,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6143872856545378,
+            "recall": 0.90358296170998,
+            "f1": 0.7314371071139603,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.6499286733238231,
+            "recall": 0.6519748139668002,
+            "f1": 0.6509501357336762,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9998592738530819,
+            "recall": 0.9758274962230463,
+            "f1": 0.9876972266629597,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.3623853211009174,
+            "recall": 0.2188365650969529,
+            "f1": 0.27288428324697755,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.4745762711864407,
+            "recall": 0.09556313993174062,
+            "f1": 0.1590909090909091,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.27208480565371024,
+            "recall": 0.7,
+            "f1": 0.39185750636132316,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.13,
+            "recall": 0.52,
+            "f1": 0.208,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.6940490044296209,
+    "validation_L_coral": 0.08537767082452774,
+    "gate_mean": {
+      "nsl_kdd": 0.37800174951553345,
+      "unsw_nb15": 0.32139354944229126
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 4500
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9960516870064609,
+        "macro_f1": 0.8644878552472084,
+        "weighted_f1": 0.9963028452567464,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9985809246396296,
+            "recall": 0.9943477614160345,
+            "f1": 0.9964598472144587,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9996706553957624,
+            "recall": 0.9997804128238911,
+            "f1": 0.9997255310973266,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.983739837398374,
+            "recall": 0.9956691208315288,
+            "f1": 0.9896685320705984,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.9186602870813397,
+            "recall": 0.9552238805970149,
+            "f1": 0.9365853658536586,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.26666666666666666,
+            "recall": 0.8,
+            "f1": 0.4,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.804630443346768,
+        "macro_f1": 0.5182761181872664,
+        "weighted_f1": 0.7774796291914463,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9139306251159339,
+            "recall": 0.906448348817956,
+            "f1": 0.9101741098231192,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.7068965517241379,
+            "recall": 0.017394993635977938,
+            "f1": 0.03395445134575569,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7911921032649962,
+            "recall": 0.6537013801756587,
+            "f1": 0.7159051872208863,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6115326251896813,
+            "recall": 0.9295709672458865,
+            "f1": 0.7377349279960947,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.6842755637936361,
+            "recall": 0.633943903835146,
+            "f1": 0.6581488634675382,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9992970617179812,
+            "recall": 0.9762395275374262,
+            "f1": 0.9876337362790052,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.5257731958762887,
+            "recall": 0.14127423822714683,
+            "f1": 0.22270742358078602,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.5254237288135594,
+            "recall": 0.10580204778156997,
+            "f1": 0.17613636363636365,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.4180327868852459,
+            "recall": 0.6954545454545454,
+            "f1": 0.5221843003412969,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.1411764705882353,
+            "recall": 0.48,
+            "f1": 0.21818181818181817,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.6913819867172374,
+    "validation_L_coral": 0.08325883746147156,
+    "gate_mean": {
+      "nsl_kdd": 0.38942551612854004,
+      "unsw_nb15": 0.32630133628845215
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 5000
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9958921592087421,
+        "macro_f1": 0.8566314351005918,
+        "weighted_f1": 0.9961340077189322,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9984315482859063,
+            "recall": 0.9941990182954038,
+            "f1": 0.9963107881498043,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9996705830679697,
+            "recall": 0.9995608256477821,
+            "f1": 0.9996157013450453,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9883870967741936,
+            "recall": 0.9952360329146817,
+            "f1": 0.991799741044454,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.8546255506607929,
+            "recall": 0.9651741293532339,
+            "f1": 0.9065420560747663,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.2692307692307692,
+            "recall": 0.7,
+            "f1": 0.3888888888888889,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.8032667656595655,
+        "macro_f1": 0.502274697570825,
+        "weighted_f1": 0.7767539516074455,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9147737765466297,
+            "recall": 0.9113237052709042,
+            "f1": 0.9130454817750334,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.66,
+            "recall": 0.014000848536274925,
+            "f1": 0.027420024927295387,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7297805642633229,
+            "recall": 0.7302383939774153,
+            "f1": 0.7300094073377235,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.613595326606479,
+            "recall": 0.8883592188220821,
+            "f1": 0.7258449553964066,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.6905048076923077,
+            "recall": 0.6576989124212936,
+            "f1": 0.673702726473175,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9998592738530819,
+            "recall": 0.9758274962230463,
+            "f1": 0.9876972266629597,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.55,
+            "recall": 0.060941828254847646,
+            "f1": 0.10972568578553615,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.4,
+            "recall": 0.12286689419795221,
+            "f1": 0.18798955613577023,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.4209039548022599,
+            "recall": 0.6772727272727272,
+            "f1": 0.519163763066202,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.08376963350785341,
+            "recall": 0.64,
+            "f1": 0.14814814814814814,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.6794530663357083,
+    "validation_L_coral": 0.08541593700647354,
+    "gate_mean": {
+      "nsl_kdd": 0.4009990096092224,
+      "unsw_nb15": 0.32543060183525085
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 5500
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9959719231076015,
+        "macro_f1": 0.8488596374611763,
+        "weighted_f1": 0.9963550667479016,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9987298266586969,
+            "recall": 0.9941246467350885,
+            "f1": 0.9964219157659336,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9994511525795828,
+            "recall": 0.9996706192358367,
+            "f1": 0.9995608738610166,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9922313336210618,
+            "recall": 0.9956691208315288,
+            "f1": 0.9939472546476438,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.8546255506607929,
+            "recall": 0.9651741293532339,
+            "f1": 0.9065420560747663,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.2222222222222222,
+            "recall": 0.8,
+            "f1": 0.34782608695652173,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.7894178611473075,
+        "macro_f1": 0.5387985084147853,
+        "weighted_f1": 0.7957272709718166,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9214659685863874,
+            "recall": 0.9066323245331617,
+            "f1": 0.9139889646218761,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.35782573067467904,
+            "recall": 0.5557912600763683,
+            "f1": 0.43536058491193086,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7665615141955836,
+            "recall": 0.6097867001254705,
+            "f1": 0.6792452830188679,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.7145040760869565,
+            "recall": 0.6469321851453176,
+            "f1": 0.6790412396093939,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.6779266161910309,
+            "recall": 0.6662850601030338,
+            "f1": 0.6720554272517321,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9988770353733858,
+            "recall": 0.9773382777091059,
+            "f1": 0.9879902811523776,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.35344827586206895,
+            "recall": 0.22714681440443213,
+            "f1": 0.2765598650927487,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.6666666666666666,
+            "recall": 0.10921501706484642,
+            "f1": 0.187683284457478,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.35911602209944754,
+            "recall": 0.5909090909090909,
+            "f1": 0.44673539518900346,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.05944055944055944,
+            "recall": 0.68,
+            "f1": 0.10932475884244373,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.6938290729379808,
+    "validation_L_coral": 0.08703941851854324,
+    "gate_mean": {
+      "nsl_kdd": 0.39489200711250305,
+      "unsw_nb15": 0.32915568351745605
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 6000
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9972481454893515,
+        "macro_f1": 0.9205743974692039,
+        "weighted_f1": 0.9972229292089849,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9979163566006847,
+            "recall": 0.9973226238286479,
+            "f1": 0.997619401874721,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9987931980252331,
+            "recall": 0.9995608256477821,
+            "f1": 0.9991768644021292,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9934980494148244,
+            "recall": 0.992637505413599,
+            "f1": 0.9930675909878682,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.9282296650717703,
+            "recall": 0.9651741293532339,
+            "f1": 0.9463414634146341,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.8032667656595655,
+        "macro_f1": 0.5147941337499866,
+        "weighted_f1": 0.779384493610775,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9487333533593671,
+            "recall": 0.8715849507864962,
+            "f1": 0.9085243072202512,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.6575342465753424,
+            "recall": 0.020364870598218072,
+            "f1": 0.03950617283950617,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.7212608158220025,
+            "recall": 0.732120451693852,
+            "f1": 0.7266500622665006,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6178452979565636,
+            "recall": 0.8880516684607105,
+            "f1": 0.7287066246056783,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.639667458432304,
+            "recall": 0.7707498568975386,
+            "f1": 0.6991173416407062,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 0.9973348295693646,
+            "recall": 0.9765142150803461,
+            "f1": 0.9868147120055517,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.4666666666666667,
+            "recall": 0.05817174515235457,
+            "f1": 0.10344827586206896,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.46153846153846156,
+            "recall": 0.14334470989761092,
+            "f1": 0.21875,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.421875,
+            "recall": 0.7363636363636363,
+            "f1": 0.5364238410596026,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.12173913043478261,
+            "recall": 0.56,
+            "f1": 0.2,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.7176842656095952,
+    "validation_L_coral": 0.08853712677955627,
+    "gate_mean": {
+      "nsl_kdd": 0.4096417725086212,
+      "unsw_nb15": 0.3398728668689728
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 6500
+  },
+  {
+    "datasets": {
+      "nsl_kdd": {
+        "accuracy": 0.9970487357422031,
+        "macro_f1": 0.8977029712205606,
+        "weighted_f1": 0.9971237415702328,
+        "per_class": {
+          "Normal": {
+            "precision": 0.998509131569139,
+            "recall": 0.9962070504239179,
+            "f1": 0.9973567625926064,
+            "support": 13446
+          },
+          "DoS": {
+            "precision": 0.9996706192358367,
+            "recall": 0.9996706192358367,
+            "f1": 0.9996706192358367,
+            "support": 9108
+          },
+          "Probe_Recon": {
+            "precision": 0.9943747295543055,
+            "recall": 0.9952360329146817,
+            "f1": 0.9948051948051948,
+            "support": 2309
+          },
+          "NSL_R2L": {
+            "precision": 0.8628318584070797,
+            "recall": 0.9701492537313433,
+            "f1": 0.9133489461358314,
+            "support": 201
+          },
+          "NSL_U2R": {
+            "precision": 0.5,
+            "recall": 0.7,
+            "f1": 0.5833333333333334,
+            "support": 10
+          }
+        },
+        "low_support_classes": [
+          "NSL_U2R"
+        ],
+        "validation_rows": 25074
+      },
+      "unsw_nb15": {
+        "accuracy": 0.8053880420618806,
+        "macro_f1": 0.52853199128188,
+        "weighted_f1": 0.7811352060144018,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9479145879066054,
+            "recall": 0.8738846472265661,
+            "f1": 0.9093954913128799,
+            "support": 10871
+          },
+          "DoS": {
+            "precision": 0.6857142857142857,
+            "recall": 0.010182435299109036,
+            "f1": 0.020066889632107024,
+            "support": 2357
+          },
+          "Probe_Recon": {
+            "precision": 0.8045052292839904,
+            "recall": 0.6273525721455459,
+            "f1": 0.7049700387733522,
+            "support": 1594
+          },
+          "UNSW_Exploits": {
+            "precision": 0.6105367793240557,
+            "recall": 0.9444871597724127,
+            "f1": 0.7416530821711043,
+            "support": 6503
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.6700453454254468,
+            "recall": 0.7189467658843732,
+            "f1": 0.6936352340190529,
+            "support": 3494
+          },
+          "UNSW_Generic": {
+            "precision": 1.0,
+            "recall": 0.9761021837659662,
+            "f1": 0.98790658882402,
+            "support": 7281
+          },
+          "UNSW_Analysis": {
+            "precision": 0.33948339483394835,
+            "recall": 0.2548476454293629,
+            "f1": 0.2911392405063291,
+            "support": 361
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.4861111111111111,
+            "recall": 0.11945392491467577,
+            "f1": 0.1917808219178082,
+            "support": 293
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.40310077519379844,
+            "recall": 0.7090909090909091,
+            "f1": 0.514003294892916,
+            "support": 220
+          },
+          "UNSW_Worms": {
+            "precision": 0.16981132075471697,
+            "recall": 0.36,
+            "f1": 0.23076923076923078,
+            "support": 25
+          }
+        },
+        "low_support_classes": [],
+        "validation_rows": 32999
+      }
+    },
+    "mean_macro_f1": 0.7131174812512203,
+    "validation_L_coral": 0.09044516831636429,
+    "gate_mean": {
+      "nsl_kdd": 0.39572054147720337,
+      "unsw_nb15": 0.33445650339126587
+    },
+    "gate_saturation": {
+      "nsl_kdd": false,
+      "unsw_nb15": false
+    },
+    "step": 7000
+  }
+]
