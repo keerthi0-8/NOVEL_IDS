@@ -180,10 +180,14 @@ def test_synthetic_onboarding_path_handles_reordered_and_new_schema():
     identities = model.feature_identity_encoder.encode(batch["feature_descriptors"][-4:])
     assert identities.shape == (4, 128) and torch.isfinite(identities).all()
     model.eval()
-    model_batch = {
-        key: value for key, value in batch.items()
-        if key not in {"onboarded_feature_names", "unseen_numeric_normalization"}
+    # The onboarding builder also returns audit metadata; pass only the
+    # tensors and descriptors accepted by DualEncoder.forward().
+    model_input_keys = {
+        "numeric_values", "categorical_values", "M_avail", "M_miss",
+        "numeric_token_mask", "categorical_token_mask", "source_feature_indices",
+        "feature_descriptors", "is_unseen",
     }
+    model_batch = {key: value for key, value in batch.items() if key in model_input_keys}
     with torch.no_grad():
         output = model(**model_batch)
     assert output["token_embeddings"].shape == (2, 82, 128)
