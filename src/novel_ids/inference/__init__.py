@@ -1,3 +1,3 @@
-from .api import NovelIDSModel, OnboardingReport, load_model, onboard_csv, predict_csv, evaluate_predictions
+from .api import NovelIDSModel, OnboardingReport, PredictionStore, load_model, onboard_csv, predict_csv, evaluate_predictions
 
-__all__ = ["NovelIDSModel", "OnboardingReport", "load_model", "onboard_csv", "predict_csv", "evaluate_predictions"]
+__all__ = ["NovelIDSModel", "OnboardingReport", "PredictionStore", "load_model", "onboard_csv", "predict_csv", "evaluate_predictions"]

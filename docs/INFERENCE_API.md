@@ -138,3 +138,19 @@ Do not interpret those demo outputs as source-validation metrics or proof of sou
 - Regression tests cover NSL-KDD/UNSW exact source recognition, unknown-schema fallback, label invariance, and metadata-declared numeric columns with object-dtype calibration values.
 - 500-row raw source validation parity: NSL-KDD max probability difference 2.47e-7; UNSW-NB15 5.73e-7, each against saved Phase-E probabilities with the shipped class-prior bias applied. Both pass the 1e-5 tolerance.
 - CIC second run: both Option A and Option B completed on the same 137,312-row seed-42 sample. Both produced 137,312 Unfamiliar decisions (0% accepted coverage). Option B completed on a resource-safe retry with batch_size=32 and chunk_size=2048 after its first attempt hit the 2-GiB free-RAM guard. Forced best-guess scores are diagnostics only; accepted CIC transfer was not demonstrated. See the combined CIC second-run report.
+
+
+## 2026-12-13 — primary checkpoint lock and PLE experiment status
+
+The standard load_model() path remains locked to the original Stage 7–11 primary checkpoint. The Streamlit app default NOVEL_IDS_CHECKPOINT also points to C:\NOVEL_IDS_runs\stage7_11\coral_screen_lambda0p05_seed43 (an explicit environment-variable override remains supported).
+
+Verified on 2026-12-13:
+- Actual CUDA model load completed successfully through the public novel_ids.inference.load_model() API.
+- Loaded checkpoint SHA-256: 349505b6ebae528246d72b66785b28e296ecdf4ccc6d775244005ae3fd5147c0, matching the API's PRIMARY_SHA guard.
+- Stage 5 and Stage 6 hashes matched their frozen expected values.
+- Model metadata reported seed 43 and CUDA device.
+- Focused inference/Stage 10–12 regression selection: 43 passed in 13.64s.
+- The PLE C seed-43 checkpoint has a distinct SHA-256 (65d86592ccdc7967bf71dad62b5f5f25834b40e12fdc601a6ab9a4b9cf090991) and is intentionally not accepted by the standard primary-only loader. No PLE code was integrated into the public API or dashboard because its one-shot independent-test result did not beat the primary result.
+- The existing full-suite historical record (182 passed, 1 protected Stage 5 synthetic fixture failure) remains separate; the 43-test focused pass does not supersede or claim a full-suite pass.
+
+Decision: keep original primary as the production/default inference checkpoint; retain PLE C as a separately archived research candidate. No training, test evaluation, threshold tuning, protected file edits, package installation, or Git operations were performed in this verification.

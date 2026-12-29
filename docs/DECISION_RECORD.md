@@ -469,3 +469,297 @@ User instruction: “check ram and continue the pending work fast.” Fresh pref
 - Prediction CSV and summary JSON serialized successfully (3,393 and 41,623 bytes); both corresponding download controls are wired in app.py.
 - Headless Streamlit server returned HTTP 200 for /_stcore/health and /; the test server was stopped after verification.
 - No training, fine-tuning, threshold change, package install, source-test access, or protected artifact modification.
+
+
+## 2026-12-13 — Step 2 Stage 5B experiment design approval and implementation boundary
+
+User approved beginning Step 2 after Step 1 was closed. The experiment is isolated under novel_ids_experimental/representation and compares four configurations: shared-only, existing shared-context adapter, independent dataset-specific adapters, and combined shared-context plus dataset-specific residual adapters. Five paired seeds (42–46) are planned. All model selection uses the active v2 train/validation splits only; independent test partitions remain closed.
+
+The experimental trainer uses the train/validation-only artifacts with manifest and SHA-256 verification. It reuses the existing Stage 5 objective, per-dataset heads and reconstruction decoders. Per-run validation reporting includes accuracy, macro precision/recall/F1, weighted F1 and per-class precision/recall/F1/support. Paired initializations are controlled by resetting the downstream head/decoder initialization and training augmentation RNG streams per seed across configurations.
+
+Safety: original src/novel_ids code, accepted Stage 5/6 checkpoints, datasets, split artifacts, predictions and manifests remain unchanged. Runtime resource floors: >=2 GiB free RAM, >=10 GiB free disk, and CUDA allocation <6 GiB. Latest observed free RAM was about 2.96 GiB, so training must wait until preflight and live resource checks pass.
+
+Current status is implementation/preflight only. A synthetic CPU preflight was corrected after its first test assertion incorrectly expected gradients for an inactive dataset branch. The next preflight launch is awaiting the user's Run action in the ChatGPT/Desktop Commander confirmation UI. No Stage 5B training or architecture selection result exists yet.
+
+
+## 2026-12-13 — Step 2 preflights passed; paired training launched
+
+- Fresh compileall passed for novel_ids_experimental/representation; the runner plan-only check confirmed 4 configurations × 5 seeds = 20 runs, 10,000-step cap and 500-step validation interval.
+- Synthetic CPU preflight passed for all four adapter modes, including finite outputs, backward propagation and both dataset-specific adapter gradient branches.
+- Real train/validation-only loader preflight passed. NSL-KDD loaded 100,778 train / 25,074 validation rows (23 native labels); UNSW-NB15 loaded 140,273 train / 32,999 validation rows (10 native labels). Each input tensor family has 78 feature positions. Both dataset classifier heads and reconstruction decoders initialized. The manifest certified train/validation-only access; independent test partitions were not loaded.
+- One actual optimizer-update smoke test passed on the dataset_specific variant with finite classification/reconstruction losses for both datasets. No test partitions were accessed.
+- Full sequential 20-run comparison launched with CUDA, batch/sub-batch size 256, max 10,000 steps/run and validation every 500 steps. Progress/checkpoints are under C:\\NOVEL_IDS_runs\\step2_representation; current process PID 20156.
+- Latest observed run: shared_only / seed 42 reached global step 1,000; best validation mean dataset macro-F1 0.3738215 (NSL-KDD 0.3927773; UNSW-NB15 0.3548657). This is an early validation checkpoint, not a final comparison or independent-test result.
+- Latest observed resources during training: approximately 3.6 GiB free RAM, 16.06 GiB free disk, 5,673 MiB free GPU memory, GPU temperature 55 C. The hard stop remains <2 GiB free RAM, <10 GiB free disk or CUDA allocation >=6 GiB.
+- Original src/novel_ids code, accepted checkpoints, source datasets, split artifacts, prediction files and manifests remain untouched. No winning adapter or scientific improvement has been declared.
+
+
+## 2026-12-13 — Step 2 training progress check
+
+- Resumed monitoring of the existing sequential experiment process (PID 20156); it remains active. No duplicate runner was started.
+- shared_only / seed 42 has advanced to global step 3,000 of 10,000; six validation evaluations completed; no degradation stop streak. Best validation mean dataset macro-F1 is 0.4802762 (NSL-KDD 0.5461500; UNSW-NB15 0.4144024), checkpoint step 3,000.
+- Latest resource check: 4.65 GiB free RAM, 15.49 GiB free C: disk, 5,673 MiB free GPU memory, GPU temperature 55 C. Process memory approximately 0.82 GiB at last process inspection.
+- Run remains validation-only; no independent-test data accessed and no final comparison/selection is available yet. Original source code/checkpoints/data/splits/predictions remain untouched.
+
+
+## Step 2 continuation check — 2026-12-13
+- The original sequential runner (launcher PID 20156; Python training child PID 33336) remains active; no duplicate runner was started.
+- Current run remains `shared_only`, seed 42. Latest saved best checkpoint is still global step 3,000/10,000, validation mean macro-F1 0.480276; NSL-KDD 0.546150 and UNSW-NB15 0.414402. This is a validation-only interim checkpoint, not a final result.
+- Training child CPU time increased from 843.7 s to 979.7 s between checks, confirming active computation despite no newer best-checkpoint metadata.
+- Latest resource snapshot: free RAM 5.01 GiB; free C: disk 16.17 GiB; GPU used 329 MiB / free 5,673 MiB, utilization 35%, temperature 53 C. All hard resource limits remain satisfied.
+- The runner remains configured for 4 adapter modes × 5 seeds (20 sequential runs), 10,000-step cap/run, 500-step validation, train/validation-only selection. Independent test partitions remain untouched. Continue monitoring the same process; do not restart or change the plan unless a hard stop or verified failure occurs.
+
+
+## 2026-12-13 — Revised Step 2: cancel adapter grid; evaluate one Stage 10 tokenizer improvement
+
+**Source:** User message, 2026-12-13 (project-owner pre-approval).
+
+1. Cancel the 20-run Stage 5B adapter grid. Configurations 3 and 4 use per-dataset adapter branches that cannot serve an unseen dataset under the approved zero-shot design. The owner reports a small dataset-specific branch probe contribution (approximately +0.017 mean macro-F1); this is recorded as owner-supplied rationale unless independently recalculated from the saved probe artifacts. The 20-run grid is not needed.
+2. Retain the existing Shared-Context Adapter as the approved Stage 5 design. Keep `novel_ids_experimental/` and all generated grid outputs as a historical record. Do not modify original Stage 5 source files, Stage 5 snapshot, or accepted checkpoints. Delete nothing.
+3. Stop evidence is recorded at `C:\NOVEL_IDS_runs\step2_adapter_grid\STOPPED_STATUS.md`. Seed 42 completed; seed 43 was stopped with its best saved checkpoint at step 7,000. The worker's exact in-memory step and terminal log tail were not persisted. No remaining grid worker was found after termination.
+4. The only proposed improvement for revised Step 2 is Stage 10 piecewise-linear numeric tokenization (PLE), with variant A existing tokenizer, B PLE replacement for numeric value contribution, and C PLE added to existing Stage 5 token embeddings. No new stage is introduced. Stage 5 protected files and Stage 5/6 checkpoints remain unchanged.
+5. Validation-only acceptance gate: three-seed mean validation mean macro-F1 must exceed variant A by at least 1.5 percentage points; neither dataset's validation macro-F1 may drop by more than 2 points; validation accuracy may not drop on either dataset. Otherwise retain baseline tokenizer A and stop. Maximum four new runs, each capped at 40 minutes.
+6. Independent test evaluation is conditionally authorized only after acceptance, after recording configuration/checkpoint hashes in `PROGRESS.md`, and must include the explicit post-hoc disclosure from the owner message. Do not tune against test data. If any multiclass independent-test metric exceeds 95%, stop and perform a leakage audit before reporting.
+7. No independent test features are to be accessed during implementation, tokenizer-edge fitting, training, selection, calibration, or OOD threshold fitting. Numeric quantile edges are fitted from source training rows only; target-unseen edges, if applicable, use only unlabeled target data under approved Option A.
+8. Technical implementation review found that Stage 10 currently receives only Stage 5 token embeddings, fused `Z_u`, and `M_avail`; raw numeric values and feature identities are constructed upstream by Stage 5. A PLE-only Stage 10 path can be added without editing Stage 5 only if the training and inference callers pass the required raw numeric/identity inputs and preserve the categorical, group, and missingness components. This integration must be tested before training.
+9. **Clarification required before training:** the owner message says “Stage 5 to 9 stay frozen/unchanged” while also requiring the same nonzero CORAL coefficient (0.05). If Stage 7–9 weights are frozen, CORAL has no trainable path and cannot contribute gradients; if Stage 7–9 remain trainable, they are not frozen. Do not launch training until the intended meaning is confirmed. This is an implementation ambiguity, not a hash or resource hard stop.
+10. Baseline validation figures in the owner message were located in `C:\NOVEL_IDS_runs\phaseA_primary_seed43_final_retry2\phaseA_calibration.json`; independent test figures were found in the saved Phase C metrics JSON. The primary checkpoint SHA256 and Stage 5 snapshot SHA256 match the recorded values. Full protected-file manifest comparison remains part of the pre-run gate.
+
+
+## 2026-12-13 — Stage 10 PLE training-semantics clarification
+
+Source: User selected Option 2 in conversation, 2026-12-13.
+
+- Keep Stage 5 and Stage 6 frozen.
+- Preserve the existing training behavior: Stage 7 gate and Stage 8 W_a/W_u projections trainable; Stage 8 CORAL lambda 0.05 remains active and contributes to the loss.
+- Stage 9 remains the existing parameter-free fusion operation (there are no Stage 9 weights to optimize).
+- Stage 10 Transformer plus the new PLE projection/FiLM parameters trainable; Stage 11 classifier trainable.
+- Do not change the approved class-weighted cross-entropy, Stage 8 alignment/CORAL objective, optimizer, batch sizing, source splits or taxonomy.
+- This resolves the earlier freeze/CORAL ambiguity for the revised Stage 10 PLE experiment. It does not authorize changes to Stage 5/6.
+
+## 2026-12-13 - Stage 10 PLE C seed42 recovery attempt and RAM hard stop
+
+- The previously interrupted step2_ple_C_seed42_full run was preserved unchanged. No active training process existed before recovery.
+- First detached-launch attempt used a pre-created run directory and was correctly rejected by the runner's overwrite guard; its launcher/error logs are retained under C:\NOVEL_IDS_runs\step2_ple_C_seed42_recovery01 and C:\NOVEL_IDS_runs\step2_ple_C_seed42_recovery01_logs.
+- Corrected detached launch used a runner-owned fresh output directory C:\NOVEL_IDS_runs\step2_ple_C_seed42_recovery02, with stdout/stderr captured under C:\NOVEL_IDS_runs\step2_ple_C_seed42_recovery02_logs. This confirmed durable error logging.
+- Seed42 PLE C used the unchanged approved configuration: batch 256 per dataset, 20,000-step cap, validation every 500, CORAL lambda 0.05, Stage 5/6 frozen, Stage 7/8/10/11 trainable. PLE edges fitted from 241,051 training rows only; edge SHA-256 8e50716feea8d902bf0e178246ab52b768a0182ada056227cb3520d22c5a22ad.
+- Reference fitting completed, then the runner logged optimizer step 1. The hard RAM guard stopped at step 2: free RAM was 1.93 GiB (<2 GiB). Exact traceback is retained in step2_ple_C_seed42_recovery02_logs\error.log. This is a confirmed RAM hard stop, not a CUDA OOM. No best/last checkpoint or result JSON was created.
+- No experiment hyperparameters, batch size, model source, Stage 5/6 files, or prior results were changed. All partial run folders and logs were preserved; nothing was deleted. Independent test partitions remain unopened.
+- Do not retry the same batch-256 configuration until additional system RAM is available at launch (e.g. after a clean restart and closing nonessential applications). Do not silently reduce batch size because that changes comparability with B43/C43; any such change needs a separately documented experimental protocol. Do not start seed44 until seed42 completes and the validation acceptance gate is evaluated.
+
+
+## 2026-12-13 — Stage 10 PLE recovery runner and detached-launch hardening
+
+- Preserved the interrupted C seed42 recovery05 run and all its checkpoints/logs unchanged. Its best checkpoint is step 500 (validation mean macro-F1 0.6952694); its latest training checkpoint is step 536. The checkpoint predates the addition of RNG, row-sampler and cursor state, so it is not an exact-resume checkpoint. Do not treat it as a completed experiment or resume it as if the stochastic sequence were reproducible.
+- Confirmed recovery05 stopped at step 541 after one validation, with forrtl error (200): program aborting due to window-CLOSE event. At last logged step, free RAM was 3.97 GiB and GPU allocation 552.3 MiB; this is not the configured RAM hard stop or a CUDA OOM. The precise origin of the close event is not proven.
+- Created a duplicate runner at novel_ids_experimental/stage10_ple/run_stage10_ple_experiment_recovery.py; the original runner remains unchanged. The recovery runner saves/restores Python, NumPy, CPU/CUDA Torch, batch-generator and per-dataset sampler RNG state; permutations/cursors; model, optimizer and scaler; validation history and early-stop state. Resume validates Stage5/6/taxonomy hashes and critical run configuration before restoring.
+- Recovery runner passed Python compilation and --help. A checkpoint serialization/restoration round-trip test passed, restoring next step 537, both data cursors, validation history and best metric. This tests state round-tripping, not a complete mid-training resume of the full model.
+- Created C:\NOVEL_IDS_runs\launch_ple_detached.py, which launches the runner in a DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP, with stdout/stderr redirected to persistent logs and PID recorded. A detached-child test survived launcher exit, completed its 8-second run, and wrote both START/FINISH records to the redirected log.
+- No protected Stage5/6 files/checkpoints, model architecture, loss, optimizer, batch size, split, taxonomy or test-data handling were changed. No existing files or partial runs were deleted. The recovery05 partial checkpoints remain preserved.
+- Next authorized action: start a fresh, same-configuration C seed42 run in a new unique output directory using the hardened launcher. Do not claim the old recovery05 checkpoint is an exact continuation. Keep seed44 pending the pre-registered validation acceptance gate.
+
+
+## 2026-12-13 — Stage 10 PLE C seed42 recovery06 completed
+
+- Hardened detached run completed normally at step 8,500 after the configured six non-improving validation checks (after the minimum eight validations). No window-close error occurred.
+- Best checkpoint: step 5,500; validation mean macro-F1 75.165659%; NSL-KDD macro-F1 91.554624%, accuracy 99.796602%; UNSW-NB15 macro-F1 58.776695%, accuracy 80.893360%.
+- Compared with saved A seed42 validation: mean macro-F1 improved from 72.9957% to 75.1657% (+2.1700 pp); NSL-KDD macro-F1 +0.1129 pp and accuracy +0.0678 pp; UNSW-NB15 macro-F1 +4.2269 pp and accuracy +0.6093 pp. Seed42 meets the per-seed direction of the pre-registered gate.
+- Run result: 8,500 steps, 1,501.14 seconds, peak GPU allocation 552.3 MiB. Best checkpoint SHA256 0f5db4071774a4d5332d1bf2fb9342284afdf4a88cf0499bb0b46cb2010a3504; last checkpoint SHA256 2171fd5a77908f5ebb65e2ae36c8bea69453ba7c006bf80643a6a4523f025ff1.
+- Final resource check: 6.57 GiB free RAM, 15.31 GiB free C: disk, 0 MiB GPU used; training PID exited. No independent test partition was opened.
+- Combined with C seed43, the two-seed mean validation macro-F1 gain over matching A seeds is approximately +2.19 percentage points. The approved C seed44 run remains necessary for the three-seed acceptance decision. Proceed with C seed44 only; do not run independent test evaluation yet.
+
+
+## 2026-12-13 — Stage 10 PLE three-seed validation acceptance gate PASSED
+
+- Final C seed44 completed normally at step 7,500 after six non-improving validations. Best checkpoint step 4,500: mean macro-F1 73.891258%; NSL-KDD macro-F1 94.089627%, accuracy 99.728803%; UNSW-NB15 macro-F1 53.692890%, accuracy 80.647898%. Best SHA256: 2c4d0a59b5efeaa1044e288f7bd6480b8a5961863009249038872d6a1b1da64d.
+- Matching A vs C three-seed validation averages:
+  - Mean of dataset macro-F1: A 73.3636%, C 75.0279%, gain +1.6644 percentage points (required >=1.5 pp).
+  - NSL-KDD macro-F1: A 92.0402%, C 92.7868%, gain +0.7466 pp (no >2 pp drop).
+  - UNSW-NB15 macro-F1: A 54.6869%, C 57.2690%, gain +2.5821 pp (no >2 pp drop).
+  - NSL-KDD accuracy: A 99.6730%, C 99.7315%, gain +0.0585 pp.
+  - UNSW-NB15 accuracy: A 79.8661%, C 80.5944%, gain +0.7283 pp.
+- All per-seed validation accuracy comparisons also pass: C42, C43 and C44 each exceed their matching A seed's accuracy on both datasets. Therefore all pre-registered validation acceptance conditions pass.
+- C42 best: step5500, mean 75.165659%, SHA256 0f5db4071774a4d5332d1bf2fb9342284afdf4a88cf0499bb0b46cb2010a3504. C43 best: step5000, mean 76.026861%, SHA256 65d86592ccdc7967bf71dad62b5f5f25834b40e12fdc601a6ab9a4b9cf090991. C44 best: step4500, mean 73.891258%, SHA256 2c4d0a59b5efeaa1044e288f7bd6480b8a5961863009249038872d6a1b1da64d.
+- Select C seed43 best checkpoint for the single final calibration/test path because it has the highest validation mean macro-F1 among the three C seeds. This selection is validation-only; no test partition has been opened. Do not ensemble seeds or tune based on test.
+- The full acceptance gate is passed. Next: record selected checkpoint/config/PLE-edge/taxonomy hashes, fit temperature and OOD references/thresholds using validation and training partitions only, then perform the conditionally authorized one-shot independent test evaluation with the mandatory post-hoc disclosure. No test access before hash record and calibration artifacts are complete.
+
+
+## 2026-12-13 — One-shot PLE C independent test completed; do not promote over primary
+
+- Completed one independent-test evaluation using only test_independent: NSL-KDD 21,880 rows and UNSW-NB15 73,791 rows (pooled 95,671). test_full was not evaluated. No test tuning or rerun occurred.
+- Selected C seed43 checkpoint SHA256 65d86592ccdc7967bf71dad62b5f5f25834b40e12fdc601a6ab9a4b9cf090991; calibration SHA256 6eab358dda1eb85ae09b05b6d5bb1cb17cf1ed6086259f9ab162d1b515f9596c; frozen config SHA256 ef41dc83708a5b9b9c8dd9e02b65ba6f306a8d9c2a2bdfb126359d4f5beea799.
+- Pooled independent test: accuracy 76.6523%, macro-F1 45.0831%, weighted-F1 77.1859%. Original pre-registered primary result: accuracy 76.81%, macro-F1 47.67%, weighted-F1 77.68%. PLE differences: -0.16 pp accuracy, -2.59 pp macro-F1, -0.49 pp weighted-F1. PLE C did not improve on the primary model on these pooled test metrics.
+- Per-dataset multiclass results (macro-F1 averaged only over classes with nonzero true support): NSL-KDD accuracy 77.30%, macro-F1 57.58%, weighted-F1 73.01%; UNSW-NB15 accuracy 76.46%, macro-F1 46.39%, weighted-F1 79.22%. Full 12-class per-class metrics and confusion matrices retained in results.json.
+- Native results: NSL 5-family accuracy 77.30%, macro-F1 57.58%; UNSW 10-class accuracy 76.46%, macro-F1 46.39%.
+- Pooled binary attack-vs-normal: accuracy 84.90%, precision 83.14%, recall 89.58%, F1 86.24%, specificity 79.66%, FAR 20.34%. NSL binary F1 78.03%; UNSW binary F1 88.24%.
+- Selective evaluation: frozen p10 confidence threshold produced 84.40% test coverage and 83.04% selective accuracy. The validation-selected 90%-accuracy operating point (93.08% validation coverage, 90.01% validation selective accuracy) produced 90.01% test coverage but only 79.29% test selective accuracy. Validation selective performance did not generalize to test.
+- Pooled OOD test-only proxy: AUROC 80.52%, average precision 28.95%, FPR@95TPR 60.16%, with 3,715 positive NSL test-only attacks. NSL-only AUROC 87.68%; UNSW had no positives under this proxy, so its ranking metrics are undefined. This is not a strict leave-one-family-out benchmark.
+- ECE: NSL-KDD 20.53%, UNSW-NB15 6.59%. Pooled risk-coverage table and all class-level metrics are in results.json.
+- Result JSON SHA256 after supported-class macro-average correction: B9B1D1530FEABD4C9DBFA9D8F48D8332381CD1A6608E308BA036ED37239D04A1. NSL prediction CSV SHA256 56AFA9D410E353797A06822BE95D5B126703EA1CE91287772F86AE0113D3AA83; UNSW prediction CSV SHA256 06D133D8900E05D1B72E7AA7259F185BFAB25D0BA9E331BFE2E08E27B52D4DC1.
+- Mandatory disclosure recorded in results.json and docs/STEP2_PLE_FINAL_REPORT.md: this model was developed after the primary model's test results were seen; its test numbers are not an unbiased estimate.
+- Decision: retain the original primary model as the default reference; do not promote PLE C based on this post-hoc test. Do not tune PLE against these test results. Keep PLE C as an experimental candidate pending a future pre-registered unseen-data evaluation.
+- The standard inference API does not yet load the PLE checkpoint. This experiment used the dedicated experimental PLE inference path. No protected Stage5/6 files or original runner were changed.
+- Test process exited normally. Final resource check: 5.79 GiB free RAM, 10.77 GiB free C: disk, GPU idle.
+
+
+## 2026-12-13 — Step 2 closure and production inference lock
+
+- Decision: do not promote PLE C. Its pooled one-shot independent-test accuracy/macro-F1/weighted-F1 (76.65/45.08/77.19%) were below the original primary (76.81/47.67/77.68%). The mandatory post-hoc disclosure remains in docs/STEP2_PLE_FINAL_REPORT.md.
+- Preserve PLE C checkpoints and research artifacts in C:\NOVEL_IDS_runs\step2_ple_C_seed43_full and associated experiment directories. No cleanup/deletion.
+- Keep app.py default checkpoint at C:\NOVEL_IDS_runs\stage7_11\coral_screen_lambda0p05_seed43; retain explicit NOVEL_IDS_CHECKPOINT environment override.
+- Actual public CUDA load_model() smoke test passed. Loaded primary SHA matches the API's frozen PRIMARY_SHA; Stage5/Stage6 hashes match.
+- Focused regression suite covering inference onboarding/source schemas/streaming and Stage10–12: 43 passed. This does not represent a full repository test-suite pass; the prior full-suite report of 182 passed/1 protected Stage5 synthetic fixture failure remains.
+- No changes to production inference code, app code, protected Stage5/6, primary checkpoint, calibration, or thresholds. PLE C remains separate and is not exposed as a selectable dashboard model.
+
+## 2026-12-13 — dashboard disk-backed result storage decision
+
+- Decision: keep the public predict_csv default return type unchanged for compatibility; add an explicit disk_backed=True mode for the Streamlit application.
+- Decision: use SQLite as the persisted prediction store so dashboard filtering, sorting and pagination can be performed in SQL without materializing the full prediction table in RAM.
+- Decision: compute decision/category/confidence summaries from the SQLite result store and preserve the existing Stage 12 outputs, calibrated confidence and OOD values. The UI review slider remains display-only.
+- Decision: preserve existing history semantics (session-local latest 20 analyses), but retain only result-store references in session state. Store databases persist under C:\NOVEL_IDS_runs\dashboard_results; no automatic cleanup is performed to avoid deleting user artifacts.
+- Safety: disk-backed output checks free space on the C: volume used by C:\NOVEL_IDS_runs and stops below 10 GiB. Existing inference RAM hard stop below 2 GiB remains active.
+- Evidence: 44 focused inference/Stage10–12 tests passed; 9 streaming/onboarding tests passed; direct 12-row disk-backed frozen-model inference preserved decision counts; AppTest Results and export passed with zero exceptions; actual upload-to-SQLite app flow passed with zero exceptions.
+- Not established: 1 GiB throughput/capacity, multi-session concurrency, persistent-history recovery after Streamlit restart, or Streamlit's peak memory while delivering a large download. Do not claim these are verified.
+- Model selection and research metrics are unaffected. Original Stage7–11 primary remains default; Stage5/6 and their checkpoints remain protected.
+
+
+## 2026-12-13 — Stage 5B baseline completion vs cancelled Step 2 grid
+
+- Verified source: the accepted baseline's Stage 5B shared-context adapter is implemented in dual_encoder.py; D_5B is implemented in reconstruction_decoder.py and used by stage5_training.py to train and validate reconstruction heads.
+- Verified artifacts: Stage 5 snapshot and accepted Stage 6 checkpoint exist and their SHA-256 values match the recorded frozen values. The production Stage 7–11 primary checkpoint SHA also matches.
+- Clarification: the separate Step 2 four-adapter-mode, five-seed (20-run) Stage 5B comparison was cancelled by the project owner. It is not a prerequisite for the accepted baseline; seed42 completed and seed43 was stopped at its best saved step 7,000 checkpoint. Remaining planned runs were not completed and no winner was selected.
+- The cancelled experiment remains archived and must not be resumed. The original Shared-Context Adapter remains the approved baseline.
+- No Stage 5/6 source or checkpoint was changed during the dashboard result-store implementation.
+
+
+## 2026-12-13 — controlled 100,000-row disk-backed benchmark decision
+
+- Decision: use a 100,000-row synthetic repeated-fixture run as an engineering throughput check only; do not treat it as a research metric or representative traffic benchmark.
+- Observed: 12.58 MiB input; onboarding 9.99 s; inference + SQLite store 23.59 s; total 33.58 s; 4,238.5 rows/s; database 26.71 MiB; 100-row page retrieval and 100,000-row summary reconciliation passed.
+- Resource evidence: free RAM remained above 2 GiB (mid-run observation 3.12 GiB; post-run 4.76 GiB); post-run C: free space 11.58 GiB; GPU 127 MiB used / 0% utilization.
+- Added a dynamic free-disk check during inference output writes and SQLite import, preserving the 10 GiB hard stop throughout the run.
+- No 1 GiB test, concurrency test, or representative traffic performance claim is made.
+
+
+
+## 2026-12-13 — Targeted class-weight diagnostic and experimental runner
+
+- Reviewed the selected primary checkpoint's saved validation metrics at step 5,000 (seed 43). NSL-KDD validation macro-F1 was 91.07%; UNSW-NB15 was 56.56%. UNSW per-class recall was DoS 52.82%, Analysis 22.99%, Backdoor 8.19%, Shellcode 69.55%, Worms 20.00%; the major residual errors are concentrated in the UNSW source.
+- The existing unified-head training runner computes one inverse-square-root class-weight vector from pooled NSL-KDD + UNSW training labels. This can underweight classes that are rare within UNSW because the same attack family may have much larger support in NSL-KDD.
+- Training-only label counts confirmed UNSW support: Normal 44,800; DoS 9,811; Reconnaissance 8,393; Exploits 26,714; Fuzzers 14,548; Generic 32,000; Analysis 1,600; Backdoor 1,397; Shellcode 906; Worms 104.
+- Prepared isolated experimental runner `C:\NOVEL_IDS_runs\run_stage7_11_per_dataset_weights.py`. It computes inverse-square-root, clip-ratio-15 class weights independently per source, uses each source's weights for its corresponding half-batch, records the weights/counts in run_config, and adds 2.5 GiB pre-reference / pre-optimizer plus 2 GiB in-loop RAM hard stops. Stage5/6 hashes and the original runner/checkpoints are unchanged.
+- Runner Python compilation passed. Dataset-specific weight calculation passed finite/active-class/absent-class checks. Example UNSW weights: Normal 0.2818, DoS 0.4353, Analysis 1.0778, Backdoor 1.1535, Shellcode 1.4323, Worms 4.2276.
+- No training was launched in this diagnostic pass. Free RAM was 4.16 GiB and C: free space 11.24 GiB. Historical Stage7 training logs show free RAM falling below 2 GiB during reference fitting/first optimizer step. The available precomputed cache uses a fixed one-draw augmentation and is not an exact match for the original per-access random augmentation path; it was therefore not silently substituted for a matched comparison.
+- Next experiment remains validation-only: compare a matched baseline and per-dataset-weight variant under the same batch size, augmentation protocol, seed and 5,000-step cap. Do not evaluate or tune on independent test partitions. Start only when RAM/disk preflight safely supports the matched runs.
+
+
+## 2026-12-13 — Matched pooled-vs-per-dataset class-weight experiment (validation only)
+
+- Created isolated runner `C:\NOVEL_IDS_runs\run_stage7_11_per_dataset_weights.py`; production source/checkpoints remain unchanged. Runner compiles and uses the frozen Stage5/Stage6 hashes, seed 43, lambda_CORAL=0.05, unified 12-class head, batch 256 per dataset, 8,000-step cap, 500-step validation cadence, and training-only class weights.
+- Matched pooled-weight control completed successfully at `C:\NOVEL_IDS_runs\class_weight_comparison\pooled_seed43_b256_retry2`. Early stopping at step 8,000; best checkpoint at step 5,000; validation mean macro-F1 74.9178% (NSL-KDD macro-F1 93.4739%, UNSW-NB15 macro-F1 56.3617%). At that checkpoint UNSW recall: DoS 54.65%, Analysis 21.05%, Backdoor 6.83%, Worms 20.00%. This is a newly run matched control, not an independent-test result and not a production promotion.
+- Earlier baseline records (A seed43 73.8158% validation mean macro-F1) are not identical to this newly reproduced control. Treat the new pooled-vs-per-dataset comparison as a matched pair only; do not merge the values or claim a production improvement until the discrepancy is reconciled.
+- Per-dataset-weight variant was prepared and repeatedly preflighted, but no usable validation checkpoint was produced. One attempt stopped at step 92 when free RAM reached 2.10 GiB; later attempts stopped before optimizer start at 2.41–2.47 GiB to preserve the 2 GiB hard floor and a buffer. A 128-per-source batch was rejected because Stage8 CORAL requires at least 256 samples per source. No independent test data were accessed.
+- To reduce overhead, the experimental runner now reuses the baseline's raw input memmaps (features only; on-the-fly augmentation remains seeded and generated during training), trims process working set after memmap creation and reference fitting, uses 256-row reference/validation chunks, explicitly releases reference tensors, and keeps runtime RAM hard stops. The matched baseline run itself remained stable above 2 GiB, but the variant needs more RAM headroom before safe training.
+- Current blocker: close unused applications / browser windows to free additional RAM before retrying the per-dataset variant. Do not relax the 2 GiB hard stop, reduce the per-source batch below 256, or evaluate the independent test set to compensate.
+
+
+## 2026-12-23 — Master improvement prompt: Phase 0 integrity and preflight
+
+- Source: master improvement prompt, 2026-12-23.
+- Decision: use the latest Stage 6 trainer provenance as the current protected Stage 5 source/config hash record. The older stage5_training.py value 88BFF4FE... matches the pre-repair backup; current EE3D8FE2... is the later recorded current source hash. All eight current protected Stage 5 source/config hashes, the Stage 5 snapshot, and the primary checkpoint match their current recorded values. This is not an unexplained mismatch.
+- Implemented new scripts/resource_guard.py; Python compilation and a live preflight passed. No packages installed and no protected file changed.
+- Read the earlier per-dataset class-weight logs. Host RAM was the bottleneck: reference fitting reduced free RAM to about 2.86 GiB, then the first optimizer step reduced it to 2.19 GiB (one run safely stopped at step 92 at 2.10 GiB; retry 1 reached 1.90 GiB). Later attempts stopped before optimizer start around 2.40–2.49 GiB. GPU peak was only 467.5 MiB. The new head-only plan avoids repeating Stage 8 reference fitting.
+- Test supports were counted only from the saved prediction CSV true_family column. No test features were opened. Full counts are in C:\\NOVEL_IDS_runs\\improve_20261223\\phase0_class_supports.json.
+- PLE C row-level validation predictions are absent; the read-only far-subset protocol comparison cannot be computed. Do not regenerate them under this read-only check; continue with full and far validation metrics.
+
+
+## 2026-12-23 — Phase 2 sampler interpretation (pre-registered)
+
+- Source: master improvement prompt, 2026-12-23.
+- The H2 text says sampling probability proportional to count^p while also calling the method class-balanced. A positive exponent on class count would favor majority classes and contradict the minority-class objective. Interpret this as per-row sampling weight proportional to count^(-p), p in {0.5, 0.75}; record this explicitly in the Phase 2 report. H0 remains the current saved capped inverse-sqrt weights; H3 uses per-dataset sqrt-balanced weights capped at 20 times the smallest active-class weight.
+- Head-only candidates start from the same frozen primary Stage 11 head and use cached Z_t; this keeps the comparison focused on the loss/sampling changes. No primary checkpoint is overwritten.
+
+
+## 2026-12-23 — Phase 2 head-loss implementation details (pre-registered)
+
+- Source: master improvement prompt, 2026-12-23.
+- H1 uses training-time logit adjustment `logits + tau * log(smoothed per-dataset class prior)` with Laplace-smoothed priors; inference uses the unadjusted logits followed by the same validation-fitted global temperature procedure.
+- H0 and all candidates initialize from the same frozen primary Stage 11 classifier state; H0 retrains with the saved current capped inverse-sqrt weights. H1/H2 use unweighted cross-entropy; H3 uses focal loss with per-dataset capped sqrt-balanced weights; H4 adds label smoothing 0.05 to the best H1/H2/H3 configuration.
+- Phase 2 uses 5,000 steps per run initially, batch 256 per dataset, AdamW lr 0.0005, weight decay 0.0001, gradient clip 1.0. A 100-step smoke test may reduce steps before launch if the 3-hour cap would be exceeded.
+
+
+## 2026-12-23 — Phase 3 G1/G2 HGB and ensemble protocol (pre-registered)
+
+- Source: user's 2026-12-23 master improvement prompt.
+- Phase 2 H0–H4 produced no candidate satisfying Section 8; primary remains the selected Phase 2 head. Phase 3 therefore uses the frozen primary head as the neural probability reference.
+- G1 uses only frozen Z_t features and is the schema-agnostic candidate. G2 concatenates Z_t with the dataset's own preprocessed numeric features and is a source-format ceiling only; it is not evidence of unseen-schema generalization.
+- HGB settings: HistGradientBoostingClassifier, learning_rate=0.08, max_leaf_nodes=31, l2_regularization=1.0, max_iter<=300, per-dataset sqrt-balanced sample weights. Screening seed 42 plus finalist seeds 43, 44, 45.
+- Early-stopping holdout is a 15% GroupShuffleSplit of training rows, grouping exact duplicate raw-numeric feature rows so duplicates cannot cross the fit/early-stop boundary. Manual warm-start checks every 25 iterations; stop after four checks without at least 0.0005 macro-F1 improvement. This check cadence/patience is an implementation detail; the held-out rows remain training-only and are never the project validation/test sets.
+- E1 averages primary neural probabilities with G1 HGB probabilities; E2 averages primary neural probabilities with G2 HGB probabilities. HGB contribution weights are searched from 0.0 to 1.0 in 0.1 increments, selected on the far validation subset, with full-validation metrics as the tie-break. Use finalist-seed probabilities for ensemble seed-variance checks.
+- Final candidate probabilities receive one pooled/global temperature calibration on validation only. Recompute tau_conf from the 10th percentile of calibrated maximum class probability. Keep the Z_t-based OOD detector unchanged and record tau_ood at the 95th percentile of its validation score distribution.
+- Apply one class-bias coordinate-ascent search only to the best Phase 3 candidate: each class bias in [-2.0, 2.0] by 0.25, three passes, objective = mean far-subset macro-F1 + 0.5 * mean full-validation macro-F1 - 0.002 * sum(bias^2).
+- Section 8 acceptance remains mandatory: mean far-subset macro-F1 gain >=2.0 percentage points; per-dataset full-validation macro-F1 and accuracy drop no worse than 1.5 points; far-subset macro recall improves; no class with >=50 validation rows loses >10 F1 points; improvement exceeds finalist-seed standard deviation. Select best qualifying candidate by far macro-F1, tie-break by far macro recall. If none qualify, primary remains final.
+- No independent-test rows/features are accessed in Phase 3. Training-row Z_t are in-sample with respect to the frozen supervised encoder/head training; this limitation must be disclosed in the final report.
+
+
+## 2026-12-23 — Phase 3 selector eligibility and threshold guard
+
+Before the Phase 3 selector was launched, code review identified two policy mismatches in the experimental selector: it ranked source-format-specific G2/E2 candidates as eligible for selection, and a non-primary candidate could receive a confidence or OOD threshold below the frozen primary threshold. The selector was corrected so only schema-agnostic G1/E1 candidates can be selected; G2/E2 remain diagnostic/source-format ceilings. Candidate confidence and OOD thresholds are clamped to at least the frozen primary values. The existing HGB run was not restarted or duplicated. No protected files, checkpoints, datasets, or splits were changed. The selector changes are not yet executed or validated; they will be syntax-checked before its single authorized run.
+
+
+## 2026-12-23 — Selector syntax validation
+
+The edited Phase 3 selector passed Python AST syntax parsing. The HGB training process remained active and was not interrupted. Exact progress at the time of this note: 8/16 models complete; UNSW-NB15 G1 seed 42 was training. An earlier conversational progress count of 10/16 was corrected; the progress JSON is authoritative.
+
+
+## 2026-12-23 — Resume-attempt enforcement
+
+Review of the already-running `continue_phase3.ps1` shows its on-disk script allows up to three automatic HGB resume attempts. The current HGB process is alive and progressing, so no resume branch has run. The current run will be monitored manually; if the original HGB process exits incomplete, permit only one resume and enforce a hard stop on that resume's failure (do not allow a second resume). No process was restarted or duplicated for this review.
+
+The on-disk `continue_phase3.ps1` was changed to permit only one HGB resume on future launches. This does not alter the already-running PowerShell process's in-memory script; therefore the current process remains subject to manual supervision and the second-failure hard stop.
+
+
+## 2026-12-23 — HARD STOP: independent-test artifacts opened outside Phase 9
+
+An inspection call inadvertently read the pre-existing Phase C independent-test results.json and the NSL-KDD/UNSW-NB15 independent-test primary prediction CSVs before the authorized Phase 9 step. This violated the explicit rule not to open test data outside Step 4. No new evaluation, tuning, or metric computation was performed in this turn, but stored test results/predictions were exposed. In accordance with the owner's hard-stop rule, Phase 3 HGB and its orchestrator were stopped; the selector and Phase 9 were not run. Last verified Phase 3 progress was 9/16 HGB models complete. See RESUME.md. Any future valid headline test claim requires a newly frozen, genuinely untouched holdout or a revised protocol with explicit prior-exposure disclosure. No protected assets were changed.
+
+
+## 2026-12-23 — User-directed validation-only Phase 3 continuation
+
+Following the earlier test-artifact exposure hard stop, the user explicitly instructed: “check and continue.” The project was rechecked: no Phase 3 process remained; 9/16 models were complete; the current UNSW-NB15 G1 seed43 state was marked training but had no saved early-stop working checkpoint, so this model must restart from its beginning. Resources passed preflight (5.27 GiB free RAM, 14.78 GiB free C: disk, GPU 0/6 GiB). Continue Phase 3 only using train/validation artifacts and validation metrics; do not open any independent-test artifacts. Phase 9 remains blocked pending a revised test-integrity protocol and a genuinely untouched holdout. Only one HGB resume invocation is authorized; if it fails, stop.
+
+Resume execution details: single invocation started at 14:11:34 under terminal PID 11724; one Python worker is performing the model fit (the other Python process is its launcher/parent, not a second training job). First progress event at 14:12:22: UNSW-NB15 G1 seed43 iteration 25/300, grouped early-stop Macro-F1 0.599731. Resources remained above hard limits. Continue monitoring this one invocation; do not launch another.
+
+
+### 2026-12-29 — Phase 3 recovery audit and single resume
+- Live process inspection found no active Phase 3 HGB worker or selector. The authoritative progress file was at `C:\NOVEL_IDS_runs\improve_20261223\phase3\phase3_hgb_progress.json`: 14/16 models complete; `unsw_nb15/G2/seed44` marked training at iteration 125; seed45 had not yet started. The HGB and orchestrator logs were last updated on 2026-12-23.
+- Pre-resume resources: 4.37 GiB free RAM, 18.24 GiB free C: disk, GPU 0/6 GiB. No Python training process was active. PID 11624 was an unrelated Edge renderer, so the old orchestrator's hard-coded PID wait was not used.
+- Invoked `phase3_hgb_ensembles.py --resume` exactly once (Desktop Commander session PID 29664). No second HGB resume or parallel training job was started. A conditional watcher (PID 23232) waits for that process to exit, then requires `PHASE3_HGB_COMPLETE` and `model_count=16`, waits 120 seconds, and invokes `phase3_ensemble_select.py` exactly once. If HGB is incomplete, the watcher exits without selection.
+- No independent-test artifacts were opened during this recovery. No protected file, checkpoint, dataset or split was modified; no package installation, Git operation or deletion was performed.
+
+
+## 2026-12-29 — Phase 9 prior-exposure disclosure
+- The existing `RESUME.md` records that saved Phase C independent-test results and primary prediction CSVs were inadvertently opened during preparation on 2026-12-23, before the then-authorized Phase 9 step. This prior exposure cannot be undone and the existing primary results must not be described as a newly untouched blind holdout.
+- The project owner has now supplied a revised one-go protocol explicitly authorizing Phase 9, including reuse of saved primary predictions when their hashes match and a separate post-selection evaluation only if the selected candidate differs. Proceed only under that revised protocol, with the prior exposure disclosed in the report. Do not use prior test results to select, tune, calibrate, or change the Phase 3 validation decision. The candidate-specific post-selection caveat required by the owner must appear in every table when a non-primary candidate is evaluated.
+- No independent-test file was opened during the 2026-12-29 Phase 3 recovery/preparation checks. Phase 9 remains deferred until Phase 3 selection and freeze verification are complete.
+
+
+### 2026-12-29 — Phase 3 resume-state audit note
+- Source review found a resume-state key mismatch in `phase3_hgb_ensembles.py`: `train_one()` restores `best_score` from `work_state['best_score']`, while the progress writer stores the value as `best_grouped_train_macro_f1`. For the resumed `unsw_nb15/G2/seed44` model, this means the earlier score at `best_iter=25` was not restored and the resumed run may choose a later iteration. This issue was identified after the single authorized resume began; the active process was not interrupted or duplicated.
+- Scope: the affected model is G2, a source-format ceiling that is ineligible for schema-agnostic selection. All G1 models were already complete before the resume; E1/G1 headline selection is not affected. G2/E2 diagnostic results will be reported separately with this limitation explicitly disclosed and will not be used as shipping candidates. No second resume or corrective retraining will be launched.
+
+## 2026-12-29 — Phase 3 completion, artifact freeze, and GitHub main consolidation
+
+- Phase 3 HGB training completed all 16/16 G1/G2 models. The validation-only selector accepted schema-agnostic candidate G1 under Section 8. The report records mean far-validation macro-F1 0.7873076818 and mean far-validation macro-recall 0.7867125106. These are validation results, not independent-test results; the Phase 3 report records `independent_test_accessed=false`. The report also retains the in-sample Z_t training-feature caveat.
+- Model SHA-256 values were checked against the HGB manifest for all 16 models. A freeze manifest was created at `C:\NOVEL_IDS_runs\improve_20261223\phase3\phase3_freeze_manifest_20261229.json`; its 40 listed files were copied to `C:\NOVEL_IDS_runs\phase3_frozen_20261229\` and every copied file hash was verified. The frozen copy contains 40 artifacts plus the manifest (41 files; 23.74 MiB).
+- GitHub `main` already contained the PR #2 merge of `novel-ids-project`, but six older project files were absent from its tree because the earlier merge retained their removal from `main`. A separate temporary worktree based on current `origin/main` restored exactly those six files from `origin/novel-ids-project`; their Git blob IDs were verified against the source branch. Commit `7700bcc` (`Restore legacy NOVEL-IDS project assets`) was pushed as a fast-forward to `main`.
+- After fetch, `origin/main` and `origin/novel-ids-project` have identical trees; the project branch is an ancestor of `main`. Local `main` was fast-forwarded to `7700bcc`. The `novel-ids-project` branch was not deleted, and the active project worktree was not switched or cleaned.
+- Current uncommitted implementation/improvement files were not staged, committed, or pushed. The only GitHub commit in this consolidation was `7700bcc`, containing the six pre-existing files above. No force-push, reset, clean, or deletion was performed.
+
+## 2026-12-29 — Phase 9 pre-test provenance hard stop
+
+- Phase 9 pre-test verification checked 37 provenance items. Thirty-six passed: the Phase C freeze-manifest hash; all other frozen artifact hashes including primary checkpoint/configuration, calibration, Stage5/Stage6, taxonomy, feature schema, test-artifact file hashes, baseline artifacts and evaluator; selected G1 HGB model hashes for seeds 43/44/45 on both datasets; and saved primary independent-test prediction-file hashes.
+- One frozen-manifest entry failed: `scripts/phaseC_recovery_execute.py` (`phaseC_recovery_evaluator`) expected SHA-256 `5b20ab90ee76f3872e65fc0fc9e76402f8abc55719da9d0eae6f2f363d2ecd3d`, actual SHA-256 `a63b65debd48127e94825f5d51e205f877de33219dd6338f907be7ba231c8cb2`.
+- This is a provenance-hash mismatch and therefore a hard stop under the revised one-go protocol. No independent-test feature arrays were loaded, no Phase 9 evaluation process was launched, and no metrics were computed. The saved primary prediction files were hash-checked only; they were not read or reused yet.
+- Resources at the check: 5.59 GiB free RAM and 16.98 GiB free C: disk. The mismatch, not a resource limit, stopped Phase 9.
+- Do not silently rewrite the old freeze manifest, rerun the one-shot evaluation, tune, retrain, or change thresholds. Reconcile the evaluator-script provenance and establish an auditable approved Phase 9 manifest before any test-feature access. Prior exposure of saved Phase C test results/predictions remains disclosed and cannot be represented as a fresh blind holdout.

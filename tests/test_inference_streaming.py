@@ -147,3 +147,33 @@ def test_prediction_enforces_hard_free_ram_limit_before_model_execution():
     }
     with pytest.raises(RuntimeError, match="HARD STOP: free RAM below 2 GiB"):
         _predict_input_batch(model, inputs, batch_size=1, row_offset=0)
+
+def test_prediction_store_pages_filters_and_streams_filtered_csv(tmp_path):
+    import sqlite3
+    from novel_ids.inference.api import PredictionStore
+
+    database = tmp_path / "predictions.sqlite3"
+    rows = [
+        (0, "Normal", "Normal", "Normal", 0.91, 0.03, "nsl_kdd"),
+        (1, "Known attack", "DoS", "DoS", 0.88, 0.02, "nsl_kdd"),
+        (2, "Unfamiliar", "Unfamiliar", "Probe_Recon", 0.32, 0.04, "unsw_nb15"),
+        (3, "Known attack", "Probe_Recon", "Probe_Recon", 0.77, 0.03, "unsw_nb15"),
+    ]
+    with sqlite3.connect(database) as con:
+        con.execute("""CREATE TABLE predictions (
+            row_index INTEGER, decision TEXT, predicted_category TEXT,
+            best_guess_class TEXT, confidence REAL, ood_score REAL, source_branch TEXT
+        )""")
+        con.executemany("INSERT INTO predictions VALUES (?, ?, ?, ?, ?, ?, ?)", rows)
+
+    store = PredictionStore(str(database), 4)
+    assert len(store) == 4
+    assert store.count_filtered("Known attack") == 2
+    assert store.count_filtered(query="probe") == 2
+    page = store.read_page(1, 1, "Known attack", sort_col="row_index")
+    assert page["row_index"].tolist() == [3]
+
+    export = tmp_path / "filtered.csv"
+    store.write_filtered_csv(export, "Known attack")
+    exported = pd.read_csv(export)
+    assert exported["row_index"].tolist() == [1, 3]

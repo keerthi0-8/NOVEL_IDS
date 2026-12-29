@@ -304,6 +304,7 @@ def run_analysis(uploaded, extension: str, dataset_choice: str, label_column: st
                     input_path, model, onboarding=onboarding, label_column=label_column,
                     batch_size=int(batch_size), chunk_size=effective_chunk_size,
                     progress_callback=update_inference_progress,
+                    disk_backed=True,
                 )
                 progress_bar.empty()
                 progress_text.empty()
@@ -328,7 +329,7 @@ def run_analysis(uploaded, extension: str, dataset_choice: str, label_column: st
                 st.session_state["novel_ids_complete_export"] = None
                 history_item = {
                     "meta": meta, "summary": summary,
-                    # Keep one in-memory prediction frame; history references it instead of duplicating it.
+                    # Keep a lightweight disk-backed result-store reference in history.
                     "predictions": predictions,
                 }
                 st.session_state["novel_ids_history"] = (
@@ -421,8 +422,7 @@ def render_dashboard() -> None:
     with left:
         make_donut(counts, "Traffic decision distribution")
     with right:
-        attack_rows = predictions[predictions["decision"] == "Known attack"]
-        attack_counts = attack_rows["predicted_category"].fillna("Unspecified").value_counts()
+        attack_counts = pd.Series(summary.get("attack_category_counts", {}), dtype="int64")
         st.subheader("Attack category distribution")
         if attack_counts.empty:
             st.info("No accepted attack categories in this analysis.")
@@ -548,76 +548,77 @@ def render_results() -> None:
         make_donut(counts, "Prediction distribution")
     with right:
         st.subheader("Attack category distribution")
-        attacks = predictions[predictions["decision"] == "Known attack"]["predicted_category"].dropna().value_counts()
-        if attacks.empty:
+        attack_counts = pd.Series(summary.get("attack_category_counts", {}), dtype="int64")
+        if attack_counts.empty:
             st.info("No accepted attack categories were produced.")
         else:
-            st.bar_chart(attacks.rename_axis("Attack category"), color="#ff7183")
+            st.bar_chart(attack_counts.rename_axis("Attack category"), color="#ff7183")
     st.subheader("Confidence distribution")
-    if "confidence" in predictions and len(predictions):
-        bins = np.linspace(0, 1, 11)
-        hist, edges = np.histogram(predictions["confidence"].astype(float), bins=bins)
-        chart = pd.DataFrame({"Confidence range": [f"{edges[i]:.1f}–{edges[i+1]:.1f}" for i in range(len(hist))],
-                              "Records": hist}).set_index("Confidence range")
+    hist = summary.get("confidence_histogram", [])
+    if hist:
+        chart = pd.DataFrame({
+            "Confidence range": [f"{i/10:.1f}–{(i+1)/10:.1f}" for i in range(10)],
+            "Records": hist,
+        }).set_index("Confidence range")
         st.bar_chart(chart, color="#43c7e8")
         st.caption("Confidence is the model's calibrated maximum class probability. It is not model accuracy.")
     st.subheader("Prediction table")
     threshold = st.slider("Additional UI review flag · confidence below", 0.0, 1.0,
                           step=0.05, key="review_threshold",
                           help="Display-only flag. It does not modify Stage 12 decisions or frozen thresholds.")
-    # Add display-only columns once to the session frame; avoid duplicating a large result table.
-    table = predictions
-    if "prob_Normal" in table.columns:
-        prob_cols = [c for c in table.columns if c.startswith("prob_")]
-        table["attack_probability"] = 1.0 - table["prob_Normal"].astype(float)
-    else:
-        table["attack_probability"] = np.nan
-    table["ui_review_flag"] = np.where(
-        table["confidence"].astype(float) < threshold, "Review", "—"
-    )
-    table["binary_classification"] = np.select([table["decision"] == "Normal", table["decision"] == "Known attack"], ["Normal", "Attack"], default="Rejected")
-    display_columns = ["row_index"]
-    display_columns += ["binary_classification", "decision", "predicted_category", "best_guess_class",
-                        "confidence", "attack_probability", "ood_score", "ui_review_flag"]
-    display_columns = [x for x in display_columns if x in table.columns]
     controls = st.columns([2, 1, 1])
     query = controls[0].text_input("Search rows", placeholder="Search category, decision, row ID…")
     decision_filter = controls[1].selectbox("Decision filter", ["All", *DECISIONS])
     page_size = controls[2].selectbox("Rows per page", [25, 50, 100, 250], index=1)
-    filtered = table
-    if decision_filter != "All":
-        filtered = filtered[filtered["decision"] == decision_filter]
-    if query.strip():
-        mask = filtered.astype(str).apply(lambda col: col.str.contains(query, case=False, na=False)).any(axis=1)
-        filtered = filtered[mask]
-    sort_col = st.selectbox("Sort by", [x for x in ["row_index", "confidence", "attack_probability", "ood_score"] if x in filtered.columns])
+    sort_col = st.selectbox("Sort by", ["row_index", "confidence", "ood_score"])
     ascending = st.checkbox("Ascending", value=True)
-    # The inference output is already in row_index order; skip a full-table sort on the default view.
-    if sort_col != "row_index" or not ascending:
-        filtered = filtered.sort_values(sort_col, ascending=ascending, na_position="last")
-    max_page = max(1, int(np.ceil(len(filtered) / page_size)))
-    page_num = st.number_input("Page", min_value=1, max_value=max_page, value=1, step=1)
-    start = (int(page_num) - 1) * page_size
-    page_frame = filtered.iloc[start:start + page_size]
-    st.dataframe(page_frame[display_columns], width="stretch", height=430, hide_index=True)
-    st.caption(f"Showing {len(page_frame):,} of {len(filtered):,} filtered rows · {len(table):,} total.")
-    export_signature = (query, decision_filter, sort_col, bool(ascending))
-    if st.session_state.get("novel_ids_filtered_export_signature") != export_signature:
-        st.session_state["novel_ids_filtered_export"] = None
-        st.session_state["novel_ids_filtered_export_signature"] = export_signature
-    export_left, export_right = st.columns(2)
-    with export_left:
-        if st.button("Prepare filtered CSV", key="prepare_filtered_csv"):
-            st.session_state["novel_ids_filtered_export"] = filtered.to_csv(index=False).encode("utf-8")
-        if st.session_state.get("novel_ids_filtered_export") is not None:
-            st.download_button("Download filtered CSV", st.session_state["novel_ids_filtered_export"],
-                               "novel_ids_filtered_predictions.csv", "text/csv")
-    with export_right:
-        if st.button("Prepare complete results CSV", key="prepare_complete_csv"):
-            st.session_state["novel_ids_complete_export"] = table.to_csv(index=False).encode("utf-8")
-        if st.session_state.get("novel_ids_complete_export") is not None:
-            st.download_button("Download complete results CSV", st.session_state["novel_ids_complete_export"],
-                               "novel_ids_predictions.csv", "text/csv")
+    if hasattr(predictions, "read_page"):
+        filtered_count = predictions.count_filtered(decision_filter, query)
+        max_page = max(1, int(np.ceil(filtered_count / page_size)))
+        page_num = st.number_input("Page", min_value=1, max_value=max_page, value=1, step=1)
+        start = (int(page_num) - 1) * page_size
+        page_frame = predictions.read_page(start, page_size, decision_filter, query, sort_col, ascending)
+        if not page_frame.empty:
+            page_frame["attack_probability"] = 1.0 - page_frame["prob_Normal"].astype(float) if "prob_Normal" in page_frame else np.nan
+            page_frame["ui_review_flag"] = np.where(page_frame["confidence"].astype(float) < threshold, "Review", "—")
+            page_frame["binary_classification"] = np.select(
+                [page_frame["decision"] == "Normal", page_frame["decision"] == "Known attack"],
+                ["Normal", "Attack"], default="Rejected")
+            display_columns = ["row_index", "binary_classification", "decision", "predicted_category",
+                               "best_guess_class", "confidence", "attack_probability", "ood_score", "ui_review_flag"]
+            st.dataframe(page_frame[[c for c in display_columns if c in page_frame.columns]],
+                         width="stretch", height=430, hide_index=True)
+        else:
+            st.info("No rows match the selected filters.")
+        st.caption(f"Showing {len(page_frame):,} of {filtered_count:,} filtered rows · {len(predictions):,} total.")
+        export_signature = (query, decision_filter)
+        if st.session_state.get("novel_ids_filtered_export_signature") != export_signature:
+            st.session_state["novel_ids_filtered_export"] = None
+            st.session_state["novel_ids_filtered_export_signature"] = export_signature
+        export_dir = Path(predictions.database_path).parent
+        filtered_path = export_dir / "filtered_predictions.csv"
+        complete_path = export_dir / "complete_predictions.csv"
+        export_left, export_right = st.columns(2)
+        with export_left:
+            if st.button("Prepare filtered CSV", key="prepare_filtered_csv"):
+                predictions.write_filtered_csv(filtered_path, decision_filter, query)
+                st.session_state["novel_ids_filtered_export"] = str(filtered_path)
+            export_value = st.session_state.get("novel_ids_filtered_export")
+            if export_value and Path(export_value).is_file():
+                with open(export_value, "rb") as export_handle:
+                    st.download_button("Download filtered CSV", export_handle,
+                                       "novel_ids_filtered_predictions.csv", "text/csv")
+        with export_right:
+            if st.button("Prepare complete results CSV", key="prepare_complete_csv"):
+                predictions.write_filtered_csv(complete_path)
+                st.session_state["novel_ids_complete_export"] = str(complete_path)
+            export_value = st.session_state.get("novel_ids_complete_export")
+            if export_value and Path(export_value).is_file():
+                with open(export_value, "rb") as export_handle:
+                    st.download_button("Download complete results CSV", export_handle,
+                                       "novel_ids_predictions.csv", "text/csv")
+    else:
+        st.warning("This session contains legacy in-memory results. Re-run analysis to use disk-backed pagination.")
     st.download_button("Download analysis summary JSON",
                        json.dumps({"metadata": meta, "summary": summary},                                  indent=2, allow_nan=False, default=str).encode("utf-8"),
                        "novel_ids_analysis_summary.json", "application/json")
@@ -660,7 +661,7 @@ def render_history() -> None:
                           format_func=lambda i: f"{history[i]['meta'].get('filename')} · {history[i]['meta'].get('timestamp')}")
     if st.button("Open selected results", type="primary"):
         item = history[choice]
-        st.session_state["novel_ids_predictions"] = item["predictions"].copy()
+        st.session_state["novel_ids_predictions"] = item["predictions"]
         st.session_state["novel_ids_summary"] = item["summary"]
         st.session_state["novel_ids_analysis_meta"] = item["meta"]
         st.session_state["page"] = "Analysis Results"

@@ -140,3 +140,10 @@ The current saved-artifact evaluation is in `docs/EVALUATION_REPORT.md`; the old
 The six demo sample CSVs (500 rows each) pass their manifest SHA-256 and row-count checks. Their saved generic unseen-route outputs are all Unfamiliar with zero compatibility and Low trust, including the NSL-KDD/UNSW validation samples. This is not source-validation performance; see `demo_samples/README_DEMO_SAMPLES.md`.
 
 S0 validation-only runtime audit passed on 64 raw NSL-KDD validation rows. The recovery evaluator hash mismatch is documented separately; the original evaluator was not recovered, but the approved saved results remain hash-verified and no source-test replay was performed.
+
+
+## 2026-12-13 — Step 2 PLE experiment closure
+
+The Stage 10 PLE C experiment passed its three-seed validation gate but did not outperform the original primary model on the one-shot independent-test comparison. PLE C is retained as a research-only candidate; it is not wired into the standard inference API or dashboard.
+
+The production/default inference checkpoint remains C:\NOVEL_IDS_runs\stage7_11\coral_screen_lambda0p05_seed43. Its actual public CUDA load was verified on 2026-12-13, with checkpoint and Stage 5/6 hashes matching the API guards. The focused inference/Stage 10–12 regression selection passed 43 tests. This is not a full-suite pass; see docs/INFERENCE_API.md for the test-scope note and docs/STEP2_PLE_FINAL_REPORT.md for the PLE results and post-hoc disclosure.

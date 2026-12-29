@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 import shutil
 import sys
 import tempfile
@@ -711,6 +712,65 @@ def _predict_input_batch(
     return output, all_branches
 
 
+@dataclass
+class PredictionStore:
+    """Disk-backed prediction results; only requested pages are loaded into RAM."""
+    database_path: str
+    rows: int
+
+    def __len__(self) -> int:
+        return int(self.rows)
+
+    def _connect(self):
+        return sqlite3.connect(self.database_path)
+
+    def count_filtered(self, decision_filter: str | None = None, query: str = "") -> int:
+        where, params = [], []
+        if decision_filter and decision_filter != "All":
+            where.append('"decision" = ?'); params.append(decision_filter)
+        if query.strip():
+            where.append('(' + ' OR '.join(f'CAST("{c}" AS TEXT) LIKE ?' for c in
+                ("row_index", "decision", "predicted_category", "best_guess_class", "source_branch")) + ')')
+            params.extend([f"%{query.strip()}%"] * 5)
+        sql = "SELECT COUNT(*) FROM predictions" + (" WHERE " + " AND ".join(where) if where else "")
+        with self._connect() as con: return int(con.execute(sql, params).fetchone()[0])
+
+    def read_page(self, offset: int, limit: int, decision_filter: str | None = None,
+                  query: str = "", sort_col: str = "row_index", ascending: bool = True) -> pd.DataFrame:
+        allowed = {"row_index", "confidence", "ood_score", "predicted_category", "decision", "best_guess_class"}
+        if sort_col not in allowed: raise ValueError(f"Unsupported result sort column: {sort_col}")
+        where, params = [], []
+        if decision_filter and decision_filter != "All":
+            where.append('"decision" = ?'); params.append(decision_filter)
+        if query.strip():
+            where.append('(' + ' OR '.join(f'CAST("{c}" AS TEXT) LIKE ?' for c in
+                ("row_index", "decision", "predicted_category", "best_guess_class", "source_branch")) + ')')
+            params.extend([f"%{query.strip()}%"] * 5)
+        sql = "SELECT * FROM predictions" + (" WHERE " + " AND ".join(where) if where else "")
+        sql += f' ORDER BY "{sort_col}" {"ASC" if ascending else "DESC"} LIMIT ? OFFSET ?'
+        params.extend([int(limit), int(offset)])
+        with self._connect() as con: return pd.read_sql_query(sql, con, params=params)
+
+    def write_filtered_csv(self, destination: str | Path, decision_filter: str | None = None,
+                           query: str = "") -> str:
+        where, params = [], []
+        if decision_filter and decision_filter != "All":
+            where.append('"decision" = ?'); params.append(decision_filter)
+        if query.strip():
+            where.append('(' + ' OR '.join(f'CAST("{c}" AS TEXT) LIKE ?' for c in
+                ("row_index", "decision", "predicted_category", "best_guess_class", "source_branch")) + ')')
+            params.extend([f"%{query.strip()}%"] * 5)
+        sql = "SELECT * FROM predictions" + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY row_index"
+        with self._connect() as con, open(destination, "w", encoding="utf-8", newline="") as handle:
+            cur = con.execute(sql, params)
+            import csv
+            writer = csv.writer(handle); writer.writerow([x[0] for x in cur.description])
+            while True:
+                batch = cur.fetchmany(8192)
+                if not batch: break
+                writer.writerows(batch)
+        return str(destination)
+
 def predict_csv(
     path: str | Path,
     model: NovelIDSModel,
@@ -720,7 +780,8 @@ def predict_csv(
     *,
     chunk_size: int = 8192,
     progress_callback: Any | None = None,
-) -> tuple[pd.DataFrame, dict[str, Any]]:
+    disk_backed: bool = False,
+) -> tuple[pd.DataFrame | PredictionStore, dict[str, Any]]:
     """Predict from a CSV in bounded chunks; labels are excluded before inference."""
     if batch_size < 1 or chunk_size < 1:
         raise ValueError("batch_size and chunk_size must be positive.")
@@ -742,11 +803,18 @@ def predict_csv(
     progress_last = progress_started
     # Prediction output is much wider than the input. Spool each completed
     # chunk to disk so a large run does not retain all output chunks in RAM.
-    disk = shutil.disk_usage(input_path.parent)
+    disk_target = RUNS_ROOT if disk_backed else input_path.parent
+    disk = shutil.disk_usage(disk_target)
     if disk.free < 10 * 1024**3:
         raise RuntimeError("HARD STOP: free disk space below 10 GiB before streaming prediction output.")
-    output_temp = tempfile.TemporaryDirectory(prefix="novel_ids_prediction_spool_")
-    outputs_path = Path(output_temp.name) / "predictions.csv"
+    if disk_backed:
+        result_root = RUNS_ROOT / "dashboard_results"
+        result_root.mkdir(parents=True, exist_ok=True)
+        run_dir = Path(tempfile.mkdtemp(prefix="analysis_", dir=result_root))
+        outputs_path = run_dir / "predictions.csv"
+    else:
+        output_temp = tempfile.TemporaryDirectory(prefix="novel_ids_prediction_spool_")
+        outputs_path = Path(output_temp.name) / "predictions.csv"
     wrote_output_header = False
     numeric_columns = report.profile.get("numeric_feature_names", [])
     chunks_since_gc = 0
@@ -779,6 +847,8 @@ def predict_csv(
                 index=False,
             )
             wrote_output_header = True
+            if disk_backed and shutil.disk_usage(RUNS_ROOT).free < 10 * 1024**3:
+                raise RuntimeError("HARD STOP: free disk space fell below 10 GiB during disk-backed prediction.")
             processed_rows = len(chunk)
             for name, count in zip(*np.unique(np.asarray(branches, dtype=str), return_counts=True)):
                 branch_counts[str(name)] = branch_counts.get(str(name), 0) + int(count)
@@ -799,26 +869,58 @@ def predict_csv(
                 print(f"[NOVEL-IDS] inference_progress rows={offset}/{report.rows} elapsed_seconds={elapsed:.1f}", flush=True)
                 progress_last = now
     except pd.errors.EmptyDataError as exc:
-        output_temp.cleanup()
+        if not disk_backed: output_temp.cleanup()
         raise ValueError("Input CSV is empty.") from exc
     except Exception:
-        output_temp.cleanup()
+        if not disk_backed: output_temp.cleanup()
         raise
     if offset != report.rows or not wrote_output_header:
-        output_temp.cleanup()
+        if not disk_backed: output_temp.cleanup()
         raise RuntimeError(f"Streaming inference processed {offset} rows; onboarding recorded {report.rows}.")
     if model.resource_module.free_ram_gb() < 2.0:
-        output_temp.cleanup()
+        if not disk_backed: output_temp.cleanup()
         raise RuntimeError("HARD STOP: free RAM below 2 GiB before loading prediction results.")
-    try:
-        output = pd.read_csv(outputs_path)
-    finally:
-        output_temp.cleanup()
+    if disk_backed:
+        database_path = outputs_path.with_suffix(".sqlite3")
+        with sqlite3.connect(database_path) as con:
+            first = True
+            for result_chunk in pd.read_csv(outputs_path, chunksize=8192):
+                result_chunk.to_sql("predictions", con, if_exists="replace" if first else "append", index=False)
+                if shutil.disk_usage(RUNS_ROOT).free < 10 * 1024**3:
+                    raise RuntimeError("HARD STOP: free disk space fell below 10 GiB while building the SQLite result store.")
+                first = False
+            stored_rows = int(con.execute("SELECT COUNT(*) FROM predictions").fetchone()[0])
+            if stored_rows != offset:
+                raise RuntimeError(f"SQLite result store contains {stored_rows} rows; expected {offset}.")
+            con.execute("CREATE INDEX idx_predictions_row ON predictions(row_index)")
+            con.execute("CREATE INDEX idx_predictions_decision ON predictions(decision)")
+            con.execute("CREATE INDEX idx_predictions_confidence ON predictions(confidence)")
+            con.execute("CREATE INDEX idx_predictions_ood ON predictions(ood_score)")
+            con.commit()
+        outputs_path.unlink()
+        output = None
+        result_store = PredictionStore(str(database_path), int(offset))
+    else:
+        try:
+            output = pd.read_csv(outputs_path)
+        finally:
+            output_temp.cleanup()
     tau = float(model.calibration["temperature"])
-    class_counts = {
-        str(class_name): int((output["predicted_category"] == class_name).sum())
-        for class_name in model.taxonomy.classes
-    }
+    if disk_backed:
+        with sqlite3.connect(database_path) as con:
+            decision_counts = {str(k): int(v) for k, v in con.execute("SELECT decision, COUNT(*) FROM predictions GROUP BY decision").fetchall()}
+            class_counts_raw = {str(k): int(v) for k, v in con.execute("SELECT predicted_category, COUNT(*) FROM predictions GROUP BY predicted_category").fetchall()}
+            class_counts = {str(name): class_counts_raw.get(str(name), 0) for name in model.taxonomy.classes}
+            attack_category_counts = {str(k): int(v) for k, v in con.execute("SELECT predicted_category, COUNT(*) FROM predictions WHERE decision='Known attack' GROUP BY predicted_category").fetchall()}
+            confidence_bins = [0] * 10
+            for bucket, count in con.execute("SELECT MIN(9, CAST(confidence * 10 AS INTEGER)), COUNT(*) FROM predictions GROUP BY MIN(9, CAST(confidence * 10 AS INTEGER))").fetchall():
+                confidence_bins[int(bucket)] = int(count)
+    else:
+        decision_counts = {str(k): int(v) for k, v in output["decision"].value_counts().items()}
+        class_counts = {str(class_name): int((output["predicted_category"] == class_name).sum()) for class_name in model.taxonomy.classes}
+        attack_category_counts = {str(k): int(v) for k, v in output.loc[output["decision"] == "Known attack", "predicted_category"].value_counts().items()}
+        confidence_bins, _ = np.histogram(output["confidence"].astype(float), bins=np.linspace(0, 1, 11))
+        confidence_bins = [int(v) for v in confidence_bins]
     match_rows = report.feature_matches or []
     level_counts = report.compatibility.get("level_counts", {})
     if report.source_dataset:
@@ -853,8 +955,10 @@ def predict_csv(
         "inference_mode": "source_fitted" if report.source_dataset else "zero_shot_unseen",
         "compatibility": compatibility_block,
         "trust_level": trust_level,
-        "decision_counts": {str(k): int(v) for k, v in output["decision"].value_counts().items()},
+        "decision_counts": decision_counts,
         "class_counts": class_counts,
+        "attack_category_counts": attack_category_counts,
+        "confidence_histogram": confidence_bins,
         "source_branch_counts": branch_counts,
         "thresholds": {"temperature": tau, "tau_ood": float(model.calibration["tau_ood_validation_p95"]), "tau_conf": float(model.calibration["tau_conf_validation_p10"])},
         "unseen_normalization": None if report.source_dataset else report.model_inputs.get("unseen_numeric_normalization"),
@@ -862,7 +966,7 @@ def predict_csv(
         "model": model.model_info(),
         "streaming": {"enabled": True, "chunk_size": int(chunk_size), "batch_size": int(batch_size)},
     }
-    return output, summary
+    return (result_store if disk_backed else output), summary
 
 
 def evaluate_predictions(predictions: pd.DataFrame, labels: Sequence[Any], classes: Sequence[str], label_map: dict[str, str] | None = None) -> dict[str, Any]:

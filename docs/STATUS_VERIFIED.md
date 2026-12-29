@@ -106,3 +106,14 @@ S0 inventory detail: the parameter-free Stage 9 fusion module retained its modul
 - New paired artifacts: docs/examples/inference_validation_output_source_schema.csv (SHA-256 ccdb8f06694f8da918751ce5af6e1bad7b0168b7864e88a3d46fd3ef9969e932) and docs/examples/inference_validation_summary_source_schema.json (SHA-256 f697a430a42481c8e181df7c8e74ad4ed8d5b4d726bb59e6fb02ca7602752589). Existing generic-fallback output files were preserved.
 - Updated docs/INFERENCE_API.md and README.md to distinguish current recognized-source inference from generic unseen-schema fallback and to remove stale CIC/S0 statements.
 - Permanent Phase C omissions and S4/KDD Cup 99 absence remain documented; no closed test data was reopened, no training/threshold/protected artifact changes, no package install, and no Git operation.
+
+
+## 2026-12-13 — Step 2 closed; primary inference verified
+
+- Step 2 PLE C experiment and its single independent-test evaluation are complete. PLE C did not beat the original primary model on pooled independent-test accuracy, macro-F1 or weighted-F1. See docs/STEP2_PLE_FINAL_REPORT.md.
+- Kept PLE C archived separately; no PLE integration into standard inference or Streamlit dashboard.
+- Verified app.py default checkpoint path remains C:\NOVEL_IDS_runs\stage7_11\coral_screen_lambda0p05_seed43.
+- Verified the actual public load_model(..., device="cuda") call loads that checkpoint successfully. Loaded checkpoint SHA 349505b6ebae528246d72b66785b28e296ecdf4ccc6d775244005ae3fd5147c0 matches the API PRIMARY_SHA guard; Stage5/6 hashes also match.
+- Focused inference + Stage10–12 regression suite: 43 passed in 13.64s. This is not a full-suite pass; the historical full-suite record remains 182 passed / 1 protected Stage5 synthetic fixture failure.
+- No production inference source, dashboard code, Stage5/6 files, primary checkpoint, calibration, or thresholds changed. No package installs or Git operations.
+- Final verification resources: 5.69 GiB free RAM, 10.62 GiB free C: disk, GPU idle after model unload.
