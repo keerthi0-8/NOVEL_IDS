@@ -1,0 +1,1003 @@
+{
+  "status": "PHASE9_TEST_EVALUATION_COMPLETE",
+  "timestamp_local": "2026-12-29T16:33:48+0530",
+  "resources_start": {
+    "free_ram_gib": 4.791648864746094,
+    "free_disk_gib": 58.273704528808594,
+    "gpu_allocated_gib": 0.95947265625
+  },
+  "resources_end": {
+    "free_ram_gib": 2.87255859375,
+    "free_disk_gib": 52.675113677978516,
+    "gpu_allocated_gib": 1.04736328125
+  },
+  "frozen_verification": {
+    "frozen_artifacts_verified": 44,
+    "checks": [
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\final_probabilities\\nsl_kdd_probabilities.npy",
+        "sha256": "19b77fd1bae749ed0d5f81d182b2971f1f02797e1b3ff10a0372f366eff47669",
+        "bytes": 2407232
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\final_probabilities\\unsw_nb15_probabilities.npy",
+        "sha256": "046dcd3554bdf9f30f5b187d623a7dc1ce95f7d77b4ffc4c8c59cd4710323ca9",
+        "bytes": 3168032
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed42\\metrics.json",
+        "sha256": "d1b32e0b18b48a18cc81f14e74b55b691ea69296f3d3e7df40c9f69aa69f6194",
+        "bytes": 2755
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed42\\model.joblib",
+        "sha256": "8a4cab5186bd8cdc8a669af9d7d592c11285bc54b3b39f3705e002e877fd0a1a",
+        "bytes": 521878
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed43\\metrics.json",
+        "sha256": "95eae17ca38614602cb1ffc6ccf5636d24da7441e0daef44bd6cce00c5f9d0ad",
+        "bytes": 2756
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed43\\model.joblib",
+        "sha256": "e896c4396ebb2c45fbd5dc22e3fe0756af4bc925a106df2640ed47d6c60b3d3b",
+        "bytes": 678103
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed44\\metrics.json",
+        "sha256": "14d8fa062f754adb92264d22b65c7f1351000a895a58cb81c3a796a5a70a1f36",
+        "bytes": 2752
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed44\\model.joblib",
+        "sha256": "dfc5aabfa8bf93ed8bff7178cf983ef1a2c98775cbb939cf0642e3b1f5d76fa2",
+        "bytes": 369066
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed45\\metrics.json",
+        "sha256": "f4db3899b222c89338ba2f5d7bd23a4bf732b4397330336979bd1c7dbbfb445a",
+        "bytes": 2756
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G1\\seed45\\model.joblib",
+        "sha256": "6586d40c24b147153f79f05d241e673b79a1d00c6b1f89ff21231c30449bbf49",
+        "bytes": 678097
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed42\\metrics.json",
+        "sha256": "d427629e2beaf30b78a39eeb429503d79a5ade7dae08f8255099667746b6226d",
+        "bytes": 2754
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed42\\model.joblib",
+        "sha256": "383cd795359f566cbdefb8b4795fd6df647a333a207176027076b522c99b5128",
+        "bytes": 375189
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed43\\metrics.json",
+        "sha256": "ed1a7f825c98082de8ad5a01a2d5be173afa137737adc69732358540e58ab0bd",
+        "bytes": 2757
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed43\\model.joblib",
+        "sha256": "3bc0fdb5886ca95962752f2e272abb0835b5482c3332fc6b3c2af37776da4490",
+        "bytes": 679340
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed44\\metrics.json",
+        "sha256": "9d648deb3af51572205e94930bdffa68f55a257de85d2ef2297695e661d65880",
+        "bytes": 2754
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed44\\model.joblib",
+        "sha256": "6140dd4fcf4df3c9781e84d9172a828fb418a95d59f9fd252e361d3881d190f5",
+        "bytes": 375190
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed45\\metrics.json",
+        "sha256": "1c7cb86b1fdef02dd8d6d0e3ac83bad045d03f9e56afb2e4fb7161ffeef96aaa",
+        "bytes": 2755
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\nsl_kdd\\G2\\seed45\\model.joblib",
+        "sha256": "3c17fc9a0755bc3f2dd5f4628dd6faa73156d8c49d22626520ef5389e48d2c02",
+        "bytes": 528428
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed42\\metrics.json",
+        "sha256": "10dca889d0ce4e305149881ffa9e4a48805856e06ed674d2cd3dd80450a29416",
+        "bytes": 4561
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed42\\model.joblib",
+        "sha256": "a0a071d45aecf506eb5abd31592e3d1c8b346c13708faf35820570814dc2bdd9",
+        "bytes": 2202841
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed43\\metrics.json",
+        "sha256": "fc28ad742a6d26d53cd819b472454cef63f9bd86f97df82b98c98407b95ffc42",
+        "bytes": 4526
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed43\\model.joblib",
+        "sha256": "06f5fa3f1e972f42d2e8953fa6534e5bef964fc63ad6a12ec0d28d596d8c9bbe",
+        "bytes": 946628
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed44\\metrics.json",
+        "sha256": "2e7cc4970f6078c1ae09dc073d5b85330b4080ac09b3bd0d5f19c18f0860e770",
+        "bytes": 4525
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed44\\model.joblib",
+        "sha256": "cb26e090d1d30b643e7fad259110c903a5dfb2c78a8c9fbe52ba1bf0c65cd698",
+        "bytes": 946627
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed45\\metrics.json",
+        "sha256": "ed96e2034c74902482b8867532fef232aedc8e9e6abe429ed155896599ef5c07",
+        "bytes": 4558
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G1\\seed45\\model.joblib",
+        "sha256": "320d5d74b109071abdfb6a318fd58cb5de6805abe33df6bdaa15cd2a21d27c08",
+        "bytes": 1365678
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed42\\metrics.json",
+        "sha256": "4402ceccd6d4bdb6225f86cc748cb641ac31fe93d78b4aba7e0a08b507135bd9",
+        "bytes": 4515
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed42\\model.joblib",
+        "sha256": "12fce375bce96b6bee3d59c967edd0d68b1cfbc05b90774fe5a83d9d6ea3e763",
+        "bytes": 3068798
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed43\\metrics.json",
+        "sha256": "2d0c3335e6af1467bd32a81cb6b219133e6b4132fa0f0a0cdb70e7fba059bb44",
+        "bytes": 4539
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed43\\model.joblib",
+        "sha256": "9683a649796bc7dc75375778add16dc26946435e23ac0775eeccca550c7f12ca",
+        "bytes": 536706
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed44\\metrics.json",
+        "sha256": "4e81cd3581f501f4982800c7d3c00f62e8a23e9f72d66fa25c353e6401f0b6f7",
+        "bytes": 4532
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed44\\model.joblib",
+        "sha256": "f864f17af11b78232cd88c33554cf7e2ea9ed3eec9fa429788ed6b2d52da8f04",
+        "bytes": 2646976
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed45\\metrics.json",
+        "sha256": "abbc7794eb2db5412b3a3fc169f3593221bf9a11a1d871869e4bef67f8238928",
+        "bytes": 4515
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\models\\unsw_nb15\\G2\\seed45\\model.joblib",
+        "sha256": "5c66fca9a057b6ea51442275d99909ed196a1ef35b68aacd1dc7c08de04e9eed",
+        "bytes": 3068790
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\phase3_ensemble_report.json",
+        "sha256": "c0e0741178288100be83ff73de07bd5ae0c1706901e7c0eac3c1f09f673152b1",
+        "bytes": 191618
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\phase3_ensemble_select.log",
+        "sha256": "313ab9e9ffc8e6408de623608ecdf836b841a09a32ca066c36ab484d197f9fc0",
+        "bytes": 147
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\phase3_hgb.log",
+        "sha256": "9408efe515cbcd797ab83e6299d9a4f9f4d016fd9437691e3ba4a4eab48aab53",
+        "bytes": 44343
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\phase3_hgb_manifest.json",
+        "sha256": "5cf50c9b9c9ecfde14f178017cff40785369fd36aaccaa7430dae2dbdb27e9e8",
+        "bytes": 12642
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\phase3_hgb_progress.json",
+        "sha256": "800bfbe648980bd896cf172704beba895e411ebe0e4a982935886dcdaa6e39bd",
+        "bytes": 11925
+      },
+      {
+        "path": "C:\\NOVEL_IDS_runs\\phase3_frozen_20261229\\phase3_selection_manifest.json",
+        "sha256": "f9926c03b2d5e61a0bb6e042dfb06cdf5eb88f227db293502103faacf1767d78",
+        "bytes": 2469
+      },
+      {
+        "name": "primary_checkpoint",
+        "path": "C:\\NOVEL_IDS_runs\\stage7_11\\coral_screen_lambda0p05_seed43\\best.pt",
+        "sha256": "349505b6ebae528246d72b66785b28e296ecdf4ccc6d775244005ae3fd5147c0",
+        "bytes": 1492840
+      },
+      {
+        "name": "stage5_snapshot",
+        "path": "C:\\NOVEL_IDS_runs\\stage6\\stage5_input_snapshot\\best.pt",
+        "sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b",
+        "bytes": 7531673
+      },
+      {
+        "name": "stage6_snapshot",
+        "path": "C:\\NOVEL_IDS_runs\\stage6\\accepted_candidate09_lambda1_seed42\\best.pt",
+        "sha256": "1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd",
+        "bytes": 15337553
+      },
+      {
+        "name": "taxonomy",
+        "path": "C:\\NOVEL_IDS_Project\\config\\taxonomy_unified.yaml",
+        "sha256": "374b5ca004933e794a798ff83bc2219538b3b2623d01fdd3e3c30dc413d2227e",
+        "bytes": 7602
+      }
+    ],
+    "primary_checkpoint_sha256": "349505b6ebae528246d72b66785b28e296ecdf4ccc6d775244005ae3fd5147c0",
+    "stage5_sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b",
+    "stage6_sha256": "1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd",
+    "taxonomy_sha256": "374b5ca004933e794a798ff83bc2219538b3b2623d01fdd3e3c30dc413d2227e",
+    "selection_manifest_sha256": "f9926c03b2d5e61a0bb6e042dfb06cdf5eb88f227db293502103faacf1767d78",
+    "phase3_freeze_manifest_sha256": "669697e5f903638dffaa069cb56142d23ee6c67dde91872f3ebbebf208a2c6c0"
+  },
+  "raw_label_audit": {
+    "audit_path": "C:\\NOVEL_IDS_runs\\phaseC_recovery_20261126\\raw_label_vocabulary_audit.json",
+    "audit_sha256": "4f56d88922605c7b02756badf7e21265f5a704cad3451c6b2f2fefd26a624b7b",
+    "nsl_kdd_rows": 22544,
+    "nsl_kdd_unique_labels": 38,
+    "unsw_nb15_rows": 82332,
+    "unsw_nb15_unique_labels": 10,
+    "unsupported_labels": 0,
+    "source": "verified existing label-only audit; no test feature arrays loaded"
+  },
+  "datasets": {
+    "nsl_kdd": {
+      "primary": {
+        "rows": 21880,
+        "accuracy": 0.7896252285191956,
+        "macro_precision": 0.8405808325900692,
+        "macro_recall": 0.594050198862885,
+        "macro_f1": 0.6271702609252086,
+        "weighted_f1": 0.7650452981716522,
+        "per_class": {
+          "Normal": {
+            "precision": 0.7233032378580324,
+            "recall": 0.9674161982094525,
+            "f1": 0.8277367061548054,
+            "support": 9606
+          },
+          "DoS": {
+            "precision": 0.9363590688326914,
+            "recall": 0.7919263456090652,
+            "f1": 0.858107589594045,
+            "support": 7060
+          },
+          "Probe_Recon": {
+            "precision": 0.7330873308733087,
+            "recall": 0.7804452204277608,
+            "f1": 0.7560253699788584,
+            "support": 2291
+          },
+          "NSL_R2L": {
+            "precision": 0.9768211920529801,
+            "recall": 0.20658263305322128,
+            "f1": 0.34104046242774566,
+            "support": 2856
+          },
+          "NSL_U2R": {
+            "precision": 0.8333333333333334,
+            "recall": 0.22388059701492538,
+            "f1": 0.35294117647058826,
+            "support": 67
+          }
+        },
+        "accuracy_at_least_90_percent": false,
+        "macro_f1_at_least_90_percent": false,
+        "calibration": {
+          "ECE_15": 0.17438732490379366,
+          "Brier_multiclass": 0.38583755856789503,
+          "NLL": 1.7334238290786743
+        },
+        "binary_attack_vs_normal": {
+          "accuracy": 0.823217550274223,
+          "precision": 0.9653454384410983,
+          "recall": 0.7103633697246211,
+          "F1": 0.8184548953346475,
+          "FPR": 0.032583801790547574,
+          "FNR": 0.28963663027537884,
+          "ROC_AUC": 0.9568225242554022,
+          "PR_AUC": 0.961389779758576
+        },
+        "selective": {
+          "coverage": 0.8417733089579524,
+          "selective_accuracy": 0.8576935606471929,
+          "accepted_rows": 18418,
+          "threshold_confidence": 0.4274565279483795,
+          "threshold_ood": 1.3676080703735352
+        },
+        "OOD": {
+          "score_mean": 0.28947440926634693,
+          "score_p95": 2.7679744720458985,
+          "score_p99": 6.075672030448911,
+          "unfamiliar_rate": 0.15822669104204753,
+          "uncertain_rate": 0.0,
+          "OOD_threshold": 1.3676080703735352
+        }
+      },
+      "G1": {
+        "rows": 21880,
+        "accuracy": 0.7747714808043875,
+        "macro_precision": 0.8116761156408696,
+        "macro_recall": 0.5842396318237312,
+        "macro_f1": 0.6065139568602638,
+        "weighted_f1": 0.7394951298143017,
+        "per_class": {
+          "Normal": {
+            "precision": 0.6835741669124152,
+            "recall": 0.965230064542994,
+            "f1": 0.8003452740612862,
+            "support": 9606
+          },
+          "DoS": {
+            "precision": 0.9527003783969729,
+            "recall": 0.7845609065155807,
+            "f1": 0.8604940189529284,
+            "support": 7060
+          },
+          "Probe_Recon": {
+            "precision": 0.8433074463225217,
+            "recall": 0.8057616761239633,
+            "f1": 0.8241071428571428,
+            "support": 2291
+          },
+          "NSL_R2L": {
+            "precision": 0.9787985865724381,
+            "recall": 0.09698879551820729,
+            "f1": 0.17648932781140492,
+            "support": 2856
+          },
+          "NSL_U2R": {
+            "precision": 0.6,
+            "recall": 0.26865671641791045,
+            "f1": 0.3711340206185567,
+            "support": 67
+          }
+        },
+        "accuracy_at_least_90_percent": false,
+        "macro_f1_at_least_90_percent": false,
+        "calibration": {
+          "ECE_15": 0.2095471905057868,
+          "Brier_multiclass": 0.4273829746492389,
+          "NLL": 1.9112832609824209
+        },
+        "binary_attack_vs_normal": {
+          "accuracy": 0.7885740402193784,
+          "precision": 0.9598364598364598,
+          "recall": 0.6503177448264624,
+          "F1": 0.7753278290432248,
+          "FPR": 0.03476993545700604,
+          "FNR": 0.34968225517353757,
+          "ROC_AUC": 0.9569288310416223,
+          "PR_AUC": 0.9619882639504636
+        },
+        "selective": {
+          "coverage": 0.8417733089579524,
+          "selective_accuracy": 0.8548159409273537,
+          "accepted_rows": 18418,
+          "threshold_confidence": 0.4467127329042168,
+          "threshold_ood": 1.3676083564758292
+        },
+        "OOD": {
+          "score_mean": 0.28947440926634693,
+          "score_p95": 2.7679744720458985,
+          "score_p99": 6.075672030448911,
+          "unfamiliar_rate": 0.15822669104204753,
+          "uncertain_rate": 0.0,
+          "OOD_threshold": 1.3676083564758292
+        }
+      },
+      "NSL_KDD_5_family": {
+        "primary": {
+          "rows": 21880,
+          "accuracy": 0.7896252285191956,
+          "macro_precision": 0.8405808325900692,
+          "macro_recall": 0.594050198862885,
+          "macro_f1": 0.6271702609252086,
+          "weighted_f1": 0.7650452981716522,
+          "per_class": {
+            "Normal": {
+              "precision": 0.7233032378580324,
+              "recall": 0.9674161982094525,
+              "f1": 0.8277367061548054,
+              "support": 9606
+            },
+            "DoS": {
+              "precision": 0.9363590688326914,
+              "recall": 0.7919263456090652,
+              "f1": 0.858107589594045,
+              "support": 7060
+            },
+            "Probe_Recon": {
+              "precision": 0.7330873308733087,
+              "recall": 0.7804452204277608,
+              "f1": 0.7560253699788584,
+              "support": 2291
+            },
+            "NSL_R2L": {
+              "precision": 0.9768211920529801,
+              "recall": 0.20658263305322128,
+              "f1": 0.34104046242774566,
+              "support": 2856
+            },
+            "NSL_U2R": {
+              "precision": 0.8333333333333334,
+              "recall": 0.22388059701492538,
+              "f1": 0.35294117647058826,
+              "support": 67
+            }
+          },
+          "accuracy_at_least_90_percent": false,
+          "macro_f1_at_least_90_percent": false,
+          "calibration": {
+            "ECE_15": 0.17438732490379366,
+            "Brier_multiclass": 0.38583755856789503,
+            "NLL": 1.7334238290786743
+          },
+          "binary_attack_vs_normal": {
+            "accuracy": 0.823217550274223,
+            "precision": 0.9653454384410983,
+            "recall": 0.7103633697246211,
+            "F1": 0.8184548953346475,
+            "FPR": 0.032583801790547574,
+            "FNR": 0.28963663027537884,
+            "ROC_AUC": 0.9568225242554022,
+            "PR_AUC": 0.961389779758576
+          },
+          "selective": {
+            "coverage": 0.8417733089579524,
+            "selective_accuracy": 0.8576935606471929,
+            "accepted_rows": 18418,
+            "threshold_confidence": 0.4274565279483795,
+            "threshold_ood": 1.3676080703735352
+          },
+          "OOD": {
+            "score_mean": 0.28947440926634693,
+            "score_p95": 2.7679744720458985,
+            "score_p99": 6.075672030448911,
+            "unfamiliar_rate": 0.15822669104204753,
+            "uncertain_rate": 0.0,
+            "OOD_threshold": 1.3676080703735352
+          }
+        },
+        "G1": {
+          "rows": 21880,
+          "accuracy": 0.7747714808043875,
+          "macro_precision": 0.8116761156408696,
+          "macro_recall": 0.5842396318237312,
+          "macro_f1": 0.6065139568602638,
+          "weighted_f1": 0.7394951298143017,
+          "per_class": {
+            "Normal": {
+              "precision": 0.6835741669124152,
+              "recall": 0.965230064542994,
+              "f1": 0.8003452740612862,
+              "support": 9606
+            },
+            "DoS": {
+              "precision": 0.9527003783969729,
+              "recall": 0.7845609065155807,
+              "f1": 0.8604940189529284,
+              "support": 7060
+            },
+            "Probe_Recon": {
+              "precision": 0.8433074463225217,
+              "recall": 0.8057616761239633,
+              "f1": 0.8241071428571428,
+              "support": 2291
+            },
+            "NSL_R2L": {
+              "precision": 0.9787985865724381,
+              "recall": 0.09698879551820729,
+              "f1": 0.17648932781140492,
+              "support": 2856
+            },
+            "NSL_U2R": {
+              "precision": 0.6,
+              "recall": 0.26865671641791045,
+              "f1": 0.3711340206185567,
+              "support": 67
+            }
+          },
+          "accuracy_at_least_90_percent": false,
+          "macro_f1_at_least_90_percent": false,
+          "calibration": {
+            "ECE_15": 0.2095471905057868,
+            "Brier_multiclass": 0.4273829746492389,
+            "NLL": 1.9112832609824209
+          },
+          "binary_attack_vs_normal": {
+            "accuracy": 0.7885740402193784,
+            "precision": 0.9598364598364598,
+            "recall": 0.6503177448264624,
+            "F1": 0.7753278290432248,
+            "FPR": 0.03476993545700604,
+            "FNR": 0.34968225517353757,
+            "ROC_AUC": 0.9569288310416223,
+            "PR_AUC": 0.9619882639504636
+          },
+          "selective": {
+            "coverage": 0.8417733089579524,
+            "selective_accuracy": 0.8548159409273537,
+            "accepted_rows": 18418,
+            "threshold_confidence": 0.4467127329042168,
+            "threshold_ood": 1.3676083564758292
+          },
+          "OOD": {
+            "score_mean": 0.28947440926634693,
+            "score_p95": 2.7679744720458985,
+            "score_p99": 6.075672030448911,
+            "unfamiliar_rate": 0.15822669104204753,
+            "uncertain_rate": 0.0,
+            "OOD_threshold": 1.3676083564758292
+          }
+        }
+      }
+    },
+    "unsw_nb15": {
+      "primary": {
+        "rows": 73791,
+        "accuracy": 0.7619628409968695,
+        "macro_precision": 0.47452420060389305,
+        "macro_recall": 0.5144151841803594,
+        "macro_f1": 0.46100238351362044,
+        "weighted_f1": 0.7868507833214331,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9435998565794191,
+            "recall": 0.7407396982661563,
+            "f1": 0.8299536409221356,
+            "support": 35528
+          },
+          "DoS": {
+            "precision": 0.2115236875800256,
+            "recall": 0.39616306954436453,
+            "f1": 0.2757929883138564,
+            "support": 2085
+          },
+          "Probe_Recon": {
+            "precision": 0.6311528497409327,
+            "recall": 0.8265479219677693,
+            "f1": 0.7157546823356592,
+            "support": 2358
+          },
+          "UNSW_Exploits": {
+            "precision": 0.7273746432939258,
+            "recall": 0.764951768488746,
+            "f1": 0.7456901055271131,
+            "support": 9330
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.3236931027628702,
+            "recall": 0.5614549215652473,
+            "f1": 0.4106411145432768,
+            "support": 5801
+          },
+          "UNSW_Generic": {
+            "precision": 0.9998784785514643,
+            "recall": 0.9595894804361771,
+            "f1": 0.9793197845686911,
+            "support": 17149
+          },
+          "UNSW_Analysis": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 552
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.25842696629213485,
+            "recall": 0.039723661485319514,
+            "f1": 0.0688622754491018,
+            "support": 579
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.23782771535580524,
+            "recall": 0.6958904109589041,
+            "f1": 0.35450104675505933,
+            "support": 365
+          },
+          "UNSW_Worms": {
+            "precision": 0.4117647058823529,
+            "recall": 0.1590909090909091,
+            "f1": 0.22950819672131148,
+            "support": 44
+          }
+        },
+        "accuracy_at_least_90_percent": false,
+        "macro_f1_at_least_90_percent": false,
+        "calibration": {
+          "ECE_15": 0.058549618953155524,
+          "Brier_multiclass": 0.2920756431107647,
+          "NLL": 0.549214780330658
+        },
+        "binary_attack_vs_normal": {
+          "accuracy": 0.8538575164993021,
+          "precision": 0.7993289906537984,
+          "recall": 0.9588897890912892,
+          "F1": 0.8718692077372748,
+          "FPR": 0.25926030173384373,
+          "FNR": 0.04111021090871077,
+          "ROC_AUC": 0.9721661276192235,
+          "PR_AUC": 0.9775102214212785
+        },
+        "selective": {
+          "coverage": 0.8423791519290971,
+          "selective_accuracy": 0.8201576576576577,
+          "accepted_rows": 62160,
+          "threshold_confidence": 0.4274565279483795,
+          "threshold_ood": 1.3676080703735352
+        },
+        "OOD": {
+          "score_mean": 0.3807871717961359,
+          "score_p95": 1.6187353134155273,
+          "score_p99": 2.6943061351776123,
+          "unfamiliar_rate": 0.07622880839126722,
+          "uncertain_rate": 0.08139203967963572,
+          "OOD_threshold": 1.3676080703735352
+        }
+      },
+      "G1": {
+        "rows": 73791,
+        "accuracy": 0.7402393245788782,
+        "macro_precision": 0.5030589626276779,
+        "macro_recall": 0.5760312308053671,
+        "macro_f1": 0.5121201594465259,
+        "weighted_f1": 0.7740702979623324,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9756826292638393,
+            "recall": 0.6617878856113488,
+            "f1": 0.7886492469727971,
+            "support": 35528
+          },
+          "DoS": {
+            "precision": 0.24686287930641113,
+            "recall": 0.5189448441247002,
+            "f1": 0.33457019171304886,
+            "support": 2085
+          },
+          "Probe_Recon": {
+            "precision": 0.7626927416321926,
+            "recall": 0.8600508905852418,
+            "f1": 0.8084512656966315,
+            "support": 2358
+          },
+          "UNSW_Exploits": {
+            "precision": 0.7614346824613359,
+            "recall": 0.7440514469453376,
+            "f1": 0.7526427061310782,
+            "support": 9330
+          },
+          "UNSW_Fuzzers": {
+            "precision": 0.2883947185545518,
+            "recall": 0.7153938976038614,
+            "f1": 0.4110742409984647,
+            "support": 5801
+          },
+          "UNSW_Generic": {
+            "precision": 0.9980687990343995,
+            "recall": 0.9643711003557058,
+            "f1": 0.9809306325810374,
+            "support": 17149
+          },
+          "UNSW_Analysis": {
+            "precision": 0.0049261083743842365,
+            "recall": 0.010869565217391304,
+            "f1": 0.006779661016949152,
+            "support": 552
+          },
+          "UNSW_Backdoor": {
+            "precision": 0.17011494252873563,
+            "recall": 0.12780656303972365,
+            "f1": 0.14595660749506903,
+            "support": 579
+          },
+          "UNSW_Shellcode": {
+            "precision": 0.30812641083521447,
+            "recall": 0.7479452054794521,
+            "f1": 0.4364508393285372,
+            "support": 365
+          },
+          "UNSW_Worms": {
+            "precision": 0.5142857142857142,
+            "recall": 0.4090909090909091,
+            "f1": 0.45569620253164556,
+            "support": 44
+          }
+        },
+        "accuracy_at_least_90_percent": false,
+        "macro_f1_at_least_90_percent": false,
+        "calibration": {
+          "ECE_15": 0.0963735027960164,
+          "Brier_multiclass": 0.311699514538895,
+          "NLL": 0.5639156635619254
+        },
+        "binary_attack_vs_normal": {
+          "accuracy": 0.8292203656272445,
+          "precision": 0.758195319260258,
+          "recall": 0.9846849436792724,
+          "F1": 0.8567238164536813,
+          "FPR": 0.33821211438865123,
+          "FNR": 0.015315056320727596,
+          "ROC_AUC": 0.9755029561900489,
+          "PR_AUC": 0.9802420509518672
+        },
+        "selective": {
+          "coverage": 0.8472171403016628,
+          "selective_accuracy": 0.789497256746165,
+          "accepted_rows": 62517,
+          "threshold_confidence": 0.4467127329042168,
+          "threshold_ood": 1.3676083564758292
+        },
+        "OOD": {
+          "score_mean": 0.3807871717961359,
+          "score_p95": 1.6187353134155273,
+          "score_p99": 2.6943061351776123,
+          "unfamiliar_rate": 0.07622880839126722,
+          "uncertain_rate": 0.07655405130706996,
+          "OOD_threshold": 1.3676083564758292
+        }
+      }
+    }
+  },
+  "pooled": {
+    "primary": {
+      "rows": 95671,
+      "accuracy": 0.7682892412538805,
+      "macro_precision": 0.5807612417290379,
+      "macro_recall": 0.4921393326913402,
+      "macro_f1": 0.4767566097597465,
+      "weighted_f1": 0.7769199759246866,
+      "per_class": {
+        "Normal": {
+          "precision": 0.8741224409642103,
+          "recall": 0.788983914565516,
+          "f1": 0.8293739519284516,
+          "support": 45134
+        },
+        "DoS": {
+          "precision": 0.6497569866342648,
+          "recall": 0.7016949152542373,
+          "f1": 0.6747279322853688,
+          "support": 9145
+        },
+        "Probe_Recon": {
+          "precision": 0.6761353356251131,
+          "recall": 0.8038287803828781,
+          "f1": 0.7344732704402516,
+          "support": 4649
+        },
+        "UNSW_Exploits": {
+          "precision": 0.7273746432939258,
+          "recall": 0.764951768488746,
+          "f1": 0.7456901055271131,
+          "support": 9330
+        },
+        "UNSW_Fuzzers": {
+          "precision": 0.3236931027628702,
+          "recall": 0.5614549215652473,
+          "f1": 0.4106411145432768,
+          "support": 5801
+        },
+        "UNSW_Generic": {
+          "precision": 0.9998784785514643,
+          "recall": 0.9595894804361771,
+          "f1": 0.9793197845686911,
+          "support": 17149
+        },
+        "UNSW_Analysis": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 552
+        },
+        "UNSW_Backdoor": {
+          "precision": 0.25842696629213485,
+          "recall": 0.039723661485319514,
+          "f1": 0.0688622754491018,
+          "support": 579
+        },
+        "UNSW_Shellcode": {
+          "precision": 0.23782771535580524,
+          "recall": 0.6958904109589041,
+          "f1": 0.35450104675505933,
+          "support": 365
+        },
+        "UNSW_Worms": {
+          "precision": 0.4117647058823529,
+          "recall": 0.1590909090909091,
+          "f1": 0.22950819672131148,
+          "support": 44
+        },
+        "NSL_R2L": {
+          "precision": 0.9768211920529801,
+          "recall": 0.20658263305322128,
+          "f1": 0.34104046242774566,
+          "support": 2856
+        },
+        "NSL_U2R": {
+          "precision": 0.8333333333333334,
+          "recall": 0.22388059701492538,
+          "f1": 0.35294117647058826,
+          "support": 67
+        }
+      },
+      "accuracy_at_least_90_percent": false,
+      "macro_f1_at_least_90_percent": false,
+      "calibration": {
+        "ECE_15": 0.0850417351920463,
+        "Brier_multiclass": 0.31351903463172726,
+        "NLL": 0.8200439214706421
+      },
+      "binary_attack_vs_normal": {
+        "accuracy": 0.8468501426764641,
+        "precision": 0.8266251615604464,
+        "recall": 0.8985297900548114,
+        "F1": 0.8610789798046838,
+        "FPR": 0.21101608543448397,
+        "FNR": 0.10147020994518867,
+        "ROC_AUC": 0.9524262480734462,
+        "PR_AUC": 0.9617989473952634
+      },
+      "selective": {
+        "coverage": 0.8422405953737288,
+        "selective_accuracy": 0.8287373724838045,
+        "accepted_rows": 80578,
+        "threshold_confidence": 0.4274565279483795,
+        "threshold_ood": 1.3676080703735352
+      },
+      "OOD": {
+        "score_mean": 0.35990390263252536,
+        "score_p95": 1.8334834575653076,
+        "score_p99": 3.4648468494415283,
+        "unfamiliar_rate": 0.09498176040806514,
+        "uncertain_rate": 0.06277764421820614,
+        "OOD_threshold": 1.3676080703735352
+      },
+      "baseline_saved_result_file": {
+        "accuracy_percent": 76.8091,
+        "macro_f1_percent": 47.6658,
+        "provenance": "from saved result files, evaluator provenance not fully reconciled"
+      },
+      "difference_from_saved_baseline_percentage_points": {
+        "accuracy": 0.019824125388055336,
+        "macro_f1": 0.00986097597465374
+      }
+    },
+    "G1": {
+      "rows": 95671,
+      "accuracy": 0.7481368439757085,
+      "macro_precision": 0.5785858767089379,
+      "macro_recall": 0.5307370194826024,
+      "macro_f1": 0.5024614389651619,
+      "weighted_f1": 0.7611673047301379,
+      "per_class": {
+        "Normal": {
+          "precision": 0.8704795284371515,
+          "recall": 0.7263703638055568,
+          "f1": 0.7919223150876854,
+          "support": 45134
+        },
+        "DoS": {
+          "precision": 0.6493086201824065,
+          "recall": 0.7240021869874248,
+          "f1": 0.6846241340088925,
+          "support": 9145
+        },
+        "Probe_Recon": {
+          "precision": 0.7990924092409241,
+          "recall": 0.8332974833297483,
+          "f1": 0.8158365799726229,
+          "support": 4649
+        },
+        "UNSW_Exploits": {
+          "precision": 0.7614346824613359,
+          "recall": 0.7440514469453376,
+          "f1": 0.7526427061310782,
+          "support": 9330
+        },
+        "UNSW_Fuzzers": {
+          "precision": 0.2883947185545518,
+          "recall": 0.7153938976038614,
+          "f1": 0.4110742409984647,
+          "support": 5801
+        },
+        "UNSW_Generic": {
+          "precision": 0.9980687990343995,
+          "recall": 0.9643711003557058,
+          "f1": 0.9809306325810374,
+          "support": 17149
+        },
+        "UNSW_Analysis": {
+          "precision": 0.0049261083743842365,
+          "recall": 0.010869565217391304,
+          "f1": 0.006779661016949152,
+          "support": 552
+        },
+        "UNSW_Backdoor": {
+          "precision": 0.17011494252873563,
+          "recall": 0.12780656303972365,
+          "f1": 0.14595660749506903,
+          "support": 579
+        },
+        "UNSW_Shellcode": {
+          "precision": 0.30812641083521447,
+          "recall": 0.7479452054794521,
+          "f1": 0.4364508393285372,
+          "support": 365
+        },
+        "UNSW_Worms": {
+          "precision": 0.5142857142857142,
+          "recall": 0.4090909090909091,
+          "f1": 0.45569620253164556,
+          "support": 44
+        },
+        "NSL_R2L": {
+          "precision": 0.9787985865724381,
+          "recall": 0.09698879551820729,
+          "f1": 0.17648932781140492,
+          "support": 2856
+        },
+        "NSL_U2R": {
+          "precision": 0.6,
+          "recall": 0.26865671641791045,
+          "f1": 0.3711340206185567,
+          "support": 67
+        }
+      },
+      "accuracy_at_least_90_percent": false,
+      "macro_f1_at_least_90_percent": false,
+      "calibration": {
+        "ECE_15": 0.1222542084462408,
+        "Brier_multiclass": 0.33815637301444473,
+        "NLL": 0.872059228817441
+      },
+      "binary_attack_vs_normal": {
+        "accuracy": 0.819924533035089,
+        "precision": 0.7871020014135738,
+        "recall": 0.9034766606644636,
+        "F1": 0.8412838796454959,
+        "FPR": 0.2736296361944432,
+        "FNR": 0.09652333933553633,
+        "ROC_AUC": 0.9319631046988366,
+        "PR_AUC": 0.9490362045404139
+      },
+      "selective": {
+        "coverage": 0.8459721336664193,
+        "selective_accuracy": 0.804361524680299,
+        "accepted_rows": 80935,
+        "threshold_confidence": 0.4467127329042168,
+        "threshold_ood": 1.3676083564758292
+      },
+      "OOD": {
+        "score_mean": 0.35990390263252536,
+        "score_p95": 1.8334834575653076,
+        "score_p99": 3.4648468494415283,
+        "unfamiliar_rate": 0.09498176040806514,
+        "uncertain_rate": 0.05904610592551557,
+        "OOD_threshold": 1.3676083564758292
+      }
+    }
+  },
+  "G1_caveat": "This candidate was developed after the primary model's test results were seen; its test numbers are not an unbiased estimate and are shown beside the original result. The headline model is the one selected by the Section 8 validation rules.",
+  "G1_training_caveat": "G1 was trained on in-sample Z_t; training-feature scores are not unseen-data performance.",
+  "test_protocol": "Not a blind or untouched holdout. No thresholds, weights, temperature or calibration changed after test predictions.",
+  "prediction_manifest_sha256": "89eaa1ba288e183c60f5c3a5611f070bf5c0a1e39b6695445640f7739e78ae0f",
+  "evaluator_sha256": "d059f7c76734d305d389ae17a339851a3030bfeeac3689ee337060d5efa0e15e"
+}

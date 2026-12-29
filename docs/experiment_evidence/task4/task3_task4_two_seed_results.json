@@ -1,0 +1,464 @@
+{
+  "dataset": "CIC-IDS2017",
+  "sample_rows": 93407,
+  "shared_family_rows": 80743,
+  "sample_seed": 42,
+  "per_raw_label_cap": 15000,
+  "sampling_policy": "singleton feature groups only; duplicated feature groups excluded from the balanced sample",
+  "same_development_rows_verified": true,
+  "models": {
+    "primary_full_seed43": {
+      "sample_rows": 93407,
+      "shared_family_macro_f1": 0.13613116069497422,
+      "shared_family_accuracy": 0.13941765849671178,
+      "per_class": {
+        "Normal": {
+          "precision": 0.11939017951425554,
+          "recall": 0.1206,
+          "f1": 0.11999204032899974,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.9841463414634146,
+          "recall": 0.015903671442366436,
+          "f1": 0.03130151465197913,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.16547616767843124,
+          "recall": 0.5760666666666666,
+          "f1": 0.2570999271039438,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          1809,
+          6,
+          8078,
+          5107
+        ],
+        [
+          12839,
+          807,
+          35500,
+          1597
+        ],
+        [
+          504,
+          7,
+          8641,
+          5848
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    },
+    "shared_only_seed42": {
+      "sample_rows": 93407,
+      "shared_family_macro_f1": 0.32320940349914234,
+      "shared_family_accuracy": 0.4589500018577462,
+      "per_class": {
+        "Normal": {
+          "precision": 0.34170750224308094,
+          "recall": 0.3300666666666667,
+          "f1": 0.3357862253721727,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.6340918968037612,
+          "recall": 0.632579863232367,
+          "f1": 0.6333349775563557,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.0005549829540949814,
+          "recall": 0.00046666666666666666,
+          "f1": 0.0005070075688987071,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          4951,
+          8162,
+          807,
+          1080
+        ],
+        [
+          6079,
+          32099,
+          11799,
+          766
+        ],
+        [
+          3459,
+          10361,
+          7,
+          1173
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    },
+    "shared_only_seed43": {
+      "sample_rows": 93407,
+      "shared_family_macro_f1": 0.3439165597093128,
+      "shared_family_accuracy": 0.46302465848432683,
+      "per_class": {
+        "Normal": {
+          "precision": 0.453533860731983,
+          "recall": 0.3478,
+          "f1": 0.3936912802324265,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.6391219628583926,
+          "recall": 0.6334666850600082,
+          "f1": 0.6362817581677999,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.0019021532374648101,
+          "recall": 0.0016666666666666668,
+          "f1": 0.001776640727712042,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          5217,
+          7598,
+          759,
+          1426
+        ],
+        [
+          3295,
+          32144,
+          12359,
+          2945
+        ],
+        [
+          2991,
+          10552,
+          25,
+          1432
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    },
+    "fixed_gate1_seed42": {
+      "sample_rows": 93407,
+      "shared_family_macro_f1": 0.32387287944300136,
+      "shared_family_accuracy": 0.29932006489726665,
+      "per_class": {
+        "Normal": {
+          "precision": 0.4058701618775556,
+          "recall": 0.48306666666666664,
+          "f1": 0.4411164886007366,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.8062008329477094,
+          "recall": 0.17166899867962082,
+          "f1": 0.28306362513810357,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.15984659710325494,
+          "recall": 0.5474,
+          "f1": 0.24743852459016394,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          7246,
+          2060,
+          5123,
+          571
+        ],
+        [
+          3852,
+          8711,
+          38034,
+          146
+        ],
+        [
+          6755,
+          34,
+          8211,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    },
+    "fixed_gate1_seed43": {
+      "sample_rows": 93407,
+      "shared_family_macro_f1": 0.4946047947833753,
+      "shared_family_accuracy": 0.5520478555416568,
+      "per_class": {
+        "Normal": {
+          "precision": 0.2542548775425488,
+          "recall": 0.5716666666666667,
+          "f1": 0.35196814842178714,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.8842506938020351,
+          "recall": 0.6028023569753463,
+          "f1": 0.7168922481982773,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.48835740072202166,
+          "recall": 0.36073333333333335,
+          "f1": 0.41495398773006137,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          8575,
+          3956,
+          1366,
+          1103
+        ],
+        [
+          15611,
+          30588,
+          4303,
+          241
+        ],
+        [
+          9540,
+          48,
+          5411,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    },
+    "adaptive_gate_seed42": {
+      "sample_rows": 93407,
+      "shared_family_macro_f1": 0.08209977818825324,
+      "shared_family_accuracy": 0.05968319235103972,
+      "per_class": {
+        "Normal": {
+          "precision": 0.1256284688214169,
+          "recall": 0.12826666666666667,
+          "f1": 0.1269338611248557,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.815073815073815,
+          "recall": 0.02067280215990383,
+          "f1": 0.040322890640015374,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.0582169100255448,
+          "recall": 0.12306666666666667,
+          "f1": 0.07904258279988867,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          1924,
+          171,
+          5137,
+          7768
+        ],
+        [
+          12948,
+          1049,
+          24726,
+          12020
+        ],
+        [
+          443,
+          67,
+          1846,
+          12644
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    },
+    "adaptive_gate_seed43": {
+      "sample_rows": 93407,
+      "shared_family_macro_f1": 0.16634372911168815,
+      "shared_family_accuracy": 0.16515363560927881,
+      "per_class": {
+        "Normal": {
+          "precision": 0.1479158350915208,
+          "recall": 0.17293333333333333,
+          "f1": 0.1594492424009589,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.9444444444444444,
+          "recall": 0.0013400863173245571,
+          "f1": 0.002676375086096625,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.22070348849231788,
+          "recall": 0.7115333333333334,
+          "f1": 0.33690556984800896,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          2594,
+          4,
+          8360,
+          4042
+        ],
+        [
+          14276,
+          68,
+          29326,
+          7073
+        ],
+        [
+          667,
+          0,
+          10673,
+          3660
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    }
+  },
+  "paired_seed_deltas": {
+    "seed42": {
+      "fixed_gate1_minus_shared_only": 0.0006634759438590154,
+      "adaptive_gate_minus_shared_only": -0.2411096253108891,
+      "adaptive_gate_minus_fixed_gate1": -0.2417731012547481
+    },
+    "seed43": {
+      "fixed_gate1_minus_shared_only": 0.15068823507406254,
+      "adaptive_gate_minus_shared_only": -0.17757283059762463,
+      "adaptive_gate_minus_fixed_gate1": -0.32826106567168717
+    }
+  },
+  "task4_coverage_note": "Only seeds 42 and 43 are available in these completed runs. This does not meet the required five seeds.",
+  "task4_missing_designs": [
+    "direct shared-plus-dataset-specific vector concatenation",
+    "decorrelation loss off/on pair under identical settings",
+    "explicit fixed-random-projection versus learned-residual pair using the same dataset-specific representation"
+  ],
+  "decision_note": "All current CIC-IDS2017 predictions may be rejected as Unfamiliar; forced best-guess macro-F1 is evaluated before rejection and must not be confused with accepted coverage."
+}

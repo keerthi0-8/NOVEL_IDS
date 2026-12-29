@@ -1,0 +1,136 @@
+{
+  "dataset": "CIC-IDS2017",
+  "sample_rows": 93407,
+  "shared_family_rows": 80743,
+  "sample_seed": 42,
+  "per_raw_label_cap": 15000,
+  "same_development_rows_verified": true,
+  "models": {
+    "primary_full": {
+      "rows": 93407,
+      "shared_family_macro_f1": 0.13613116069497422,
+      "shared_family_accuracy": 0.13941765849671178,
+      "per_class": {
+        "Normal": {
+          "precision": 0.11939017951425554,
+          "recall": 0.1206,
+          "f1": 0.11999204032899974,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.9841463414634146,
+          "recall": 0.015903671442366436,
+          "f1": 0.03130151465197913,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.16547616767843124,
+          "recall": 0.5760666666666666,
+          "f1": 0.2570999271039438,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          1809,
+          6,
+          8078,
+          5107
+        ],
+        [
+          12839,
+          807,
+          35500,
+          1597
+        ],
+        [
+          504,
+          7,
+          8641,
+          5848
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    },
+    "shared_only_transformer": {
+      "rows": 93407,
+      "shared_family_macro_f1": 0.3439165597093128,
+      "shared_family_accuracy": 0.46302465848432683,
+      "per_class": {
+        "Normal": {
+          "precision": 0.453533860731983,
+          "recall": 0.3478,
+          "f1": 0.3936912802324265,
+          "support": 15000
+        },
+        "DoS": {
+          "precision": 0.6391219628583926,
+          "recall": 0.6334666850600082,
+          "f1": 0.6362817581677999,
+          "support": 50743
+        },
+        "Probe_Recon": {
+          "precision": 0.0019021532374648101,
+          "recall": 0.0016666666666666668,
+          "f1": 0.001776640727712042,
+          "support": 15000
+        }
+      },
+      "confusion_matrix_labels": [
+        "Normal",
+        "DoS",
+        "Probe_Recon",
+        "Other"
+      ],
+      "confusion_matrix": [
+        [
+          5217,
+          7598,
+          759,
+          1426
+        ],
+        [
+          3295,
+          32144,
+          12359,
+          2945
+        ],
+        [
+          2991,
+          10552,
+          25,
+          1432
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "decision_counts": {
+        "Unfamiliar": 93407
+      },
+      "accepted_coverage": 0.0,
+      "unfamiliar_rate": 1.0
+    }
+  },
+  "macro_f1_delta_full_minus_shared_only": -0.20778539901433857,
+  "comparison_note": "shared_only_transformer is the trained Stage 10 Transformer with shared-only input, residual contribution disabled, and Stage 8 alignment off. It is the available plain/shared-only Transformer comparator; this is not a five-seed comparison."
+}

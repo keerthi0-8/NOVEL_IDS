@@ -1,0 +1,6 @@
+true_class,Normal,DoS,Probe_Recon,NSL_R2L,NSL_U2R
+Normal,13438,1,6,1,0
+DoS,3,9104,1,0,0
+Probe_Recon,10,0,2299,0,0
+NSL_R2L,182,0,0,19,0
+NSL_U2R,2,0,0,1,7

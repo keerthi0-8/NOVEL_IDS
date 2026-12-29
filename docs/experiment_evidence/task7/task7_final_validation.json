@@ -1,0 +1,56 @@
+{
+  "status": "validated",
+  "rows": 78073,
+  "known_validation_rows": 58073,
+  "withheld_rows": 20000,
+  "risk_coverage_rows": 80,
+  "decision_count_checks": "passed",
+  "finite_score_checks": "passed",
+  "protected_checkpoint_hashes": {
+    "checkpoint": "349505b6ebae528246d72b66785b28e296ecdf4ccc6d775244005ae3fd5147c0",
+    "stage5": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b",
+    "stage6": "1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd"
+  },
+  "artifacts": [
+    {
+      "name": "TASK7_OOD_METHOD_COMPARISON_RESULTS_V1.json",
+      "bytes": 405633,
+      "sha256": "e30c9c1af3bf3f729569d2ed3ee8d14d202df776f845ad877552e74c8d485937"
+    },
+    {
+      "name": "TASK7_ALL_GROUP_SCORES_AND_DECISIONS_V1.csv",
+      "bytes": 12835118,
+      "sha256": "7d4a8f4144c96752e960815523a6631d713365f3c0b2dfb89aae64cdf6f95eb5"
+    },
+    {
+      "name": "TASK7_RISK_COVERAGE_CURVE_V1.csv",
+      "bytes": 5332,
+      "sha256": "122a01ee4800404a235fdcffa09db96c993d030871d5e431fa8ce9133a7185f0"
+    },
+    {
+      "name": "TASK7_RISK_COVERAGE_V1.png",
+      "bytes": 99357,
+      "sha256": "25cacc3bc01aaaa9071b139b77ec5b6a62e8cc592c86a85f7998f6128f25d4d8"
+    },
+    {
+      "name": "TASK7_OOD_METHOD_COMPARISON_REPORT_V1.md",
+      "bytes": 3946,
+      "sha256": "d1597c838bca222e29ceef49a9b9881995acd6d9db7b2aec5df2e1a94c7e71d3"
+    },
+    {
+      "name": "TASK7_HELDOUT_INJECTION_SPLIT_MANIFEST_V1.json",
+      "bytes": 3194,
+      "sha256": "60f8d1340848fed0ef0648b3592bad56f8a44096e98b3208f562e073ae292933"
+    },
+    {
+      "name": "ton_iot_injection_unknown_features_v1.csv",
+      "bytes": 2004075,
+      "sha256": "f27100ccc2ccd9d9d92f72374a3014db46b6c796617f6292662293e8cbdee915"
+    },
+    {
+      "name": "ton_iot_injection_unknown_labels_v1.csv",
+      "bytes": 1680044,
+      "sha256": "19cfee101b6b2ec0e7557e618751be12576557778226895b01dc998cbd73d092"
+    }
+  ]
+}

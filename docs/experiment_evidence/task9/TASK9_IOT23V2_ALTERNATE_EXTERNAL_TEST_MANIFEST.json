@@ -1,0 +1,38 @@
+{
+  "protocol_id": "NOVEL_IDS_TASK9_IOT23V2_ALTERNATE_EXTERNAL_EVALUATION_V1_20261225",
+  "status": "PARTIAL_ONE_SEED_ALTERNATE_EXTERNAL_DIAGNOSTIC",
+  "dataset": "IoT-23v2; alternate dataset, not ToN-IoT",
+  "model_seed": 43,
+  "checkpoint_sha256": "349505b6ebae528246d72b66785b28e296ecdf4ccc6d775244005ae3fd5147c0",
+  "stage5_sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b",
+  "stage6_sha256": "1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd",
+  "temperature": 0.9438661932945251,
+  "tau_ood": 1.3676080703735352,
+  "tau_conf": 0.4274565279483795,
+  "rows": 19864,
+  "capture_count": 5,
+  "decisions": {
+    "Unfamiliar": 19864,
+    "Uncertain": 0,
+    "Accepted": 0
+  },
+  "accepted_coverage": 0,
+  "accepted_error_rate": null,
+  "coarse_forced_binary": {
+    "macro_f1": 0.4488707121741431,
+    "accuracy": 0.462897704389851,
+    "normal_f1": 0.3609463911350704,
+    "malicious_f1": 0.5367950332132159,
+    "normal_support": 11620,
+    "malicious_support": 8244
+  },
+  "independent_rebuild": {
+    "status": "PASS",
+    "rows": 19864,
+    "captures": 5,
+    "tolerance": 1e-12
+  },
+  "five_seed_paired_differences_95pct_ci": "NOT COMPUTABLE: only seed 43 is authorized by current inference API; seed 42 load rejected by checkpoint hash guard; seed 44 not attempted.",
+  "full_12_class_macro_f1": null,
+  "disposition": "PARTIAL_NOT_COMPLETE"
+}

@@ -1,0 +1,19 @@
+{
+  "archive": "C:\\NOVEL_IDS_runs\\TASK2_ALT_SOURCE_STAGING_20261225\\Ton_Iot.zip",
+  "size_bytes": 181263971,
+  "sha256": "f4b2f0e8668527509e01965c3f2ad2947c773d8bbd703f6cf6799593d170763f",
+  "zip_integrity": "PASS",
+  "bad_member": null,
+  "non_macos_file_count": 1654,
+  "pcap_file_count": 0,
+  "pcap_examples": [],
+  "exact_conn_log_count": 0,
+  "conn_log_examples": [],
+  "pcap_error_placeholder_count": 64,
+  "conn_log_error_placeholder_count": 63,
+  "download_error_summary_files": [
+    "Ton_Iot/___All_Errors.txt"
+  ],
+  "capture_archive_structurally_accepted": false,
+  "acceptance_rule": "At least one real PCAP/PCAPNG/CAP file, at least one exact conn.log, and a passing ZIP integrity check. This structural check does not itself prove capture-to-flow provenance or blind status."
+}
