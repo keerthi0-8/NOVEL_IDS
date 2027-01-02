@@ -21,8 +21,8 @@ from novel_ids.ood.stage11 import ClassConditionalMahalanobis, OODScoreCombiner,
 from novel_ids.taxonomy.stage11 import load_taxonomy
 
 ROOT=Path(__file__).resolve().parents[1]
-STAGE5=Path(r"C:\NOVEL_IDS_runs\stage6\stage5_input_snapshot\best.pt")
-STAGE6=Path(r"C:\NOVEL_IDS_runs\stage6\accepted_candidate09_lambda1_seed42\best.pt")
+STAGE5=ROOT/"assets"/"checkpoints"/"original_encoders"/"stage5_best.pt"
+STAGE6=ROOT/"assets"/"checkpoints"/"original_encoders"/"stage6_candidate09_lambda1_seed42_best.pt"
 STAGE6_SHA="1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd"
 STAGE5_SHA="9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b"
 TAXONOMY=ROOT/"config"/"taxonomy_unified.yaml"

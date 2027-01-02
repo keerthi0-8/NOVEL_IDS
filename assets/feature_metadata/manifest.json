@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "name": "feature_identity_encoder.joblib",
+      "bytes": 688876,
+      "sha256": "c10f91a0446484c46ae1fab05cc9ee16956f678971ab04bb5b1a2b64ed44e625"
+    },
+    {
+      "name": "feature_identity_encoder.pt",
+      "bytes": 684295,
+      "sha256": "577bbbdf5b4ff025e824c3c09a7fcba0636f6f2c1679d9ec7b54ce01d4441aa9"
+    },
+    {
+      "name": "feature_identity_vectors.npy",
+      "bytes": 40064,
+      "sha256": "fcd28840818da646ca284d7e101e6610c145b8110c746dffa9fbdc764e7c846d"
+    },
+    {
+      "name": "training_feature_descriptors.yaml",
+      "bytes": 86257,
+      "sha256": "74f9ca0ffd984e4b2ffe4ac3049a7c2be5c89812d574f61ba63f43ecc4d37c5d"
+    },
+    {
+      "name": "unified_feature_schema.yaml",
+      "bytes": 20617,
+      "sha256": "5428864af70854ebb9bf9117ce862f0915935abf0920a343bc314cace976ec6f"
+    },
+    {
+      "name": "nsl_kdd_preprocessor.joblib",
+      "bytes": 7215,
+      "sha256": "bcf8e13fc82abbf8cbc954db2074b3e95230591a66c248c0efa422e38e1c8246"
+    },
+    {
+      "name": "unsw_nb15_preprocessor.joblib",
+      "bytes": 6917,
+      "sha256": "e78053d43e92f270128cb7db2723c7f1c0d6759597d318faa077210122a7b81c"
+    }
+  ]
+}

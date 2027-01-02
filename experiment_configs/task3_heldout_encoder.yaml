@@ -1,0 +1,24 @@
+protocol: leave_one_family_out_encoder_retraining
+primary:
+  dataset: unsw_nb15
+  heldout_class: UNSW_Backdoor
+  seeds_for_stage7_11: [42, 43, 44]
+optional_followups:
+  - dataset: nsl_kdd
+    heldout_class: NSL_R2L
+  - dataset: unsw_nb15
+    heldout_class: UNSW_Shellcode
+encoder_training:
+  stage5:
+    lambda_reconstruction: 1.0
+    max_steps: 10000
+  stage6:
+    residual_dim: 128
+    lambda_red: 1.0
+    variance_floor: 0.0001
+    projection_mode: identity
+    max_steps: 10000
+cache_policy:
+  rebuild_stage7_11_input_cache: true
+  prohibit_reuse_of_original_encoder_cache: true
+  include_stage5_sha256_in_manifest: true

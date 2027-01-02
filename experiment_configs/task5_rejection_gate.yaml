@@ -1,0 +1,19 @@
+model: HistGradientBoostingClassifier
+heldout_family_initial: UNSW_Backdoor
+score: 1_minus_maximum_class_probability
+threshold:
+  quantile: 0.95
+  calibration_data: known_validation_only
+evaluation_datasets:
+  - unsw_nb15
+  - nsl_kdd
+  - iot23
+  - cic_ids2017
+report:
+  - threshold
+  - rejection_rate_removed_family
+  - rejection_rate_known_benign
+  - decision_counts_by_known_benign_known_attack_removed_family
+  - auroc
+  - aupr
+  - fpr95

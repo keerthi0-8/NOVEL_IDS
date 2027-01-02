@@ -1,0 +1,17 @@
+protocol: original_encoder_leave_one_family_out
+encoder_version: original
+seeds: [42, 43, 44]
+families:
+  - {name: UNSW_Exploits, dataset: unsw_nb15}
+  - {name: UNSW_Fuzzers, dataset: unsw_nb15}
+  - {name: UNSW_Generic, dataset: unsw_nb15}
+  - {name: UNSW_Analysis, dataset: unsw_nb15}
+  - {name: UNSW_Backdoor, dataset: unsw_nb15}
+  - {name: UNSW_Shellcode, dataset: unsw_nb15}
+  - {name: NSL_R2L, dataset: nsl_kdd}
+excluded_low_support_families:
+  - UNSW_Worms
+  - NSL_U2R
+settings_source: first_backdoor_run/run_config.json
+reuse_all_non_seed_settings_from_first_backdoor_run: true
+expected_run_count: 21

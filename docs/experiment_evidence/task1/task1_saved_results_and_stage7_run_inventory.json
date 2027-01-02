@@ -1,0 +1,1930 @@
+{
+  "source_results_json": "C:\\NOVEL_IDS_runs\\phaseC_recovery_20261126\\results.json",
+  "source_sha256": "640601c0395ce3fff0ca80be94a9b5a6cdf2d28f0284bfb0ab3615668e0a5601",
+  "nsl_kdd_test_only_attack_decisions": {
+    "$.datasets.nsl_kdd.test_independent.primary.test_only_attack_decisions": {
+      "Unfamiliar": 2040,
+      "Normal": 899,
+      "Known_attack": 776
+    },
+    "$.datasets.nsl_kdd.test_full.primary.test_only_attack_decisions": {
+      "Unfamiliar": 2040,
+      "Normal": 927,
+      "Known_attack": 783
+    }
+  },
+  "stage7_run_count": 35,
+  "stage7_runs": [
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery2",
+      "path": "shared_only_seed42\\result.json",
+      "sha256": "ee4852ed5c495ffb9ff18f0adfe1e04fa87801f16082d0eebe2d6ba3d120314b",
+      "seed": 42,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 200,
+      "best_validation_macro_f1": 0.6392356380624302,
+      "elapsed_seconds": 270.7631584999617,
+      "last_validation": {
+        "mean_macro_f1": 0.6199910896972203,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13241755962371826,
+          "unsw_nb15": 0.13113020360469818
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9907075057828827,
+            "macro_f1": 0.7891476002722755,
+            "weighted_f1": 0.9920714202338234,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9926058704907014,
+              "DoS": 0.9985739359368144,
+              "Probe_Recon": 0.9857736922740206,
+              "NSL_R2L": 0.7736625514403292,
+              "NSL_U2R": 0.1951219512195122
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7833267674778024,
+            "macro_f1": 0.45083457912216496,
+            "weighted_f1": 0.7566145917070575,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9025231439462698,
+              "DoS": 0.008403361344537815,
+              "Probe_Recon": 0.6823295830575777,
+              "UNSW_Exploits": 0.709365179132621,
+              "UNSW_Fuzzers": 0.6016185677202627,
+              "UNSW_Generic": 0.9874913134120917,
+              "UNSW_Analysis": 0.11083123425692695,
+              "UNSW_Backdoor": 0.020202020202020204,
+              "UNSW_Shellcode": 0.43951612903225806,
+              "UNSW_Worms": 0.046065259117082535
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery2\\shared_only_seed42\\progress.log",
+      "log_sha256": "c0fe9aec81fdd4672d60d2b9387c554efee4889915e4ca3e9083c3cea1e7e3ca"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_off_seed42\\result.json",
+      "sha256": "f73c15dbb457060cdc817056172eeb33de5d94e3848eda1b1cfda50285f545f9",
+      "seed": 42,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.661891386248417,
+      "elapsed_seconds": 257.3778515000595,
+      "last_validation": {
+        "mean_macro_f1": 0.6267723886770874,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.268937349319458,
+          "unsw_nb15": 0.24069781601428986
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9915849086703358,
+            "macro_f1": 0.7984272190904036,
+            "weighted_f1": 0.992626671338284,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.992801462086457,
+              "DoS": 0.9986826215830498,
+              "Probe_Recon": 0.9884456071506431,
+              "NSL_R2L": 0.7930283224400871,
+              "NSL_U2R": 0.2191780821917808
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7828116003515257,
+            "macro_f1": 0.4551175582637712,
+            "weighted_f1": 0.7549974205030814,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9024543738200126,
+              "DoS": 0.008396305625524769,
+              "Probe_Recon": 0.6668882978723404,
+              "UNSW_Exploits": 0.7108803103297253,
+              "UNSW_Fuzzers": 0.5847038160625898,
+              "UNSW_Generic": 0.9874913134120917,
+              "UNSW_Analysis": 0.17674418604651163,
+              "UNSW_Backdoor": 0.006756756756756757,
+              "UNSW_Shellcode": 0.4439918533604888,
+              "UNSW_Worms": 0.06286836935166994
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_off_seed42\\progress.log",
+      "log_sha256": "1d4e072e9e19b7fe1c4815b992e68b82f8169a2be81f6ca97af0e0eae09e1ad3"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_off_seed43\\result.json",
+      "sha256": "4cd74aa463202943755c863947a2962a6179b93473533feba46ff8748b9e3186",
+      "seed": 43,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.657328344092541,
+      "elapsed_seconds": 264.62896180001553,
+      "last_validation": {
+        "mean_macro_f1": 0.657328344092541,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.2075883448123932,
+          "unsw_nb15": 0.22825878858566284
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9927414852037968,
+            "macro_f1": 0.8183215617534969,
+            "weighted_f1": 0.9934400862404247,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.993733681462141,
+              "DoS": 0.9991220368744512,
+              "Probe_Recon": 0.9869508481948673,
+              "NSL_R2L": 0.8260869565217391,
+              "NSL_U2R": 0.2857142857142857
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7909330585775326,
+            "macro_f1": 0.4963351264315852,
+            "weighted_f1": 0.7652649333500723,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8957345971563981,
+              "DoS": 0.0,
+              "Probe_Recon": 0.6671145448438025,
+              "UNSW_Exploits": 0.7286764251744796,
+              "UNSW_Fuzzers": 0.6635794743429286,
+              "UNSW_Generic": 0.9876989366877476,
+              "UNSW_Analysis": 0.2831050228310502,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.42494226327944573,
+              "UNSW_Worms": 0.3125
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_off_seed43\\progress.log",
+      "log_sha256": "e9ada93e18d801c7a8daa754cae8ec63b9a39a81ff007099cb53d3a7e513ed6c"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_off_seed44\\result.json",
+      "sha256": "a72cfd33c6d0c58663a6c12938a85c95311343033361e4ee5c3f331bc3938125",
+      "seed": 44,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6978097536049556,
+      "elapsed_seconds": 263.5548385999864,
+      "last_validation": {
+        "mean_macro_f1": 0.6978097536049556,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.21600975096225739,
+          "unsw_nb15": 0.19212374091148376
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9954135758155859,
+            "macro_f1": 0.8846523905087628,
+            "weighted_f1": 0.9954761582595756,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9960621145701761,
+              "DoS": 0.9991765028822399,
+              "Probe_Recon": 0.9882198952879581,
+              "NSL_R2L": 0.8943488943488943,
+              "NSL_U2R": 0.5454545454545454
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7910239704233462,
+            "macro_f1": 0.5109671167011484,
+            "weighted_f1": 0.7749302520339957,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.897286726961623,
+              "DoS": 0.1282051282051282,
+              "Probe_Recon": 0.660013764624914,
+              "UNSW_Exploits": 0.7254103575518513,
+              "UNSW_Fuzzers": 0.6730212355212355,
+              "UNSW_Generic": 0.9875599416220724,
+              "UNSW_Analysis": 0.25547445255474455,
+              "UNSW_Backdoor": 0.006734006734006734,
+              "UNSW_Shellcode": 0.46346555323590816,
+              "UNSW_Worms": 0.3125
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_off_seed44\\progress.log",
+      "log_sha256": "c533888d24cb9b68ddadd66e1f94cb45ba9389ed6bbb012068082cb7834c113e"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_off_seed45\\result.json",
+      "sha256": "32c9a1766443c34a69b83625b71dbb6ec4028cfcac73720f7934a0338901876d",
+      "seed": 45,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6603073279009921,
+      "elapsed_seconds": 268.8787845999468,
+      "last_validation": {
+        "mean_macro_f1": 0.6603073279009921,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.20128636062145233,
+          "unsw_nb15": 0.2140226513147354
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9923426657094999,
+            "macro_f1": 0.8132940359250924,
+            "weighted_f1": 0.9934022681623983,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9933893557422969,
+              "DoS": 0.9989024256393371,
+              "Probe_Recon": 0.9857512953367875,
+              "NSL_R2L": 0.8715596330275229,
+              "NSL_U2R": 0.21686746987951808
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.794024061335192,
+            "macro_f1": 0.5073206198768919,
+            "weighted_f1": 0.7693666231101906,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9033992702131746,
+              "DoS": 0.010067114093959731,
+              "Probe_Recon": 0.6675307841866494,
+              "UNSW_Exploits": 0.7297230769230769,
+              "UNSW_Fuzzers": 0.6587458745874587,
+              "UNSW_Generic": 0.9873558427122412,
+              "UNSW_Analysis": 0.2870514820592824,
+              "UNSW_Backdoor": 0.10465116279069768,
+              "UNSW_Shellcode": 0.4682713347921225,
+              "UNSW_Worms": 0.2564102564102564
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_off_seed45\\progress.log",
+      "log_sha256": "7f6771a37d2fad8355a2d193637c20899aaad7b87e3810931471ebd047669285"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_off_seed46\\result.json",
+      "sha256": "bfee0975af0ed8368bff009967cce21f164bd3a45cfab2c23a8ce4ef5c3cb8f2",
+      "seed": 46,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6684432976953467,
+      "elapsed_seconds": 267.18378039996605,
+      "last_validation": {
+        "mean_macro_f1": 0.6684432976953467,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.22999712824821472,
+          "unsw_nb15": 0.2053847312927246
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9946159368269921,
+            "macro_f1": 0.8601500812352455,
+            "weighted_f1": 0.9948013722924908,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9955357142857143,
+              "DoS": 0.9989026665203555,
+              "Probe_Recon": 0.9860990443092963,
+              "NSL_R2L": 0.8877805486284289,
+              "NSL_U2R": 0.43243243243243246
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7816600503045547,
+            "macro_f1": 0.476736514155448,
+            "weighted_f1": 0.7668297922032352,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8973285486443381,
+              "DoS": 0.054730258014073496,
+              "Probe_Recon": 0.6881656804733728,
+              "UNSW_Exploits": 0.7149122807017544,
+              "UNSW_Fuzzers": 0.6610063678361843,
+              "UNSW_Generic": 0.9874965268130036,
+              "UNSW_Analysis": 0.2778505897771953,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.3219404630650496,
+              "UNSW_Worms": 0.16393442622950818
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_off_seed46\\progress.log",
+      "log_sha256": "28b9a2c9417748718623bbdadf3011b59293eed70686944f5bd92a74a5c7e685"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_on_seed42\\result.json",
+      "sha256": "7731b52abb5cb85b991d2cddd97e8837a8c8d2ce68269653d0cb13216e418184",
+      "seed": 42,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.6587372835519536,
+      "elapsed_seconds": 262.8212604,
+      "last_validation": {
+        "mean_macro_f1": 0.6369108379425112,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.2786005735397339,
+          "unsw_nb15": 0.2652180790901184
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9927813671532264,
+            "macro_f1": 0.8147415366042526,
+            "weighted_f1": 0.9935473960284297,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9938453504420157,
+              "DoS": 0.9987377202129412,
+              "Probe_Recon": 0.9891304347826086,
+              "NSL_R2L": 0.8253275109170306,
+              "NSL_U2R": 0.26666666666666666
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7837207188096609,
+            "macro_f1": 0.45908013928076985,
+            "weighted_f1": 0.755582412363866,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9025737771189867,
+              "DoS": 0.008406893652795292,
+              "Probe_Recon": 0.6824583866837388,
+              "UNSW_Exploits": 0.7096042349382404,
+              "UNSW_Fuzzers": 0.5835324096193661,
+              "UNSW_Generic": 0.9875599416220724,
+              "UNSW_Analysis": 0.18306636155606407,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.4649298597194389,
+              "UNSW_Worms": 0.06866952789699571
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_on_seed42\\progress.log",
+      "log_sha256": "3a6cb59d286a4708d835664db8db338d10a60b9f8f946690b1b5ad9d3ff1ee49"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_on_seed43\\result.json",
+      "sha256": "f3996ba40bce481c4241578ce2de7db9b4a18ceca8ab8f4abf04260ce8e4f420",
+      "seed": 43,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6577482201542474,
+      "elapsed_seconds": 265.86113390000537,
+      "last_validation": {
+        "mean_macro_f1": 0.6577482201542474,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.27208614349365234,
+          "unsw_nb15": 0.2900767922401428
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9924224296083592,
+            "macro_f1": 0.8162686877148134,
+            "weighted_f1": 0.993156350080139,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9934655165975879,
+              "DoS": 0.9990673177154771,
+              "Probe_Recon": 0.987429562201994,
+              "NSL_R2L": 0.8050847457627118,
+              "NSL_U2R": 0.2962962962962963
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7897815085305615,
+            "macro_f1": 0.49922775259368135,
+            "weighted_f1": 0.7651794200344569,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8948763250883393,
+              "DoS": 0.0016863406408094434,
+              "Probe_Recon": 0.6632052613361025,
+              "UNSW_Exploits": 0.7268584098047669,
+              "UNSW_Fuzzers": 0.6683411075230236,
+              "UNSW_Generic": 0.9871518855476075,
+              "UNSW_Analysis": 0.27608346709470305,
+              "UNSW_Backdoor": 0.033003300330033,
+              "UNSW_Shellcode": 0.42857142857142855,
+              "UNSW_Worms": 0.3125
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_on_seed43\\progress.log",
+      "log_sha256": "53daf54a1027e82c41ed4ee0cfba62fff4949db2576e689795f43b44d50c86f7"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_on_seed44\\result.json",
+      "sha256": "569a654951b4748f296d0229c2d513b2fb81a207a763e4e37de2a6efc44909cf",
+      "seed": 44,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6911773421392327,
+      "elapsed_seconds": 263.043067599996,
+      "last_validation": {
+        "mean_macro_f1": 0.6911773421392327,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.31043320894241333,
+          "unsw_nb15": 0.27689045667648315
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.995014756321289,
+            "macro_f1": 0.8699917661712526,
+            "weighted_f1": 0.9951766237127815,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9956835603185235,
+              "DoS": 0.998792933172391,
+              "Probe_Recon": 0.9899650959860384,
+              "NSL_R2L": 0.8827586206896552,
+              "NSL_U2R": 0.4827586206896552
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7859026031091851,
+            "macro_f1": 0.5123629181072127,
+            "weighted_f1": 0.7723494271119893,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8871406659739746,
+              "DoS": 0.15775577557755777,
+              "Probe_Recon": 0.6442272891784292,
+              "UNSW_Exploits": 0.7242693773824651,
+              "UNSW_Fuzzers": 0.6682380671773719,
+              "UNSW_Generic": 0.9876285793716987,
+              "UNSW_Analysis": 0.26053639846743293,
+              "UNSW_Backdoor": 0.006756756756756757,
+              "UNSW_Shellcode": 0.4745762711864407,
+              "UNSW_Worms": 0.3125
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_on_seed44\\progress.log",
+      "log_sha256": "e7a09a9ec4840d090b62a86c37fc65c749c5cd6cc0a82ebcea8c1416e69c91a8"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_on_seed45\\result.json",
+      "sha256": "f45c95ae9c64046880deec5e6a7f404c1391aea32edaba80d7b2739d9a957737",
+      "seed": 45,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6590709704368392,
+      "elapsed_seconds": 265.278915300034,
+      "last_validation": {
+        "mean_macro_f1": 0.6590709704368392,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.3078511953353882,
+          "unsw_nb15": 0.2837274670600891
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9929807769003749,
+            "macro_f1": 0.8203590689539741,
+            "weighted_f1": 0.9938760493610431,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9938773986410812,
+              "DoS": 0.998683633172444,
+              "Probe_Recon": 0.9876863253402463,
+              "NSL_R2L": 0.8847058823529412,
+              "NSL_U2R": 0.23684210526315788
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7924482560077578,
+            "macro_f1": 0.49778287191970405,
+            "weighted_f1": 0.7677064140100307,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9028104732164305,
+              "DoS": 0.007575757575757576,
+              "Probe_Recon": 0.6541748849441157,
+              "UNSW_Exploits": 0.7290839088186762,
+              "UNSW_Fuzzers": 0.6546377973803795,
+              "UNSW_Generic": 0.9873558427122412,
+              "UNSW_Analysis": 0.29080118694362017,
+              "UNSW_Backdoor": 0.08459214501510574,
+              "UNSW_Shellcode": 0.48497854077253216,
+              "UNSW_Worms": 0.18181818181818182
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_on_seed45\\progress.log",
+      "log_sha256": "5a7cb8d08b1037232321739746b49d9e423ef3e1c8c6c234572d4362a1216368"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "decorr_on_seed46\\result.json",
+      "sha256": "5bd4f7acb9a76fc70051b3f9f5e1ad996bd80dba0d002f7071bb1d53cda81ea9",
+      "seed": 46,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6699452580094147,
+      "elapsed_seconds": 262.56838880002033,
+      "last_validation": {
+        "mean_macro_f1": 0.6699452580094147,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.2995186746120453,
+          "unsw_nb15": 0.2740037441253662
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9948153465741405,
+            "macro_f1": 0.8588183594215059,
+            "weighted_f1": 0.9949904281002364,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9955727519624986,
+              "DoS": 0.99901239986832,
+              "Probe_Recon": 0.9882863340563991,
+              "NSL_R2L": 0.8787878787878788,
+              "NSL_U2R": 0.43243243243243246
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7765992908876026,
+            "macro_f1": 0.48107215659732355,
+            "weighted_f1": 0.7700951102002971,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8930538014650165,
+              "DoS": 0.14812332439678283,
+              "Probe_Recon": 0.6823529411764706,
+              "UNSW_Exploits": 0.706470313853535,
+              "UNSW_Fuzzers": 0.662958036038215,
+              "UNSW_Generic": 0.9873593554660369,
+              "UNSW_Analysis": 0.26838709677419353,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.3037433155080214,
+              "UNSW_Worms": 0.15827338129496402
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\decorr_on_seed46\\progress.log",
+      "log_sha256": "24f6ef734511e63d8be65b71f47480f82e172d7d88e8c8cb7f59e75730b0a407"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "direct_concat_seed42\\result.json",
+      "sha256": "b51228e26b87bc2108474b80486b54eacf8f49d04b73bc30cd921909c5e4c389",
+      "seed": 42,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.6685844420912614,
+      "elapsed_seconds": 263.541740900022,
+      "last_validation": {
+        "mean_macro_f1": 0.6368000174905547,
+        "validation_L_coral": null,
+        "gate_mean": null,
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9914652628220467,
+            "macro_f1": 0.8102984728259571,
+            "weighted_f1": 0.9922762273527674,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9927492898789056,
+              "DoS": 0.9983550827941661,
+              "Probe_Recon": 0.9827734711455641,
+              "NSL_R2L": 0.8314606741573034,
+              "NSL_U2R": 0.24615384615384617
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7765689869389981,
+            "macro_f1": 0.46330156215515234,
+            "weighted_f1": 0.7658767273543406,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9011088481556914,
+              "DoS": 0.235597592433362,
+              "Probe_Recon": 0.5917542441390461,
+              "UNSW_Exploits": 0.7013039117352056,
+              "UNSW_Fuzzers": 0.5968726731198809,
+              "UNSW_Generic": 0.9874244424372959,
+              "UNSW_Analysis": 0.12626262626262627,
+              "UNSW_Backdoor": 0.013513513513513514,
+              "UNSW_Shellcode": 0.41867954911433175,
+              "UNSW_Worms": 0.060498220640569395
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\direct_concat_seed42\\progress.log",
+      "log_sha256": "e3dff2ec899bb131cc0d3a65cc9d019717bcaeec26f4450436330b72626e705d"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "direct_concat_seed43\\result.json",
+      "sha256": "bf2d45654defe53a3fd7e003f09aa2466c9e6f8ff98cc051feda47b3c4b45e43",
+      "seed": 43,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6551049512840283,
+      "elapsed_seconds": 262.33924929995555,
+      "last_validation": {
+        "mean_macro_f1": 0.6551049512840283,
+        "validation_L_coral": null,
+        "gate_mean": null,
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.991425380872617,
+            "macro_f1": 0.8122768346754663,
+            "weighted_f1": 0.992307584836744,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9926064227035101,
+              "DoS": 0.9989572471324296,
+              "Probe_Recon": 0.9884556741450664,
+              "NSL_R2L": 0.7480314960629921,
+              "NSL_U2R": 0.3333333333333333
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7849025728052366,
+            "macro_f1": 0.4979330678925904,
+            "weighted_f1": 0.762319211730287,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8887418566775245,
+              "DoS": 0.006719865602687947,
+              "Probe_Recon": 0.624551328068916,
+              "UNSW_Exploits": 0.7279767666989352,
+              "UNSW_Fuzzers": 0.6703383162863886,
+              "UNSW_Generic": 0.9876285793716987,
+              "UNSW_Analysis": 0.26480836236933797,
+              "UNSW_Backdoor": 0.04416403785488959,
+              "UNSW_Shellcode": 0.4519015659955257,
+              "UNSW_Worms": 0.3125
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\direct_concat_seed43\\progress.log",
+      "log_sha256": "d305d47ebb0017f10a924562b47257b5aa61a28f50bae1decc083564590de996"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "direct_concat_seed44\\result.json",
+      "sha256": "a8f81768f8f42004f9c543d92d02e4551c0aca871a6b275b7b03b0837c7a7a9c",
+      "seed": 44,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.6636925323860084,
+      "elapsed_seconds": 263.8943577999016,
+      "last_validation": {
+        "mean_macro_f1": 0.6614899223696415,
+        "validation_L_coral": null,
+        "gate_mean": null,
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9946558187764218,
+            "macro_f1": 0.8627125944298942,
+            "weighted_f1": 0.9948429614698737,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9954613095238095,
+              "DoS": 0.9989571326637027,
+              "Probe_Recon": 0.9873472949389179,
+              "NSL_R2L": 0.880184331797235,
+              "NSL_U2R": 0.45161290322580644
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7863874662868572,
+            "macro_f1": 0.4602672503093889,
+            "weighted_f1": 0.7644462806684384,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8942428349144205,
+              "DoS": 0.050473186119873815,
+              "Probe_Recon": 0.6074586697424068,
+              "UNSW_Exploits": 0.7262084364250799,
+              "UNSW_Fuzzers": 0.6667433567238008,
+              "UNSW_Generic": 0.9876285793716987,
+              "UNSW_Analysis": 0.18764302059496568,
+              "UNSW_Backdoor": 0.006802721088435374,
+              "UNSW_Shellcode": 0.47547169811320755,
+              "UNSW_Worms": 0.0
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\direct_concat_seed44\\progress.log",
+      "log_sha256": "c5e5197205e938ebb84166a07f1f7d2f77ee3089791738427d6251dbabba16cb"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "direct_concat_seed45\\result.json",
+      "sha256": "0dd1efb2fb025292de15f9a4ad75811e36686d94bb7afc57f2311240e941dfd0",
+      "seed": 45,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 400,
+      "best_validation_macro_f1": 0.6508068540289222,
+      "elapsed_seconds": 263.4432704000501,
+      "last_validation": {
+        "mean_macro_f1": 0.6346556783797714,
+        "validation_L_coral": null,
+        "gate_mean": null,
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9885937624631091,
+            "macro_f1": 0.7823168434179628,
+            "weighted_f1": 0.9914250329271909,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9904483649848298,
+              "DoS": 0.9984640702139331,
+              "Probe_Recon": 0.9861111111111112,
+              "NSL_R2L": 0.8435374149659864,
+              "NSL_U2R": 0.09302325581395349
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7859026031091851,
+            "macro_f1": 0.48699451334158006,
+            "weighted_f1": 0.7645980190159205,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8972199230731779,
+              "DoS": 0.008406893652795292,
+              "Probe_Recon": 0.6856813598386632,
+              "UNSW_Exploits": 0.7142582505607177,
+              "UNSW_Fuzzers": 0.6567764646718632,
+              "UNSW_Generic": 0.987422694739768,
+              "UNSW_Analysis": 0.2708860759493671,
+              "UNSW_Backdoor": 0.09631728045325778,
+              "UNSW_Shellcode": 0.49047619047619045,
+              "UNSW_Worms": 0.0625
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\direct_concat_seed45\\progress.log",
+      "log_sha256": "d50318bd585b55dafe8c462b5cb410cb19e7e9029195c5fc9343fae7efb7aef1"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "direct_concat_seed46\\result.json",
+      "sha256": "33b68f921c91d9bd1932312aa372abc674143cc9aaa8f7850a508999c5aa8758",
+      "seed": 46,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6769864407123304,
+      "elapsed_seconds": 264.2927538000513,
+      "last_validation": {
+        "mean_macro_f1": 0.6769864407123304,
+        "validation_L_coral": null,
+        "gate_mean": null,
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9940575895349765,
+            "macro_f1": 0.8761404017297881,
+            "weighted_f1": 0.9941421929863438,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9950870924519875,
+              "DoS": 0.998792933172391,
+              "Probe_Recon": 0.9854758291784088,
+              "NSL_R2L": 0.8413461538461539,
+              "NSL_U2R": 0.56
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7817812660989727,
+            "macro_f1": 0.47783247969487264,
+            "weighted_f1": 0.7625002945208718,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8994547865808733,
+              "DoS": 0.009117281392457521,
+              "Probe_Recon": 0.6801736613603473,
+              "UNSW_Exploits": 0.7129451086257874,
+              "UNSW_Fuzzers": 0.6519181585677749,
+              "UNSW_Generic": 0.9872907840822279,
+              "UNSW_Analysis": 0.26762246117084826,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.33170731707317075,
+              "UNSW_Worms": 0.23809523809523808
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\direct_concat_seed46\\progress.log",
+      "log_sha256": "c6c304b996be15eb4321f2a9176a007866fb1ebc5abc7ce42d1667699011d079"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "fixed_gate1_seed42\\result.json",
+      "sha256": "2aa1b670de2ada9344074350555132e5c99dbc90c7d85f0d4279e70a03d7b36a",
+      "seed": 42,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.6634658315027744,
+      "elapsed_seconds": 261.5720908000367,
+      "last_validation": {
+        "mean_macro_f1": 0.6266714468935902,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13241755962371826,
+          "unsw_nb15": 0.13113020360469818
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9897902209459999,
+            "macro_f1": 0.786570764841558,
+            "weighted_f1": 0.9914254660124175,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9911292435527941,
+              "DoS": 0.9987382741785068,
+              "Probe_Recon": 0.9844357976653697,
+              "NSL_R2L": 0.8016877637130801,
+              "NSL_U2R": 0.1568627450980392
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.789084517712658,
+            "macro_f1": 0.4667721289456225,
+            "weighted_f1": 0.7614493864359726,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9064919594997022,
+              "DoS": 0.006756756756756757,
+              "Probe_Recon": 0.687767886580943,
+              "UNSW_Exploits": 0.714516129032258,
+              "UNSW_Fuzzers": 0.6157296650717703,
+              "UNSW_Generic": 0.9872907840822279,
+              "UNSW_Analysis": 0.18867924528301888,
+              "UNSW_Backdoor": 0.026755852842809364,
+              "UNSW_Shellcode": 0.4346076458752515,
+              "UNSW_Worms": 0.09912536443148688
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\fixed_gate1_seed42\\progress.log",
+      "log_sha256": "2948add68a93a4ad70b8e0216d3efb96a4df57b8991b875e2cef2798ee40180f"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "fixed_gate1_seed43\\result.json",
+      "sha256": "de8baf66dbe273c1100e0cce491bcace8869b268ad0c7b856c4d43fe1fb3f3d5",
+      "seed": 43,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.6519120319678224,
+      "elapsed_seconds": 263.1132521000691,
+      "last_validation": {
+        "mean_macro_f1": 0.6548777973315536,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13598422706127167,
+          "unsw_nb15": 0.1329570710659027
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9923426657094999,
+            "macro_f1": 0.8150679727812236,
+            "weighted_f1": 0.993048304317743,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9935084315773766,
+              "DoS": 0.9987930656133421,
+              "Probe_Recon": 0.9876060013046314,
+              "NSL_R2L": 0.7991360691144709,
+              "NSL_U2R": 0.2962962962962963
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7837510227582654,
+            "macro_f1": 0.49468762188188364,
+            "weighted_f1": 0.7610908735545853,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8870753850861981,
+              "DoS": 0.0008481764206955047,
+              "Probe_Recon": 0.6364632809645597,
+              "UNSW_Exploits": 0.7281511834138584,
+              "UNSW_Fuzzers": 0.6649226073686505,
+              "UNSW_Generic": 0.9870851270656853,
+              "UNSW_Analysis": 0.28792569659442724,
+              "UNSW_Backdoor": 0.013333333333333334,
+              "UNSW_Shellcode": 0.42857142857142855,
+              "UNSW_Worms": 0.3125
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\fixed_gate1_seed43\\progress.log",
+      "log_sha256": "12afb050c04c60ee6132bf002af455a8c57e8890c6bc002cd7d019a482f8a5d7"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "fixed_gate1_seed44\\result.json",
+      "sha256": "8ddd8fb468e5c1ebb77646937a9d07df14f2d1f7131f9979d4cece424244cd0a",
+      "seed": 44,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6671538103457243,
+      "elapsed_seconds": 262.38203750003595,
+      "last_validation": {
+        "mean_macro_f1": 0.6671538103457243,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13519124686717987,
+          "unsw_nb15": 0.12483178079128265
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.995134402169578,
+            "macro_f1": 0.8678718613837448,
+            "weighted_f1": 0.9953214216403067,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.995722521852334,
+              "DoS": 0.9990116406764771,
+              "Probe_Recon": 0.9904264577893821,
+              "NSL_R2L": 0.8836104513064132,
+              "NSL_U2R": 0.47058823529411764
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7863268583896482,
+            "macro_f1": 0.4664357593077037,
+            "weighted_f1": 0.7627163513677082,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8891873072714612,
+              "DoS": 0.026154474867184307,
+              "Probe_Recon": 0.6186374314800314,
+              "UNSW_Exploits": 0.7279194549948755,
+              "UNSW_Fuzzers": 0.6672129228608217,
+              "UNSW_Generic": 0.9872907840822279,
+              "UNSW_Analysis": 0.25096525096525096,
+              "UNSW_Backdoor": 0.020066889632107024,
+              "UNSW_Shellcode": 0.47692307692307695,
+              "UNSW_Worms": 0.0
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\fixed_gate1_seed44\\progress.log",
+      "log_sha256": "25fbbdef86e96ff6ff03fbc22a44a5d572e785a184ecc3afd2685776b2c7ca83"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "fixed_gate1_seed45\\result.json",
+      "sha256": "3991ddaa8590932d9ae4b5ffde8bcc790f22f377b80dd194a9ee1f42d95851a3",
+      "seed": 45,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6499042093055774,
+      "elapsed_seconds": 256.9975682999939,
+      "last_validation": {
+        "mean_macro_f1": 0.6499042093055774,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13785113394260406,
+          "unsw_nb15": 0.13632932305335999
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9899497487437185,
+            "macro_f1": 0.79803238724532,
+            "weighted_f1": 0.9913824554292152,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9912346418939167,
+              "DoS": 0.9984098261775511,
+              "Probe_Recon": 0.979469632164243,
+              "NSL_R2L": 0.8610478359908884,
+              "NSL_U2R": 0.16
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7913573138579957,
+            "macro_f1": 0.5017760313658348,
+            "weighted_f1": 0.7667605465901408,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9013033577208198,
+              "DoS": 0.00590717299578059,
+              "Probe_Recon": 0.6457990115321252,
+              "UNSW_Exploits": 0.7277753885851201,
+              "UNSW_Fuzzers": 0.6638428956488256,
+              "UNSW_Generic": 0.9873593554660369,
+              "UNSW_Analysis": 0.267425320056899,
+              "UNSW_Backdoor": 0.031446540880503145,
+              "UNSW_Shellcode": 0.4838709677419355,
+              "UNSW_Worms": 0.30303030303030304
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\fixed_gate1_seed45\\progress.log",
+      "log_sha256": "958574a4e1e6930cbfe22cfe14707dc421273de0dd881b5fdeeb476bc05b9d50"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "fixed_gate1_seed46\\result.json",
+      "sha256": "d1158f500532dde635ca1c1560fcc9e32d1aecc74bf86fefd93fc6cf75f883bf",
+      "seed": 46,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.666088653510464,
+      "elapsed_seconds": 253.5206244000001,
+      "last_validation": {
+        "mean_macro_f1": 0.666088653510464,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.1382599174976349,
+          "unsw_nb15": 0.1327621340751648
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9938182978383984,
+            "macro_f1": 0.8651091304384451,
+            "weighted_f1": 0.9939936355579653,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9945974142106636,
+              "DoS": 0.9991767740519181,
+              "Probe_Recon": 0.9836136265631737,
+              "NSL_R2L": 0.8633093525179856,
+              "NSL_U2R": 0.48484848484848486
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7778114488317828,
+            "macro_f1": 0.46706817658248295,
+            "weighted_f1": 0.7649264798492744,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8934030571198712,
+              "DoS": 0.06704761904761905,
+              "Probe_Recon": 0.6668715427166564,
+              "UNSW_Exploits": 0.7124301857384076,
+              "UNSW_Fuzzers": 0.663625450180072,
+              "UNSW_Generic": 0.9873593554660369,
+              "UNSW_Analysis": 0.27461139896373055,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.30116648992576883,
+              "UNSW_Worms": 0.10416666666666667
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\fixed_gate1_seed46\\progress.log",
+      "log_sha256": "8a728cc1f5bca11020130bc614cf1343736d71fefad315b6db4dddeec840fe35"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_fixed_seed42\\result.json",
+      "sha256": "8de25766677ba09bfa7e9cd8cdb4324e7625f7046de6b724df85816d2cb61bfb",
+      "seed": 42,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.6592143558862102,
+      "elapsed_seconds": 261.12166950001847,
+      "last_validation": {
+        "mean_macro_f1": 0.6173825128796915,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.22741210460662842,
+          "unsw_nb15": 0.27831655740737915
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.990029512642578,
+            "macro_f1": 0.7864820491931168,
+            "weighted_f1": 0.9917012572506975,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9915922424423601,
+              "DoS": 0.9987928007023705,
+              "Probe_Recon": 0.9837062785140126,
+              "NSL_R2L": 0.811529933481153,
+              "NSL_U2R": 0.14678899082568808
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7830843358889663,
+            "macro_f1": 0.44828297656626603,
+            "weighted_f1": 0.7561405992331596,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9025897319400272,
+              "DoS": 0.0,
+              "Probe_Recon": 0.6682242990654206,
+              "UNSW_Exploits": 0.7109508445625355,
+              "UNSW_Fuzzers": 0.6081121383835372,
+              "UNSW_Generic": 0.9874279363756339,
+              "UNSW_Analysis": 0.10687022900763359,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.4416135881104034,
+              "UNSW_Worms": 0.0570409982174688
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_fixed_seed42\\progress.log",
+      "log_sha256": "2e4382d74d50c83eef0426e7d8f8a7c0e6ac487a3a758e32df15de66da354aeb"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_fixed_seed43\\result.json",
+      "sha256": "1083d6f8bbc41cb72f394a7fe66b90ae88a6db2e021007bf80e058eea7f02451",
+      "seed": 43,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6546255461039119,
+      "elapsed_seconds": 262.19161149999127,
+      "last_validation": {
+        "mean_macro_f1": 0.6546255461039119,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.2153908908367157,
+          "unsw_nb15": 0.31101423501968384
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.992581957406078,
+            "macro_f1": 0.814843028192976,
+            "weighted_f1": 0.993296656685445,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9934679556567504,
+              "DoS": 0.9991218441273326,
+              "Probe_Recon": 0.9900389779125163,
+              "NSL_R2L": 0.7896995708154506,
+              "NSL_U2R": 0.3018867924528302
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7865692899784842,
+            "macro_f1": 0.4944080640148477,
+            "weighted_f1": 0.7641106059344305,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8924148221835364,
+              "DoS": 0.02457002457002457,
+              "Probe_Recon": 0.632183908045977,
+              "UNSW_Exploits": 0.726363913441024,
+              "UNSW_Fuzzers": 0.6669802445907808,
+              "UNSW_Generic": 0.9873540856031129,
+              "UNSW_Analysis": 0.2704507512520868,
+              "UNSW_Backdoor": 0.03785488958990536,
+              "UNSW_Shellcode": 0.4028776978417266,
+              "UNSW_Worms": 0.30303030303030304
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_fixed_seed43\\progress.log",
+      "log_sha256": "e5e06202e39780e2f7193274c52867cd5d1e7330eeda1d2c2de7cf6325e68389"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_fixed_seed44\\result.json",
+      "sha256": "dd551b403aa9f548cc8a2e3c505906ef64c6ecd3699df19006ecd003709f276c",
+      "seed": 44,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.690362967422351,
+      "elapsed_seconds": 263.47810389997903,
+      "last_validation": {
+        "mean_macro_f1": 0.690362967422351,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.24083442986011505,
+          "unsw_nb15": 0.28493866324424744
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9940575895349765,
+            "macro_f1": 0.8740587541773234,
+            "weighted_f1": 0.9941271200640346,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9946921049701198,
+              "DoS": 0.9989023051591658,
+              "Probe_Recon": 0.9828722002635046,
+              "NSL_R2L": 0.8938271604938272,
+              "NSL_U2R": 0.5
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7878420558198733,
+            "macro_f1": 0.5066671806673786,
+            "weighted_f1": 0.7789882304723411,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.895162882527147,
+              "DoS": 0.23132810229584422,
+              "Probe_Recon": 0.6402393418100224,
+              "UNSW_Exploits": 0.7221644120707597,
+              "UNSW_Fuzzers": 0.6651817116060962,
+              "UNSW_Generic": 0.9874913134120917,
+              "UNSW_Analysis": 0.24652087475149106,
+              "UNSW_Backdoor": 0.006756756756756757,
+              "UNSW_Shellcode": 0.4649298597194389,
+              "UNSW_Worms": 0.20689655172413793
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_fixed_seed44\\progress.log",
+      "log_sha256": "6679f017fea75d402e731f8e903e95190bc955971765876c32411f8b3feeede8"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_fixed_seed45\\result.json",
+      "sha256": "3d434dbb3bbca22b9b013fe1337a34f3634356bc12855411b62682dbdb75a141",
+      "seed": 45,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 400,
+      "best_validation_macro_f1": 0.6428038787495627,
+      "elapsed_seconds": 260.5155330999987,
+      "last_validation": {
+        "mean_macro_f1": 0.6414665373259777,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.2190716415643692,
+          "unsw_nb15": 0.30020037293434143
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9873973039802185,
+            "macro_f1": 0.7784620736733927,
+            "weighted_f1": 0.9904623112939096,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9887016253143651,
+              "DoS": 0.9984644071514752,
+              "Probe_Recon": 0.9870522227017695,
+              "NSL_R2L": 0.8296943231441049,
+              "NSL_U2R": 0.08839779005524862
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7914482257038092,
+            "macro_f1": 0.5044710009785627,
+            "weighted_f1": 0.7688937729071144,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9025088238099781,
+              "DoS": 0.04907004352987732,
+              "Probe_Recon": 0.6480263157894737,
+              "UNSW_Exploits": 0.729036643391213,
+              "UNSW_Fuzzers": 0.6471703222312483,
+              "UNSW_Generic": 0.9874913134120917,
+              "UNSW_Analysis": 0.28530670470756064,
+              "UNSW_Backdoor": 0.025078369905956112,
+              "UNSW_Shellcode": 0.46799116997792495,
+              "UNSW_Worms": 0.30303030303030304
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_fixed_seed45\\progress.log",
+      "log_sha256": "193103403184c9b9f1daf78c5a13107c523ebbccabb0ca6a18d23ffadda0923b"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_fixed_seed46\\result.json",
+      "sha256": "72971c075c47f96ea4599adb72f9b491535ee7f03a221095c7dc2e3a4872386d",
+      "seed": 46,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6836751861296606,
+      "elapsed_seconds": 265.41828430001624,
+      "last_validation": {
+        "mean_macro_f1": 0.6836751861296606,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.25307995080947876,
+          "unsw_nb15": 0.29346829652786255
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.995772513360453,
+            "macro_f1": 0.8949306909097194,
+            "weighted_f1": 0.9958394429095088,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9965761071827317,
+              "DoS": 0.9989571326637027,
+              "Probe_Recon": 0.987691643273591,
+              "NSL_R2L": 0.92,
+              "NSL_U2R": 0.5714285714285714
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7784478317524773,
+            "macro_f1": 0.4724196813496019,
+            "weighted_f1": 0.7634113197084249,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8961323763955343,
+              "DoS": 0.03343949044585987,
+              "Probe_Recon": 0.6807483403741702,
+              "UNSW_Exploits": 0.7123956326268465,
+              "UNSW_Fuzzers": 0.659625298629448,
+              "UNSW_Generic": 0.9872168959288592,
+              "UNSW_Analysis": 0.26262626262626265,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.2746212121212121,
+              "UNSW_Worms": 0.21739130434782608
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_fixed_seed46\\progress.log",
+      "log_sha256": "b0c4e0d4fd4d519c08608be451ae717bc57d77d731c132cf7e313ce751fe3833"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_trainable_seed42\\result.json",
+      "sha256": "3b83c43c56ba430d54ca14eaf38a633ef710e036d8e0c3aa5decbeab13294182",
+      "seed": 42,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 600,
+      "best_validation_macro_f1": 0.6530143032580094,
+      "elapsed_seconds": 262.55127809999976,
+      "last_validation": {
+        "mean_macro_f1": 0.6180878981537786,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.24547629058361053,
+          "unsw_nb15": 0.26144206523895264
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9902289223897264,
+            "macro_f1": 0.7885138767577827,
+            "weighted_f1": 0.9915950154335138,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9917404791269574,
+              "DoS": 0.9987379972565158,
+              "Probe_Recon": 0.9839479392624729,
+              "NSL_R2L": 0.7863247863247863,
+              "NSL_U2R": 0.18181818181818182
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7824176490196673,
+            "macro_f1": 0.44766191954977447,
+            "weighted_f1": 0.7542178713514159,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9002382772108078,
+              "DoS": 0.004217629692113032,
+              "Probe_Recon": 0.6636833046471601,
+              "UNSW_Exploits": 0.7114659290922806,
+              "UNSW_Fuzzers": 0.594686438059932,
+              "UNSW_Generic": 0.9874296826168484,
+              "UNSW_Analysis": 0.1076923076923077,
+              "UNSW_Backdoor": 0.013333333333333334,
+              "UNSW_Shellcode": 0.43584521384928715,
+              "UNSW_Worms": 0.058027079303675046
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_trainable_seed42\\progress.log",
+      "log_sha256": "92ddaaa1d6ae08da46fa68695ab5745962df2ef26db2dfd90326d7a03fac2f16"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_trainable_seed43\\result.json",
+      "sha256": "4d2bd01774cee4dd19a9499e003a3c5a934a43669587cf19c732323e9baf8841",
+      "seed": 43,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6585779409938719,
+      "elapsed_seconds": 261.0455704999622,
+      "last_validation": {
+        "mean_macro_f1": 0.6585779409938719,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.23304355144500732,
+          "unsw_nb15": 0.2645513713359833
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9931403046980937,
+            "macro_f1": 0.8232301587328182,
+            "weighted_f1": 0.9937327905450603,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9941075557544566,
+              "DoS": 0.9988477366255144,
+              "Probe_Recon": 0.9900086880973067,
+              "NSL_R2L": 0.8131868131868132,
+              "NSL_U2R": 0.32
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7876602321282463,
+            "macro_f1": 0.49392572325492556,
+            "weighted_f1": 0.7630564610748525,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8936380726229346,
+              "DoS": 0.0,
+              "Probe_Recon": 0.6371490280777538,
+              "UNSW_Exploits": 0.7267650094093365,
+              "UNSW_Fuzzers": 0.6658748069842024,
+              "UNSW_Generic": 0.9873575993331482,
+              "UNSW_Analysis": 0.27364864864864863,
+              "UNSW_Backdoor": 0.031746031746031744,
+              "UNSW_Shellcode": 0.4200477326968974,
+              "UNSW_Worms": 0.30303030303030304
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_trainable_seed43\\progress.log",
+      "log_sha256": "4cd18b0863b465440d85af07578291372990ac0c30b1e81f4e04b3f1e513e5f2"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_trainable_seed44\\result.json",
+      "sha256": "cf49f1d3778a0f5630feea2cb969e34eb70a0ee247e5455daa9df3ff6901ab36",
+      "seed": 44,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6932256750739889,
+      "elapsed_seconds": 260.61334320006426,
+      "last_validation": {
+        "mean_macro_f1": 0.6932256750739889,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.2340642660856247,
+          "unsw_nb15": 0.278932124376297
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9935790061418203,
+            "macro_f1": 0.8827873595413525,
+            "weighted_f1": 0.9936323004525288,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9943192366242156,
+              "DoS": 0.9986282578875172,
+              "Probe_Recon": 0.981762250054933,
+              "NSL_R2L": 0.8792270531400966,
+              "NSL_U2R": 0.56
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7889329979696355,
+            "macro_f1": 0.5036639906066254,
+            "weighted_f1": 0.779425753888119,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9001421638315603,
+              "DoS": 0.22333235380546576,
+              "Probe_Recon": 0.640790919077261,
+              "UNSW_Exploits": 0.7215370634817604,
+              "UNSW_Fuzzers": 0.6615550497184617,
+              "UNSW_Generic": 0.9874913134120917,
+              "UNSW_Analysis": 0.23721881390593047,
+              "UNSW_Backdoor": 0.026845637583892617,
+              "UNSW_Shellcode": 0.4308300395256917,
+              "UNSW_Worms": 0.20689655172413793
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_trainable_seed44\\progress.log",
+      "log_sha256": "13869cc8d149c756c35aa3cc8431b00fc43998893a920323eb35125d947d14cb"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_trainable_seed45\\result.json",
+      "sha256": "451e09803c359a52273d67b142503dff6907e4156dcdd1d0f7be46d4ca0e02f2",
+      "seed": 45,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 400,
+      "best_validation_macro_f1": 0.6426955450224852,
+      "elapsed_seconds": 261.6916461000219,
+      "last_validation": {
+        "mean_macro_f1": 0.6359950095797038,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.2380191832780838,
+          "unsw_nb15": 0.32291489839553833
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9891919917045545,
+            "macro_f1": 0.7858600144519702,
+            "weighted_f1": 0.9915774459427549,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9904105483967636,
+              "DoS": 0.9987382741785068,
+              "Probe_Recon": 0.9866148531951641,
+              "NSL_R2L": 0.8461538461538461,
+              "NSL_U2R": 0.10738255033557047
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7906906269886966,
+            "macro_f1": 0.48613000470743745,
+            "weighted_f1": 0.7656470383723968,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9018709431080565,
+              "DoS": 0.006711409395973154,
+              "Probe_Recon": 0.6610553577209453,
+              "UNSW_Exploits": 0.7260950030845157,
+              "UNSW_Fuzzers": 0.6499058886797526,
+              "UNSW_Generic": 0.9874913134120917,
+              "UNSW_Analysis": 0.26099290780141843,
+              "UNSW_Backdoor": 0.01875,
+              "UNSW_Shellcode": 0.4789356984478936,
+              "UNSW_Worms": 0.1694915254237288
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_trainable_seed45\\progress.log",
+      "log_sha256": "1f4b265ba6ee6ae0bc2d646dcdabbbf7ba71ea1cd943f8d6ae47169aab3df8c4"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "projection_trainable_seed46\\result.json",
+      "sha256": "778baae8ca750a338bd8a67cb217bc679dcc97485a8f764691619d1c037f17b2",
+      "seed": 46,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.67413029273821,
+      "elapsed_seconds": 267.4287624999415,
+      "last_validation": {
+        "mean_macro_f1": 0.67413029273821,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.245792418718338,
+          "unsw_nb15": 0.2679119408130646
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9948552285235702,
+            "macro_f1": 0.8711271104744711,
+            "weighted_f1": 0.994969041046421,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9956455394692768,
+              "DoS": 0.9991215548479192,
+              "Probe_Recon": 0.9859943977591037,
+              "NSL_R2L": 0.8900255754475703,
+              "NSL_U2R": 0.48484848484848486
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7783872238552684,
+            "macro_f1": 0.4771334750019488,
+            "weighted_f1": 0.7678467782536531,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8939074575930944,
+              "DoS": 0.09693877551020408,
+              "Probe_Recon": 0.682794073178107,
+              "UNSW_Exploits": 0.7128131524008351,
+              "UNSW_Fuzzers": 0.6626282606008159,
+              "UNSW_Generic": 0.986879555709823,
+              "UNSW_Analysis": 0.2751842751842752,
+              "UNSW_Backdoor": 0.0,
+              "UNSW_Shellcode": 0.29069767441860467,
+              "UNSW_Worms": 0.1694915254237288
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\projection_trainable_seed46\\progress.log",
+      "log_sha256": "98caac223ee846717cd1ad3e4c532578dccde9b97b9597cd48902bfe2b69adae"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "shared_only_seed43\\result.json",
+      "sha256": "121a42d3503caf8e1c7b50308f50937c7577ba205556fd002ccac3848f19814e",
+      "seed": 43,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6564699684413493,
+      "elapsed_seconds": 266.8678252999671,
+      "last_validation": {
+        "mean_macro_f1": 0.6564699684413493,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13598422706127167,
+          "unsw_nb15": 0.1329570710659027
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9921831379117811,
+            "macro_f1": 0.8141483281159209,
+            "weighted_f1": 0.9929493026657911,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9932790680307669,
+              "DoS": 0.9991221332162844,
+              "Probe_Recon": 0.9874241110147441,
+              "NSL_R2L": 0.7890295358649789,
+              "NSL_U2R": 0.3018867924528302
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7912360980635776,
+            "macro_f1": 0.49879160876677775,
+            "weighted_f1": 0.7659875402098142,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8968932038834951,
+              "DoS": 0.0,
+              "Probe_Recon": 0.6829113924050633,
+              "UNSW_Exploits": 0.7285714285714285,
+              "UNSW_Fuzzers": 0.6593902898005269,
+              "UNSW_Generic": 0.9871501007154269,
+              "UNSW_Analysis": 0.2852664576802508,
+              "UNSW_Backdoor": 0.006779661016949152,
+              "UNSW_Shellcode": 0.43792325056433407,
+              "UNSW_Worms": 0.30303030303030304
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\shared_only_seed43\\progress.log",
+      "log_sha256": "55075f3690641200095678074d1aa485cb9806762ea84198b71243d03a7b29ca"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "shared_only_seed44\\result.json",
+      "sha256": "e63e382633ee4d962bed58817660acefccb67c95164406eb11c1570dfdc736fd",
+      "seed": 44,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6720590179754867,
+      "elapsed_seconds": 261.1075692999875,
+      "last_validation": {
+        "mean_macro_f1": 0.6720590179754867,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13519124686717987,
+          "unsw_nb15": 0.12483178079128265
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9948153465741405,
+            "macro_f1": 0.8559259167934586,
+            "weighted_f1": 0.9950416988379365,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9954225745227196,
+              "DoS": 0.9990668057309107,
+              "Probe_Recon": 0.9891162385720506,
+              "NSL_R2L": 0.8842592592592593,
+              "NSL_U2R": 0.4117647058823529
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7900542440680021,
+            "macro_f1": 0.4881921191575148,
+            "weighted_f1": 0.779601534626587,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8955194582126907,
+              "DoS": 0.21533834586466166,
+              "Probe_Recon": 0.6456918126564176,
+              "UNSW_Exploits": 0.7255699799780404,
+              "UNSW_Fuzzers": 0.6713405052580684,
+              "UNSW_Generic": 0.9875599416220724,
+              "UNSW_Analysis": 0.2527881040892193,
+              "UNSW_Backdoor": 0.013468013468013467,
+              "UNSW_Shellcode": 0.4746450304259635,
+              "UNSW_Worms": 0.0
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\shared_only_seed44\\progress.log",
+      "log_sha256": "c8bc7e9997883faa4c18df6f580fa6dc6de315755612898789e2ebe5235eafbc"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "shared_only_seed45\\result.json",
+      "sha256": "ff613fcc6bcf05c0ec4bdf985219750617e36e99a6fe22dab68d25053078ccde",
+      "seed": 45,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6585555111108725,
+      "elapsed_seconds": 262.26883459999226,
+      "last_validation": {
+        "mean_macro_f1": 0.6585555111108725,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.13785113394260406,
+          "unsw_nb15": 0.13632932305335999
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9929408949509452,
+            "macro_f1": 0.8167023175401255,
+            "weighted_f1": 0.9937269075797865,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9938059701492538,
+              "DoS": 0.99901239986832,
+              "Probe_Recon": 0.9872211392679229,
+              "NSL_R2L": 0.8610478359908884,
+              "NSL_U2R": 0.24242424242424243
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7939937573865875,
+            "macro_f1": 0.5004087046816197,
+            "weighted_f1": 0.7694250786986134,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.9022780908346578,
+              "DoS": 0.011720385098367517,
+              "Probe_Recon": 0.6762360446570973,
+              "UNSW_Exploits": 0.7308638936746247,
+              "UNSW_Fuzzers": 0.6567992599444958,
+              "UNSW_Generic": 0.9874279363756339,
+              "UNSW_Analysis": 0.29955947136563876,
+              "UNSW_Backdoor": 0.05844155844155844,
+              "UNSW_Shellcode": 0.49557522123893805,
+              "UNSW_Worms": 0.18518518518518517
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\shared_only_seed45\\progress.log",
+      "log_sha256": "f357c026a3ffa9900d7ee157fe2fe9dd40ffe49895ea20f43b644fe3262b214d"
+    },
+    {
+      "root": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6",
+      "path": "shared_only_seed46\\result.json",
+      "sha256": "06cbe9d00780ddf7b060340008a7f77da8c67d9a41591a46b85adb675f9a46e6",
+      "seed": 46,
+      "lambda_coral": 0.05,
+      "steps_completed": 800,
+      "best_step": 800,
+      "best_validation_macro_f1": 0.6633319833372371,
+      "elapsed_seconds": 264.8815556000918,
+      "last_validation": {
+        "mean_macro_f1": 0.6633319833372371,
+        "validation_L_coral": -0.0,
+        "gate_mean": {
+          "nsl_kdd": 0.1382599174976349,
+          "unsw_nb15": 0.1327621340751648
+        },
+        "step": 800,
+        "datasets": {
+          "nsl_kdd": {
+            "accuracy": 0.9942171173326952,
+            "macro_f1": 0.8530851100913408,
+            "weighted_f1": 0.9944446772260611,
+            "validation_rows": 25074,
+            "per_class_f1": {
+              "Normal": 0.9950070795141218,
+              "DoS": 0.9991767740519181,
+              "Probe_Recon": 0.9844492440604752,
+              "NSL_R2L": 0.8867924528301887,
+              "NSL_U2R": 0.4
+            }
+          },
+          "unsw_nb15": {
+            "accuracy": 0.7819630897905997,
+            "macro_f1": 0.4735788565831333,
+            "weighted_f1": 0.7659408350948369,
+            "validation_rows": 32999,
+            "per_class_f1": {
+              "Normal": 0.8978641161603648,
+              "DoS": 0.03592814371257485,
+              "Probe_Recon": 0.690712353471596,
+              "UNSW_Exploits": 0.7147828328392835,
+              "UNSW_Fuzzers": 0.6616465863453815,
+              "UNSW_Generic": 0.9874913134120917,
+              "UNSW_Analysis": 0.2793017456359102,
+              "UNSW_Backdoor": 0.013422818791946308,
+              "UNSW_Shellcode": 0.3222857142857143,
+              "UNSW_Worms": 0.1323529411764706
+            }
+          }
+        }
+      },
+      "log_path": "C:\\NOVEL_IDS_runs\\CIC_IDS2017_download\\validation\\task3_task4_comparisons\\task4_stage7_grid_v2_recovery6\\shared_only_seed46\\progress.log",
+      "log_sha256": "406db9aa1d280373548971c0704eb076d13cf4246073b7a9ae261d628672f21d"
+    }
+  ],
+  "warning": "Read-only extraction of saved evidence. This script does not rerun or reopen any test partition."
+}

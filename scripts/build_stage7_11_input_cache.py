@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import argparse, gc, hashlib, json, time
 from pathlib import Path
 import joblib, numpy as np, torch, yaml
@@ -7,7 +7,7 @@ from novel_ids.residual.stage6_data import load_stage6_input_artifact
 from novel_ids.residual.stage6_fastpath import make_augmentation_masks, sha256_file
 
 ROOT=Path(__file__).resolve().parents[1]
-SNAP=Path(r"C:\NOVEL_IDS_runs\stage6\stage5_input_snapshot\best.pt")
+SNAP=ROOT/"assets"/"checkpoints"/"original_encoders"/"stage5_best.pt"
 INPUT=ROOT/"data"/"interim"/"stage6_trainval_only"
 SCHEMA=ROOT/"data"/"processed"/"unified_representation"/"unified_feature_schema.yaml"
 OUT=Path(r"C:\NOVEL_IDS_runs\phaseB_input_cache_20261126")

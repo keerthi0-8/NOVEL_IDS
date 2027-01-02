@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "artifacts": [
+    {
+      "file": "stage5_best.pt",
+      "stage": 5,
+      "role": "Original frozen Stage 5 dual-encoder snapshot used by the original Stage 6 and Task 7 pipeline.",
+      "bytes": 7531673,
+      "sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b"
+    },
+    {
+      "file": "stage6_candidate09_lambda1_seed42_best.pt",
+      "stage": 6,
+      "role": "Original accepted Stage 6 candidate09 checkpoint, decorrelation lambda 1.0, seed 42.",
+      "bytes": 15337553,
+      "sha256": "1c66f6f8d1a029266e5a637b5db4d6f49881988bf16462d2c3fbc09cd704ecbd",
+      "stage5_checkpoint_sha256": "9c4655286d6866e245320adc770dac7662d83b04afa2aedb3c9712e406dcf02b"
+    }
+  ]
+}

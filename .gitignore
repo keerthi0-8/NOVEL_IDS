@@ -69,3 +69,10 @@ recovery_backup/
 *.pre_*
 .DS_Store
 Thumbs.db
+
+# Experiment outputs and generated cache directories (keep scripts/configs/evidence summaries)
+experiment_outputs/
+task_runs/
+cache_outputs/
+**/cache/
+**/cache_*/
